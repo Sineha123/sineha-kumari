@@ -10,20 +10,36 @@ import { FiActivity, FiZap, FiDatabase } from 'react-icons/fi';
 import type { SectionMeta } from './components/ExpandedView';
 
 const TECH_PILLS = [
-  { name: 'React', color: '#61DAFB' },
+  { name: 'React.js', color: '#61DAFB' },
+  { name: 'Node.js', color: '#68A063' },
   { name: 'TypeScript', color: '#3178C6' },
   { name: 'Next.js', color: '#ffffff' },
-  { name: 'Node', color: '#68A063' },
+  { name: 'Python', color: '#FFD43B' },
+  { name: 'FastAPI', color: '#009688' },
+  { name: 'MongoDB', color: '#47A248' },
+  { name: 'MySQL', color: '#4479A1' },
+  { name: 'Docker', color: '#2496ED' },
+  { name: 'Tailwind CSS', color: '#38BDF8' },
+  { name: 'Express.js', color: '#aaaaaa' },
+  { name: 'Socket.IO', color: '#010101' },
+  { name: 'JWT Auth', color: '#FB015B' },
+  { name: 'n8n', color: '#EA4B71' },
+  { name: 'Playwright', color: '#2EAD33' },
+  { name: 'PostgreSQL', color: '#336791' },
   { name: 'Vite', color: '#646CFF' },
-  { name: 'Tailwind', color: '#38BDF8' },
+  { name: 'PHP', color: '#8993BE' },
+  { name: 'REST APIs', color: '#FF6B35' },
+  { name: 'Git & GitHub', color: '#F05032' },
+  { name: 'LLM / RAG', color: '#B388FF' },
+  { name: 'WebSocket', color: '#7EC8E3' },
 ];
 
 const CODE_LINES = [
-  { prefix: 'const', text: ' app = createEngine({', color: '#c792ea' },
-  { prefix: '  mode:', text: ' "production",', color: '#82aaff' },
-  { prefix: '  render:', text: ' "server",', color: '#82aaff' },
-  { prefix: '  perf:', text: ' "optimized"', color: '#c3e88d' },
-  { prefix: '});', text: '', color: '#89ddff' },
+  { prefix: 'const', text: ' dev = {', color: '#c792ea' },
+  { prefix: '  name:', text: ' "Sineha Kumari",', color: '#82aaff' },
+  { prefix: '  role:', text: ' "Full-Stack & AI Dev",', color: '#c3e88d' },
+  { prefix: '  passion:', text: ' "Building smart apps",', color: '#82aaff' },
+  { prefix: '};', text: '', color: '#89ddff' },
 ];
 
 function useResponsiveRadius() {
@@ -42,11 +58,11 @@ function useResponsiveRadius() {
 }
 
 const SECTIONS: SectionMeta[] = [
-  { id: 'profile', label: '01 / Profile', title: 'Crafting seamless digital experiences through clean code & bold design.' },
-  { id: 'stack', label: '02 / Stack', title: 'React, Typescript & Next.' },
-  { id: 'info', label: '03 / Info', title: 'Available' },
-  { id: 'experience', label: '04 / Experience', title: 'Leading Frontend Architecture.' },
-  { id: 'projects', label: '05 / Projects', title: 'Featured Works' },
+  { id: 'profile', label: '01 / Profile', title: 'Full-Stack Developer & AI Automation Engineer.' },
+  { id: 'stack', label: '02 / Stack', title: 'React · Node.js · Python · AI & more.' },
+  { id: 'info', label: '03 / Info', title: 'Open to Opportunities' },
+  { id: 'experience', label: '04 / Experience', title: 'From startups to enterprise — building real products.' },
+  { id: 'projects', label: '05 / Projects', title: 'AI-Powered & Full-Stack Projects' },
   { id: 'contact', label: '06 / Contact', title: 'Get in Touch' },
 ];
 
@@ -83,9 +99,17 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
 
   return (
     <div className="w-full max-w-[1600px] mx-auto px-1 md:px-2 lg:px-3 py-4 md:py-8 min-h-[150vh] text-white">
-      <header className="mb-12 mt-8 md:mt-16 px-4">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white mix-blend-plus-lighter">Showcase.</h1>
-        <p className="text-white/60 mt-4 text-xl">Interactive squircle layout powered by golden ratios.</p>
+      {/* Showcase header — centered, name prominent */}
+      <header className="mb-12 mt-8 md:mt-16 px-4 text-center">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mix-blend-plus-lighter">
+          Sineha Kumari
+        </h1>
+        <p className="text-white/50 mt-3 text-lg md:text-xl font-light tracking-wide">
+          Full-Stack Developer &amp; AI Automation Engineer
+        </p>
+        <p className="text-white/30 mt-2 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+          Building intelligent web applications, AI agents &amp; automation systems that actually matter.
+        </p>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[250px]">
@@ -95,7 +119,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
           <BorderGlow className="w-full h-full" {...glowConfig}>
             <div className="relative h-full overflow-hidden" style={{ borderRadius: `${rad}px` }}>
               <div className="absolute inset-0 z-0 overflow-hidden" style={{ borderRadius: `${rad}px` }}>
-                <Ballpit count={50} gravity={0.01} friction={1} wallBounce={0.94} followCursor={false} colors={[0x3300ff, 0xf0c7ff]} />
+                <Ballpit count={35} gravity={0.008} friction={1} wallBounce={0.92} followCursor={false} colors={[0x3300ff, 0xf0c7ff]} />
               </div>
               <div className="relative z-10 h-full flex flex-col md:flex-row">
                 {/* Left — editorial text */}
@@ -128,11 +152,11 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
           </BorderGlow>
         </div>
 
-        {/* 2. Stack / Tech — auto height on mobile, fixed grid rows on desktop */}
+        {/* 2. Stack / Tech — full tech from CV */}
         <div ref={setRef(1)} className="col-span-1 md:col-span-2 lg:col-span-2 !row-span-4 md:!row-span-3 lg:!row-span-3" style={{ minHeight: 'auto' }}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
             <div className="relative h-full overflow-hidden" style={{ borderRadius: `${rad}px` }}>
-              {/* RippleGrid background — rainbow glow matching theme */}
+              {/* RippleGrid background */}
               <div className="absolute inset-0 z-0 overflow-hidden" style={{ borderRadius: `${rad}px` }}>
                 <RippleGrid
                   enableRainbow={true}
@@ -149,13 +173,13 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                 />
               </div>
               {/* Foreground content */}
-              <div className="relative z-10 h-full flex flex-col gap-4 md:gap-5 p-5 md:p-7 lg:p-8">
+              <div className="relative z-10 h-full flex flex-col gap-3 md:gap-4 p-5 md:p-7 lg:p-8 overflow-hidden">
                 
-                {/* Header with label + title */}
+                {/* Header */}
                 <div className="shrink-0">
                   <motion.span layoutId="label-stack" className="text-white/30 text-xs md:text-sm font-mono tracking-[0.25em] uppercase w-fit px-3 py-1.5 rounded-full border border-white/10 inline-block">02 / Stack</motion.span>
-                  <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-white/80 mt-3 tracking-tight">Engineering Toolkit</h2>
-                  <p className="text-white/30 text-xs md:text-sm mt-1 leading-relaxed">Production-grade stack for modern web.</p>
+                  <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-white/80 mt-3 tracking-tight">Full Engineering Toolkit</h2>
+                  <p className="text-white/30 text-xs md:text-sm mt-1 leading-relaxed">Production-ready stack for web, AI &amp; automation.</p>
                 </div>
 
                 {/* Terminal-style code block */}
@@ -164,7 +188,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                     <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
                     <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
                     <div className="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
-                    <span className="ml-3 text-[10px] md:text-xs text-white/25 font-mono">engine.config.ts</span>
+                    <span className="ml-3 text-[10px] md:text-xs text-white/25 font-mono">developer.config.ts</span>
                   </div>
                   <div className="px-4 py-3 font-mono text-[11px] md:text-xs leading-[1.8]">
                     {CODE_LINES.map((line, i) => (
@@ -172,7 +196,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                         key={i}
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.3 + i * 0.12, duration: 0.4 }}
+                        transition={{ delay: 0.3 + i * 0.1, duration: 0.35, ease: 'easeOut' }}
                         className="flex"
                       >
                         <span style={{ color: line.color }}>{line.prefix}</span>
@@ -182,25 +206,25 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                   </div>
                 </div>
 
-                {/* Tech stack pills */}
-                <div className="flex flex-wrap gap-2 shrink-0">
+                {/* Tech stack pills — all from CV */}
+                <div className="flex flex-wrap gap-1.5 shrink-0">
                   {TECH_PILLS.map((pill, i) => (
                     <motion.div
                       key={pill.name}
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.5 + i * 0.08, type: 'spring', stiffness: 300 }}
-                      className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.08] text-xs md:text-sm font-medium backdrop-blur-md"
+                      transition={{ delay: 0.4 + i * 0.04, type: 'spring', stiffness: 280, damping: 20 }}
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/[0.08] text-[10px] md:text-xs font-medium backdrop-blur-md"
                       style={{ backgroundColor: 'rgba(15,15,20,0.55)' }}
                     >
-                      <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: pill.color, boxShadow: `0 0 8px ${pill.color}50` }}></div>
+                      <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: pill.color, boxShadow: `0 0 6px ${pill.color}60` }}></div>
                       <span className="text-white/65">{pill.name}</span>
                     </motion.div>
                   ))}
                 </div>
 
-                {/* Core Architecture Flow section */}
-                <motion.div layoutId="card-stack" className="flex-1 flex flex-col items-center justify-center min-h-0 relative z-20 mt-3 mb-2">
+                {/* Core Architecture Flow */}
+                <motion.div layoutId="card-stack" className="flex-1 flex flex-col items-center justify-center min-h-0 relative z-20 mt-1 mb-1">
                   <InteractiveArchitecture />
                 </motion.div>
 
@@ -209,16 +233,16 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
                       <FiActivity className="w-3.5 h-3.5 text-green-400/80" />
-                      <span className="text-xs text-white/35 font-mono">99.9%</span>
+                      <span className="text-xs text-white/35 font-mono">4+ yrs</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <FiZap className="w-3.5 h-3.5 text-yellow-400/80" />
-                      <span className="text-xs text-white/35 font-mono">&lt;50ms</span>
+                      <span className="text-xs text-white/35 font-mono">AI-native</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <FiDatabase className="w-3.5 h-3.5 text-purple-400/80" />
-                    <span className="text-xs text-white/35 font-mono">12 APIs</span>
+                    <span className="text-xs text-white/35 font-mono">6+ Projects</span>
                   </div>
                 </div>
               </div>
@@ -226,49 +250,53 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
           </BorderGlow>
         </div>
         
-        {/* 3. Small Box */}
+        {/* 3. Info / Availability */}
         <div ref={setRef(2)} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-1">
           <BorderGlow className="w-full h-full" {...glowConfig}>
-            <div className="p-8 h-full flex flex-col justify-between">
+            <div className="p-8 h-full flex flex-col justify-between cursor-pointer" onClick={() => handleClick(2)}>
               <motion.span layoutId="label-info" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">03 / Info</motion.span>
-              <motion.div layoutId="card-info">
-                <h2 className="text-xl font-medium text-white/50">Available</h2>
+              <motion.div layoutId="card-info" className="flex flex-col gap-1">
+                <h2 className="text-xl font-medium text-white/80">Open to Opportunities</h2>
+                <p className="text-white/35 text-sm">Hyderabad, Sindh · Remote-ready</p>
               </motion.div>
             </div>
           </BorderGlow>
         </div>
 
-        {/* 4. Wide Horizontal Box */}
-        <div ref={setRef(3)} className="col-span-1 md:col-span-2 lg:col-span-4 row-span-1">
+        {/* 4. Experience — wide horizontal */}
+        <div ref={setRef(3)} className="col-span-1 md:col-span-2 lg:col-span-4 row-span-1 cursor-pointer" onClick={() => handleClick(3)}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
-            <div className="p-8 h-full flex flex-col justify-between">
+            <div className="p-6 md:p-8 h-full flex flex-col justify-between">
               <motion.span layoutId="label-experience" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">04 / Experience</motion.span>
-              <motion.div layoutId="card-experience">
-                <h2 className="text-xl md:text-3xl font-medium text-white/50">Leading Frontend Architecture.</h2>
+              <motion.div layoutId="card-experience" className="flex flex-col gap-1">
+                <h2 className="text-xl md:text-3xl font-medium text-white/70">GAO Tek · Al Hussain · iTeck · 4 roles &amp; counting.</h2>
+                <p className="text-white/30 text-sm hidden md:block">Web Dev → Full-Stack → AI → Automation. Click to explore.</p>
               </motion.div>
             </div>
           </BorderGlow>
         </div>
 
         {/* 5. Projects Wide */}
-        <div ref={setRef(4)} className="col-span-1 md:col-span-4 lg:col-span-3 row-span-1">
+        <div ref={setRef(4)} className="col-span-1 md:col-span-4 lg:col-span-3 row-span-1 cursor-pointer" onClick={() => handleClick(4)}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
-            <div className="p-8 h-full flex flex-col justify-between">
+            <div className="p-6 md:p-8 h-full flex flex-col justify-between">
               <motion.span layoutId="label-projects" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">05 / Projects</motion.span>
-              <motion.div layoutId="card-projects">
-                <h2 className="text-xl font-medium text-white/50">Featured Works</h2>
+              <motion.div layoutId="card-projects" className="flex flex-col gap-1">
+                <h2 className="text-xl font-medium text-white/70">MEGAN AI · MindScribe · Green Code · NVIAM IDE</h2>
+                <p className="text-white/30 text-sm hidden md:block">6 flagship AI &amp; full-stack projects. Click to explore.</p>
               </motion.div>
             </div>
           </BorderGlow>
         </div>
 
         {/* 6. Contact Box */}
-        <div ref={setRef(5)} className="col-span-1 md:col-span-4 lg:col-span-3 row-span-1">
+        <div ref={setRef(5)} className="col-span-1 md:col-span-4 lg:col-span-3 row-span-1 cursor-pointer" onClick={() => handleClick(5)}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
-            <div className="p-8 h-full flex flex-col justify-between">
+            <div className="p-6 md:p-8 h-full flex flex-col justify-between">
               <motion.span layoutId="label-contact" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">06 / Contact</motion.span>
-              <motion.div layoutId="card-contact">
-                <h2 className="text-xl font-medium text-white/50">Get in Touch</h2>
+              <motion.div layoutId="card-contact" className="flex flex-col gap-1">
+                <h2 className="text-xl font-medium text-white/70">sneharani817@gmail.com</h2>
+                <p className="text-white/30 text-sm hidden md:block">+92 333 1368255 · LinkedIn · GitHub</p>
               </motion.div>
             </div>
           </BorderGlow>

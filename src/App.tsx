@@ -1,5 +1,12 @@
 import { useState, useCallback, useRef } from 'react'
 import { LayoutGroup } from 'framer-motion'
+import {
+  Bot, Brain, Eye, Zap, BookOpen, Code2, ShoppingBag, Lock,
+  Gamepad2, Bitcoin, Users, CalendarCheck, Video,
+  ExternalLink, Mail, Phone, MapPin,
+  Award, Trophy, Briefcase, GraduationCap, Globe, Cpu,
+} from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import LenisProvider from './LenisProvider'
 import BentoLayout from './BentoLayout'
 import LightPillar from './components/LightPillar'
@@ -7,6 +14,656 @@ import ExpandedView from './components/ExpandedView'
 import type { SectionMeta } from './components/ExpandedView'
 import './index.css'
 
+/* ─── Shared glass card ─── */
+function GlassCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   PROFILE
+════════════════════════════════════════════ */
+function ProfileContent() {
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <h3 className="text-xl md:text-2xl font-semibold text-white/90 mb-4">About Me</h3>
+        <p className="text-white/60 text-base md:text-lg leading-relaxed">
+          Full-stack developer and AI automation enthusiast with hands-on experience building intelligent web applications,
+          AI agents, and workflow automation systems. Proficient in Node.js, React, Python, and modern AI tooling including
+          LLMs, RAG pipelines, and n8n.
+        </p>
+        <p className="text-white/50 text-base leading-relaxed mt-3">
+          Passionate about merging software engineering with real-world AI to build solutions that actually matter.
+          Currently pursuing <span className="text-purple-300">BS Software Engineering</span> at SZABIST University (Expected Jan 2027).
+        </p>
+      </GlassCard>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          { label: 'Location', value: 'Hyderabad, Sindh, Pakistan', icon: MapPin },
+          { label: 'Email', value: 'sneharani817@gmail.com', icon: Mail },
+          { label: 'Phone', value: '+92 333 1368255', icon: Phone },
+        ].map((item) => (
+          <GlassCard key={item.label} className="!p-5">
+            <item.icon size={20} className="text-purple-400 mb-2" />
+            <div className="text-white/40 text-xs font-mono uppercase tracking-widest mb-1">{item.label}</div>
+            <div className="text-white/80 text-sm font-medium">{item.value}</div>
+          </GlassCard>
+        ))}
+      </div>
+
+      <GlassCard>
+        <div className="flex items-center gap-3 mb-5">
+          <Award size={20} className="text-yellow-400" />
+          <h3 className="text-xl font-semibold text-white/90">Certifications &amp; Awards</h3>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {[
+            { title: 'Best Performance Award', org: 'NAVTTC', year: '2024', color: '#FFD700' },
+            { title: 'Web Development &amp; Designing', org: 'NAVTTC', year: '2024', color: '#7B5EFF' },
+            { title: 'Prompt Engineering — AI Certification', org: 'AI Institute', year: '2024', color: '#FF9FFC' },
+            { title: 'Python Programming', org: 'Digital Sindh Institute', year: '2023', color: '#68A063' },
+            { title: 'Web Designing', org: 'Digital Sindh Institute', year: '2023', color: '#61DAFB' },
+          ].map((cert) => (
+            <div key={cert.title} className="flex items-start gap-3 p-4 rounded-2xl border border-white/[0.06] bg-white/[0.02]">
+              <div className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: cert.color, boxShadow: `0 0 8px ${cert.color}` }}></div>
+              <div>
+                <div className="text-white/80 text-sm font-medium" dangerouslySetInnerHTML={{ __html: cert.title }} />
+                <div className="text-white/35 text-xs mt-0.5">{cert.org} · {cert.year}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </GlassCard>
+
+      <GlassCard>
+        <div className="flex items-center gap-3 mb-5">
+          <Trophy size={20} className="text-amber-400" />
+          <h3 className="text-xl font-semibold text-white/90">Activities &amp; Achievements</h3>
+        </div>
+        <div className="space-y-3">
+          {[
+            { title: 'Winner — Output Prediction Game Competition', year: '2025' },
+            { title: 'Participant — Tensor AI Hackathon (IEEE SZABIST)', year: '2025' },
+            { title: 'Volunteer — SZABIST Convocation & Events', year: '2025' },
+            { title: 'Logistics Secretary — Microsoft Society, SZABIST', year: 'Ongoing' },
+            { title: 'Participant — MS Hackathon, Microsoft Society', year: '2024' },
+          ].map((act) => (
+            <div key={act.title} className="flex items-center justify-between py-2 border-b border-white/[0.05] last:border-0">
+              <span className="text-white/65 text-sm">{act.title}</span>
+              <span className="text-white/30 text-xs font-mono shrink-0 ml-4">{act.year}</span>
+            </div>
+          ))}
+        </div>
+      </GlassCard>
+
+      <GlassCard>
+        <div className="flex items-center gap-3 mb-4">
+          <Globe size={18} className="text-blue-400" />
+          <h3 className="text-xl font-semibold text-white/90">Languages</h3>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {[
+            { lang: 'English', level: 'Upper Intermediate' },
+            { lang: 'Urdu', level: 'Upper Intermediate' },
+            { lang: 'Sindhi', level: 'Native' },
+          ].map((l) => (
+            <div key={l.lang} className="px-4 py-2 rounded-full border border-white/10 bg-white/5">
+              <span className="text-white/80 text-sm font-medium">{l.lang}</span>
+              <span className="text-white/35 text-xs ml-2">· {l.level}</span>
+            </div>
+          ))}
+        </div>
+      </GlassCard>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   STACK
+════════════════════════════════════════════ */
+function StackContent() {
+  const categories = [
+    {
+      title: 'Languages',
+      color: '#7B5EFF',
+      icon: Code2,
+      items: ['Python', 'JavaScript (ES6+)', 'PHP', 'Java', 'SQL'],
+    },
+    {
+      title: 'Frontend',
+      color: '#61DAFB',
+      icon: Globe,
+      items: ['React.js', 'Vite', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'HTML5', 'CSS3', 'Monaco Editor', 'Vanilla JS'],
+    },
+    {
+      title: 'Backend & Databases',
+      color: '#68A063',
+      icon: Cpu,
+      items: ['Node.js', 'Express.js', 'FastAPI', 'MongoDB', 'MySQL', 'MS SQL', 'PostgreSQL', 'File-based JSON DB'],
+    },
+    {
+      title: 'AI / Automation',
+      color: '#FF9FFC',
+      icon: Brain,
+      items: ['n8n Workflow Automation', 'LLM & RAG (Basic)', 'AI Agents', 'Browser Automation', 'NumPy', 'Pandas'],
+    },
+    {
+      title: 'DevOps & Tools',
+      color: '#2496ED',
+      icon: Briefcase,
+      items: ['Docker', 'Git', 'GitHub', 'Playwright', 'Selenium', 'WebSocket', 'Socket.IO', 'JWT Auth', 'REST APIs'],
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <p className="text-white/55 text-base md:text-lg leading-relaxed">
+          A versatile toolkit spanning frontend elegance, backend power, AI intelligence, and DevOps efficiency —
+          everything needed to ship complete, production-ready products.
+        </p>
+      </GlassCard>
+      {categories.map((cat) => (
+        <GlassCard key={cat.title}>
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: cat.color, boxShadow: `0 0 12px ${cat.color}` }}></div>
+            <cat.icon size={16} style={{ color: cat.color }} />
+            <h3 className="text-lg md:text-xl font-semibold text-white/90">{cat.title}</h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {cat.items.map((item) => (
+              <span
+                key={item}
+                className="px-3 py-1.5 rounded-full text-sm border font-medium"
+                style={{ borderColor: `${cat.color}30`, backgroundColor: `${cat.color}10`, color: `${cat.color}dd` }}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </GlassCard>
+      ))}
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   INFO
+════════════════════════════════════════════ */
+function InfoContent() {
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <div className="flex items-center gap-3 mb-2">
+          <span className="inline-block w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+          <h3 className="text-xl font-semibold text-white/90">Open to Opportunities</h3>
+        </div>
+        <p className="text-white/55 text-base leading-relaxed">
+          Currently available for internships, part-time, or freelance projects. Actively building and learning —
+          especially interested in AI-integrated products, automation tools, and innovative SaaS platforms.
+        </p>
+      </GlassCard>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <GlassCard className="!p-6">
+          <div className="flex items-center gap-2 mb-3">
+            <GraduationCap size={16} className="text-purple-400" />
+            <div className="text-white/40 text-xs font-mono uppercase tracking-widest">Education</div>
+          </div>
+          <div className="text-white/85 font-semibold">BS Software Engineering</div>
+          <div className="text-white/50 text-sm mt-1">SZABIST University · Expected Jan 2027</div>
+        </GlassCard>
+        <GlassCard className="!p-6">
+          <div className="flex items-center gap-2 mb-3">
+            <GraduationCap size={16} className="text-blue-400" />
+            <div className="text-white/40 text-xs font-mono uppercase tracking-widest">Prior Education</div>
+          </div>
+          <div className="text-white/85 font-semibold">Pre-Engineering</div>
+          <div className="text-white/50 text-sm mt-1">Degree Girls College · 2022</div>
+        </GlassCard>
+      </div>
+      <GlassCard>
+        <h3 className="text-lg font-semibold text-white/90 mb-4">Quick Links</h3>
+        <div className="flex flex-wrap gap-3">
+          {[
+            { label: 'Email', href: 'mailto:sneharani817@gmail.com', Icon: Mail },
+            { label: 'LinkedIn', value: 'Sineha Kumari', href: 'https://www.linkedin.com/in/sineha-kumari-050a63265/', Icon: FaLinkedin, color: '#0A66C2' },
+            { label: 'GitHub', value: 'github.com/Sineha123', href: 'https://github.com/Sineha123', Icon: FaGithub, color: '#e6edf3' },
+          ].map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors text-white/70 hover:text-white text-sm"
+            >
+              <link.Icon size={14} />
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </div>
+      </GlassCard>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   EXPERIENCE
+════════════════════════════════════════════ */
+function ExperienceContent() {
+  const jobs = [
+    {
+      company: 'GAO Tek Inc.',
+      role: 'Web Development Intern',
+      period: 'Feb 2026 — Present',
+      color: '#7B5EFF',
+      active: true,
+      bullets: [
+        'Working on the Uploading Team alongside a parallel skill development track.',
+        'Building and optimizing web development workflows.',
+        'Eligible for dual internship certificates upon successful completion.',
+      ],
+    },
+    {
+      company: 'Al Hussain Enterprises',
+      role: 'Web Developer Intern',
+      period: 'Aug 2024 — Jan 2025',
+      color: '#C084FC',
+      active: false,
+      bullets: [
+        'Engineered dynamic web modules using PHP and MySQL for internal business tools.',
+        'Maintained high data integrity across business-critical data systems.',
+        'Optimized database queries — reduced page load times and improved overall performance.',
+      ],
+    },
+    {
+      company: 'iTeck Solution',
+      role: 'Web Developer Trainee',
+      period: 'Jan 2024 — May 2024',
+      color: '#FF9FFC',
+      active: false,
+      bullets: [
+        'Developed modular HTML, CSS, and JavaScript components.',
+        'Standardized the design system and cut code redundancy significantly.',
+        'Ensured cross-device compatibility and responsive design across all deliverables.',
+      ],
+    },
+    {
+      company: 'Tech Support',
+      role: 'Frontend Developer',
+      period: 'Jan 2023 — Jun 2023',
+      color: '#61DAFB',
+      active: false,
+      bullets: [
+        'Diagnosed and fixed critical UI bugs affecting user experience.',
+        'Implemented modern JavaScript features to improve product quality.',
+        'Contributed to a smoother, more reliable frontend across the platform.',
+      ],
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <p className="text-white/55 text-base md:text-lg leading-relaxed">
+          From early frontend training to AI-powered full-stack internships — a consistent journey of
+          growth, real-world problem solving, and building things that work.
+        </p>
+      </GlassCard>
+
+      {jobs.map((job) => (
+        <div
+          key={job.company}
+          className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10"
+          style={{ borderLeft: `3px solid ${job.color}60` }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+            <div>
+              <h3 className="text-lg md:text-xl font-semibold" style={{ color: job.color }}>{job.company}</h3>
+              <p className="text-white/70 text-base font-medium">{job.role}</p>
+            </div>
+            <span className="text-white/35 text-sm font-mono shrink-0">{job.period}</span>
+          </div>
+          <ul className="space-y-2">
+            {job.bullets.map((b, j) => (
+              <li key={j} className="flex items-start gap-3 text-white/55 text-sm leading-relaxed">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: job.color }}></span>
+                {b}
+              </li>
+            ))}
+          </ul>
+          {job.active && (
+            <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-400/10 border border-green-400/20">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+              <span className="text-green-400 text-xs font-mono">Currently Active</span>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   PROJECTS
+════════════════════════════════════════════ */
+const PROJECT_ICON_MAP: Record<string, React.ElementType> = {
+  bot: Bot,
+  brain: Brain,
+  eye: Eye,
+  zap: Zap,
+  book: BookOpen,
+  code: Code2,
+  bag: ShoppingBag,
+  lock: Lock,
+  game: Gamepad2,
+  bitcoin: Bitcoin,
+  users: Users,
+  calendar: CalendarCheck,
+  video: Video,
+};
+
+interface Project {
+  name: string;
+  color: string;
+  iconKey: keyof typeof PROJECT_ICON_MAP;
+  desc: string;
+  tags: string[];
+  github: string | null;
+  live: string | null;
+}
+
+function ProjectsContent() {
+  const projects: Project[] = [
+    {
+      name: 'MEGAN AI Assistant',
+      color: '#7B5EFF',
+      iconKey: 'bot',
+      desc: 'A JARVIS-style desktop AI assistant built with FastAPI + Python. Supports voice I/O, browser automation (Playwright/Selenium), file management, WhatsApp messaging, system control, and memory-based learning using LLM orchestration.',
+      tags: ['FastAPI', 'Python', 'Playwright', 'Selenium', 'LLM', 'Voice I/O'],
+      github: 'https://github.com/Sineha123/Megan-assistant-',
+      live: null,
+    },
+    {
+      name: 'MindScribe',
+      color: '#C084FC',
+      iconKey: 'brain',
+      desc: 'An AI-powered learning and knowledge workspace that combines LLMs with a BM25-based RAG pipeline to transform documents into structured notes, personalized insights, and interactive study visuals.',
+      tags: ['LLM', 'RAG', 'BM25', 'Node.js', 'React'],
+      github: 'https://github.com/Sineha123/MindScribe',
+      live: null,
+    },
+    {
+      name: 'AI Vision Proctor',
+      color: '#FF9FFC',
+      iconKey: 'eye',
+      desc: 'Browser-first exam proctoring system using Socket.IO, YOLO ONNX, and MediaPipe WebAssembly. Detects gaze deviation, banned objects, and face anomalies in real time with a live admin dashboard.',
+      tags: ['YOLO ONNX', 'Socket.IO', 'MediaPipe', 'WebAssembly', 'Real-time'],
+      github: 'https://github.com/Sineha123/online-cheat-detection',
+      live: null,
+    },
+    {
+      name: 'Green Code — AI Code Optimizer',
+      color: '#68A063',
+      iconKey: 'zap',
+      desc: 'Full-stack web app (React + Node.js/Express) that executes code, measures CPU/memory/energy metrics, and uses Gemini/Groq AI to generate optimized versions — with analytics dashboard and execution history.',
+      tags: ['React', 'Node.js', 'Express', 'Gemini AI', 'Groq', 'Analytics'],
+      github: 'https://github.com/Sineha123/ai-code-optimizer',
+      live: null,
+    },
+    {
+      name: 'StudyFlow AI',
+      color: '#FFD700',
+      iconKey: 'book',
+      desc: 'An n8n automation workflow that detects incoming assignments via Gmail/Telegram, uses Gemini AI to extract topics and generate study plans and quizzes, stores data in Supabase, and sends reminders to Google Calendar and Telegram.',
+      tags: ['n8n', 'Gemini AI', 'Supabase', 'Gmail API', 'Telegram', 'Automation'],
+      github: 'https://github.com/Sineha123/StudyFlow-AI-',
+      live: null,
+    },
+    {
+      name: 'NVIAM Code — Cloud IDE',
+      color: '#61DAFB',
+      iconKey: 'code',
+      desc: 'A browser-based cloud IDE built with React (Monaco Editor, WebContainer API) and a Node.js/Express/MongoDB backend. Features real-time Socket.IO collaboration, JWT auth, and Google Gemini AI code assistance.',
+      tags: ['Monaco Editor', 'WebContainer', 'Socket.IO', 'JWT', 'MongoDB', 'Gemini AI'],
+      github: 'https://github.com/NVIAM37/NVIAM-Code',
+      live: null,
+    },
+    {
+      name: 'SOLE. — Premium Sneaker Store',
+      color: '#CC0000',
+      iconKey: 'bag',
+      desc: 'A premium e-commerce frontend for a thrift sneaker store based in Karachi. Features GSAP scroll-linked animations, Framer Motion page transitions, Zustand cart/favorites state, interactive 3D product drops via Sketchfab API, and a glassmorphism design system.',
+      tags: ['React 18', 'Vite', 'GSAP', 'Framer Motion', 'Zustand', 'Sketchfab API'],
+      github: 'https://github.com/Sineha123/sole',
+      live: 'https://sole-three.vercel.app/',
+    },
+    {
+      name: 'DES Feistel Cipher Visualizer',
+      color: '#00E5FF',
+      iconKey: 'lock',
+      desc: 'A cinematic educational tool that visualizes the full 16-round Feistel network of DES encryption in-browser — including E-table expansion, XOR merge, S-Box matrix navigation, and P-Box swaps. Fully functional FIPS 46-3 PKCS#7 multi-block engine.',
+      tags: ['HTML', 'React (CDN)', 'Babel', 'Cryptography', 'DES', 'FIPS 46-3'],
+      github: 'https://github.com/Sineha123/feistel-cipher',
+      live: 'https://feistel-cipher.vercel.app/',
+    },
+    {
+      name: 'Gaming Website',
+      color: '#A855F7',
+      iconKey: 'game',
+      desc: 'A visually immersive gaming-themed website featuring dynamic layouts, animated hero sections, and rich interactive UI elements designed to capture the energy of modern gaming culture.',
+      tags: ['HTML', 'CSS', 'JavaScript', 'Animations', 'UI Design'],
+      github: 'https://github.com/Sineha123/gaming',
+      live: 'https://gaming-coral.vercel.app/',
+    },
+    {
+      name: 'Crypto Atlas App',
+      color: '#F59E0B',
+      iconKey: 'bitcoin',
+      desc: 'A multi-page cryptocurrency tracking web app using the CoinGecko API. Supports real-time price bars, historical charts via Chart.js, portfolio tracker, favorites, alert targets, a crypto converter, and multiple visual themes.',
+      tags: ['HTML5', 'CSS3', 'Vanilla JS', 'CoinGecko API', 'Chart.js', 'LocalStorage'],
+      github: 'https://github.com/Sineha123/crypto-atlas-app',
+      live: 'https://crypto-atlas-app.vercel.app/',
+    },
+    {
+      name: 'VolBank — Volunteer Management',
+      color: '#10B981',
+      iconKey: 'users',
+      desc: 'A web platform to manage volunteers, track participation, and organize community events. Built to simplify the coordination of volunteer activities for organizations and event managers.',
+      tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+      github: 'https://github.com/Sineha123/volbank',
+      live: null,
+    },
+    {
+      name: 'Appointment Booking System',
+      color: '#F97316',
+      iconKey: 'calendar',
+      desc: 'A full-stack appointment booking system with a React frontend and a Node.js/Express backend. Allows users to browse available time slots, book appointments, and manage their schedules.',
+      tags: ['React', 'Node.js', 'Express', 'REST API', 'Full-Stack'],
+      github: 'https://github.com/Sineha123/appointment-frontend',
+      live: null,
+    },
+    {
+      name: 'OpenCV Computer Vision Collection',
+      color: '#4CAF50',
+      iconKey: 'video',
+      desc: 'A collection of Computer Vision projects built with Python and OpenCV — including Face Mask Detection, Hand Finger Detection, Write-in-Air gesture control, and Blue Color Detection from live video using HSV colorspace.',
+      tags: ['Python', 'OpenCV', 'Computer Vision', 'Face Detection', 'Gesture Control'],
+      github: 'https://github.com/Sineha123/opencv',
+      live: null,
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <p className="text-white/55 text-base md:text-lg leading-relaxed">
+          A portfolio built across AI assistants, full-stack applications, computer vision, cryptography, e-commerce, and automation — each project driven by real-world problems and shipped with production-quality code.
+        </p>
+      </GlassCard>
+      {projects.map((proj) => {
+        const Icon = PROJECT_ICON_MAP[proj.iconKey];
+        return (
+          <div
+            key={proj.name}
+            className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-8"
+            style={{ borderLeft: `3px solid ${proj.color}50` }}
+          >
+            <div className="flex items-start gap-4 mb-3">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
+                style={{ backgroundColor: `${proj.color}18`, border: `1px solid ${proj.color}30` }}
+              >
+                <Icon size={18} style={{ color: proj.color }} />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-base md:text-lg font-semibold" style={{ color: proj.color }}>{proj.name}</h3>
+                <p className="text-white/50 text-sm leading-relaxed mt-1">{proj.desc}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-4 pl-0 md:pl-14">
+              {proj.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-1 rounded-full text-xs border font-mono"
+                  style={{ borderColor: `${proj.color}30`, backgroundColor: `${proj.color}10`, color: `${proj.color}cc` }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            {(proj.github || proj.live) && (
+              <div className="flex gap-3 mt-4 pl-0 md:pl-14">
+                {proj.github && (
+                  <a
+                    href={proj.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors text-white/55 hover:text-white/90 text-xs font-mono"
+                  >
+                    <FaGithub size={12} />
+                    GitHub
+                  </a>
+                )}
+                {proj.live && (
+                  <a
+                    href={proj.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-mono transition-all hover:opacity-80"
+                    style={{ borderColor: `${proj.color}40`, backgroundColor: `${proj.color}15`, color: proj.color }}
+                  >
+                    <ExternalLink size={12} />
+                    Live Demo
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════════ */
+function ContactContent() {
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <p className="text-white/55 text-base md:text-lg leading-relaxed">
+          Have a project in mind? Looking for a full-stack developer with AI expertise?
+          Let's connect — I'm always open to exciting opportunities and collaborations.
+        </p>
+      </GlassCard>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[
+          {
+            label: 'Email',
+            value: 'sneharani817@gmail.com',
+            href: 'mailto:sneharani817@gmail.com',
+            Icon: Mail,
+            color: '#7B5EFF',
+          },
+          {
+            label: 'Phone',
+            value: '+92 333 1368255',
+            href: 'tel:+923331368255',
+            Icon: Phone,
+            color: '#C084FC',
+          },
+          {
+            label: 'LinkedIn',
+            value: 'Sineha Kumari',
+            href: 'https://www.linkedin.com/in/sineha-kumari-050a63265/',
+            Icon: FaLinkedin,
+            color: '#0A66C2',
+          },
+          {
+            label: 'GitHub',
+            value: 'github.com/Sineha123',
+            href: 'https://github.com/Sineha123',
+            Icon: FaGithub,
+            color: '#e6edf3',
+          },
+        ].map((contact) => (
+          <a
+            key={contact.label}
+            href={contact.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-200 group"
+          >
+            <div
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: `${contact.color}18`, border: `1px solid ${contact.color}35` }}
+            >
+              <contact.Icon size={18} style={{ color: contact.color }} />
+            </div>
+            <div>
+              <div className="text-white/35 text-xs font-mono uppercase tracking-widest">{contact.label}</div>
+              <div className="text-white/80 text-sm font-medium group-hover:text-white transition-colors">{contact.value}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <GlassCard>
+        <div className="text-center">
+          <div className="flex justify-center mb-3">
+            <MapPin size={18} className="text-white/40" />
+          </div>
+          <div className="text-white/40 text-sm mb-1">Location</div>
+          <div className="text-white/80 text-lg font-medium">Hyderabad, Sindh, Pakistan</div>
+          <div className="text-white/35 text-sm mt-1">Remote-friendly · Open to relocation</div>
+        </div>
+      </GlassCard>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   CONTENT MAP
+════════════════════════════════════════════ */
+const SECTION_CONTENT: Record<string, React.ReactNode> = {
+  profile: <ProfileContent />,
+  stack: <StackContent />,
+  info: <InfoContent />,
+  experience: <ExperienceContent />,
+  projects: <ProjectsContent />,
+  contact: <ContactContent />,
+};
+
+/* ════════════════════════════════════════════
+   APP ROOT
+════════════════════════════════════════════ */
 function App() {
   const [expandedSection, setExpandedSection] = useState<SectionMeta | null>(null)
   const [expandedRect, setExpandedRect] = useState<DOMRect | null>(null)
@@ -19,11 +676,11 @@ function App() {
 
     const sectionWithContent: SectionMeta = {
       ...section,
-      children: (
+      children: SECTION_CONTENT[section.id] ?? (
         <div className="space-y-8">
           <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12">
             <h3 className="text-2xl md:text-3xl font-medium text-white/90 mb-6">{section.label}</h3>
-            <p className="text-white/60 text-lg leading-relaxed">Content coming soon. This section will be populated with detailed information.</p>
+            <p className="text-white/60 text-lg leading-relaxed">Content coming soon.</p>
           </div>
         </div>
       ),
@@ -53,27 +710,25 @@ function App() {
 
   return (
     <LayoutGroup>
-      {/* LightPillar background */}
       {backgroundAlive && (
         <div className="fixed inset-0 z-[-1] pointer-events-none w-screen h-screen">
           <LightPillar
             topColor="#5227FF"
             bottomColor="#FF9FFC"
-            intensity={0.5}
-            rotationSpeed={0.6}
-            glowAmount={0.003}
+            intensity={0.45}
+            rotationSpeed={0.4}
+            glowAmount={0.002}
             pillarWidth={6.9}
             pillarHeight={0.7}
-            noiseIntensity={0.4}
+            noiseIntensity={0.3}
             pillarRotation={64}
             interactive={false}
             mixBlendMode="screen"
-            quality="medium"
+            quality="low"
           />
         </div>
       )}
-      
-      {/* Bento grid */}
+
       {backgroundAlive && (
         <div className="relative z-10">
           <LenisProvider>
@@ -82,7 +737,6 @@ function App() {
         </div>
       )}
 
-      {/* Expanded view */}
       {showOverlay && expandedSection && expandedRect && (
         <ExpandedView
           section={expandedSection}

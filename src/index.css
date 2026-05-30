@@ -2,8 +2,6 @@
 
 @theme {
   --color-canvas: #0f0f11;
-  
-  /* Create some baseline custom breakpoints or colors if needed */
   --breakpoint-xs: 400px;
 }
 
@@ -12,26 +10,44 @@
     background-color: var(--color-canvas);
     color: white;
     font-family: Inter, system-ui, sans-serif;
+    /* Enable GPU compositing for smoother animations */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  
-  /* Lenis CSS */
+
+  /* Lenis smooth scroll */
   html.lenis, html.lenis body {
     height: auto;
   }
-  
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
   }
-  
   .lenis.lenis-smooth [data-lenis-prevent] {
     overscroll-behavior: contain;
   }
-  
   .lenis.lenis-stopped {
     overflow: hidden;
   }
-  
   .lenis.lenis-scrolling iframe {
     pointer-events: none;
+  }
+
+  /* Smooth all transitions globally — prevents choppy CSS animations */
+  *, *::before, *::after {
+    will-change: auto;
+  }
+
+  /* Force GPU layer for animated elements */
+  canvas {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
