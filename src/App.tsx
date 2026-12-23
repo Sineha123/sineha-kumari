@@ -22,15 +22,15 @@ import './index.css'
 function slideProps(index: number) {
   const fromLeft = index % 2 === 0;
   return {
-    initial: { opacity: 0, x: fromLeft ? -72 : 72, rotateY: fromLeft ? 7 : -7, scale: 0.965 },
-    whileInView: { opacity: 1, x: 0, rotateY: 0, scale: 1 },
-    viewport: { once: false, amount: 0.12 },
+    initial: { opacity: 0, x: fromLeft ? -48 : 48, scale: 0.985 },
+    whileInView: { opacity: 1, x: 0, scale: 1 },
+    viewport: { once: false, amount: 0.08 },
     transition: {
       type: 'spring' as const,
-      stiffness: 68,
-      damping: 16,
-      mass: 0.9,
-      delay: (index % 3) * 0.07,
+      stiffness: 92,
+      damping: 20,
+      mass: 0.7,
+      delay: (index % 3) * 0.04,
     },
   };
 }
@@ -47,7 +47,7 @@ function GlassCard({
   featured?: boolean;
 }) {
   return (
-    <motion.div {...slideProps(slide)} className="h-full" style={{ transformPerspective: 1200 }}>
+    <motion.div {...slideProps(slide)} className="h-full">
       <div className={`sk-glass sk-glass-lift ${featured ? 'sk-glass-auto ' : ''}h-full rounded-3xl p-6 md:p-10 ${className}`}>
         {children}
       </div>
@@ -948,7 +948,7 @@ function App() {
       ...section,
       children: SECTION_CONTENT[section.id] ?? (
         <div className="space-y-8">
-          <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12">
+          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 md:p-12">
             <h3 className="text-2xl md:text-3xl font-medium text-white/90 mb-6">{section.label}</h3>
             <p className="text-white/60 text-lg leading-relaxed">Content coming soon.</p>
           </div>
@@ -984,16 +984,16 @@ function App() {
       <CursorGlow />
       <LiquidBackground />
       {backgroundAlive && (
-        <div className="fixed inset-0 z-[-1] pointer-events-none w-screen h-screen">
+        <div className="fixed inset-0 z-[-1] pointer-events-none hidden h-screen w-screen md:block">
           <LightPillar
             topColor="#2f353d"
             bottomColor="#c9a86a"
-            intensity={0.4}
-            rotationSpeed={0.4}
+            intensity={0.25}
+            rotationSpeed={0.25}
             glowAmount={0.002}
             pillarWidth={6.9}
             pillarHeight={0.7}
-            noiseIntensity={0.3}
+            noiseIntensity={0.15}
             pillarRotation={64}
             interactive={false}
             mixBlendMode="screen"
