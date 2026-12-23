@@ -11,8 +11,8 @@ const stages = [
     subtitle: 'Strategy & Vision',
     description: 'User research, wireframes, and pixel-perfect design systems. Every journey mapped before a single line of code.',
     tags: ['Figma', 'UX Research', 'Systems'],
-    color: '#7B5EFF',
-    gradient: 'linear-gradient(135deg, #7B5EFF, #5B3FDF)',
+    color: '#c9a86a',
+    gradient: 'linear-gradient(135deg, #c9a86a, #8a6d3f)',
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
@@ -25,8 +25,8 @@ const stages = [
     subtitle: 'Architecture & Code',
     description: 'Typed, tested, and built to scale. Clean abstractions and zero tech debt — engineered for longevity.',
     tags: ['React', 'TypeScript', 'APIs'],
-    color: '#C084FC',
-    gradient: 'linear-gradient(135deg, #C084FC, #9B5DE5)',
+    color: '#e8e2d5',
+    gradient: 'linear-gradient(135deg, #e8e2d5, #6b7280)',
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
@@ -39,8 +39,8 @@ const stages = [
     subtitle: 'Deploy & Iterate',
     description: 'Automated pipelines, real-user monitoring, and zero-downtime releases. Ship fast, iterate with data.',
     tags: ['CI/CD', 'Testing', 'Analytics'],
-    color: '#FF9FFC',
-    gradient: 'linear-gradient(135deg, #FF9FFC, #E879F9)',
+    color: '#d8dde3',
+    gradient: 'linear-gradient(135deg, #d8dde3, #a8a29a)',
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
@@ -56,9 +56,9 @@ function Connector() {
       {/* Glowing line segment */}
       <div className="relative w-[3px] flex-1 min-h-[0.5rem] rounded-full overflow-hidden">
         {/* Base glow */}
-        <div className="absolute inset-0 rounded-full" style={{ background: 'linear-gradient(180deg, #7B5EFF44, #C084FC33, #FF9FFC44)' }} />
+        <div className="absolute inset-0 rounded-full" style={{ background: 'linear-gradient(180deg, #c9a86a44, #e8e2d533, #d8dde344)' }} />
         {/* Bright center */}
-        <div className="absolute inset-0 rounded-full" style={{ background: 'linear-gradient(180deg, #7B5EFF, #FF9FFC)', opacity: 0.5 }} />
+        <div className="absolute inset-0 rounded-full" style={{ background: 'linear-gradient(180deg, #c9a86a, #d8dde3)', opacity: 0.5 }} />
         {/* Traveling orb */}
         <div className="absolute w-full rounded-full overflow-hidden" style={{ inset: 0 }}>
           <div
@@ -76,7 +76,7 @@ function Connector() {
           className="absolute rounded-full pointer-events-none"
           style={{
             inset: '-6px -8px',
-            background: 'linear-gradient(180deg, rgba(123,94,255,0.3), rgba(192,132,252,0.2), rgba(255,159,252,0.3))',
+            background: 'linear-gradient(180deg, rgba(201,168,106,0.3), rgba(154,163,174,0.2), rgba(216,221,227,0.3))',
             filter: 'blur(6px)',
           }}
         />
@@ -84,7 +84,7 @@ function Connector() {
       {/* Chevron arrow */}
       <svg width="14" height="10" viewBox="0 0 14 10" fill="none" className="mt-0.5 flex-shrink-0">
         <path d="M2 2l5 5 5-5" stroke="url(#connGrad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <defs><linearGradient id="connGrad" x1="0" y1="0" x2="14" y2="0"><stop offset="0%" stopColor="#7B5EFF" /><stop offset="100%" stopColor="#FF9FFC" /></linearGradient></defs>
+        <defs><linearGradient id="connGrad" x1="0" y1="0" x2="14" y2="0"><stop offset="0%" stopColor="#c9a86a" /><stop offset="100%" stopColor="#d8dde3" /></linearGradient></defs>
       </svg>
     </div>
   );
@@ -122,7 +122,7 @@ export default function ProcessFlow({ borderRadius }: ProcessFlowProps) {
                 {/* Glass background */}
                 <div
                   className="absolute inset-0 rounded-[inherit] backdrop-blur-2xl transition-all duration-300"
-                  style={{ backgroundColor: active ? 'rgba(15,15,20,0.8)' : 'rgba(15,15,20,0.6)' }}
+                  style={{ backgroundColor: active ? 'rgba(14,16,19,0.8)' : 'rgba(14,16,19,0.6)' }}
                 />
 
                 {/* Inner glow */}

@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { FiDatabase, FiServer, FiGlobe, FiShield, FiLayers } from 'react-icons/fi';
 
 const NODES = [
-  { id: 'client', icon: FiGlobe, label: 'Web Client', top: '15%', left: '15%', color: '#38BDF8', delay: 0 },
-  { id: 'auth', icon: FiShield, label: 'OAuth 2.0', top: '20%', left: '85%', color: '#FF9FFC', delay: 0.3 },
-  { id: 'database', icon: FiDatabase, label: 'PostgreSQL', top: '85%', left: '20%', color: '#68A063', delay: 0.7 },
-  { id: 'cache', icon: FiLayers, label: 'Redis Cache', top: '80%', left: '80%', color: '#F59E0B', delay: 1.1 },
+  { id: 'client', icon: FiGlobe, label: 'Web Client', top: '15%', left: '15%', color: '#d8dde3', delay: 0 },
+  { id: 'auth', icon: FiShield, label: 'OAuth 2.0', top: '20%', left: '85%', color: '#d8dde3', delay: 0.3 },
+  { id: 'database', icon: FiDatabase, label: 'PostgreSQL', top: '85%', left: '20%', color: '#9aa3ae', delay: 0.7 },
+  { id: 'cache', icon: FiLayers, label: 'Redis Cache', top: '80%', left: '80%', color: '#c9a86a', delay: 1.1 },
 ];
 
 export default function InteractiveArchitecture() {
@@ -113,20 +113,20 @@ export default function InteractiveArchitecture() {
         transition={{ type: 'spring', stiffness: 200, damping: 20 }}
       >
         <div 
-          className="w-14 md:w-16 h-14 md:h-16 rounded-full flex items-center justify-center border border-purple-500/40 bg-purple-900/50 backdrop-blur-xl transition-all duration-300" 
+          className="w-14 md:w-16 h-14 md:h-16 rounded-full flex items-center justify-center border border-[#c9a86a]/40 bg-[#23272e]/70 backdrop-blur-xl transition-all duration-300" 
           style={{ 
-            boxShadow: hovered === 'server' ? '0 0 40px rgba(139, 92, 246, 0.6), inset 0 0 20px rgba(139, 92, 246, 0.5)' : '0 0 30px rgba(139, 92, 246, 0.3), inset 0 0 15px rgba(139, 92, 246, 0.4)' 
+            boxShadow: hovered === 'server' ? '0 0 40px rgba(201, 168, 106, 0.6), inset 0 0 20px rgba(201, 168, 106, 0.5)' : '0 0 30px rgba(201, 168, 106, 0.3), inset 0 0 15px rgba(201, 168, 106, 0.4)' 
           }}
         >
-          <FiServer className="w-6 md:w-7 h-6 md:h-7 text-purple-300 transition-transform duration-300 group-hover:scale-110" />
+          <FiServer className="w-6 md:w-7 h-6 md:h-7 text-[#d8c9a3] transition-transform duration-300 group-hover:scale-110" />
           
           {/* Animated Pulsing Rings */}
-          <motion.div className="absolute inset-0 rounded-full border border-purple-400/40 pointer-events-none"
+          <motion.div className="absolute inset-0 rounded-full border border-white/25 pointer-events-none"
             initial={{ scale: 1, opacity: 1 }}
             animate={{ scale: 2, opacity: 0 }}
             transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut' }}
           />
-          <motion.div className="absolute inset-0 rounded-full border border-[var(--color-pink-500)]/30 pointer-events-none"
+          <motion.div className="absolute inset-0 rounded-full border border-[#c9a86a]/30 pointer-events-none"
             initial={{ scale: 1, opacity: 1 }}
             animate={{ scale: 2.2, opacity: 0 }}
             transition={{ duration: 2.5, repeat: Infinity, delay: 0.8, ease: 'easeOut' }}
@@ -134,7 +134,7 @@ export default function InteractiveArchitecture() {
         </div>
         
         {/* Gateway Label */}
-        <div className="absolute -bottom-7 whitespace-nowrap text-[9px] md:text-[10px] font-mono text-purple-200/90 uppercase tracking-[0.2em] bg-black/60 px-2.5 py-1 rounded-full backdrop-blur-md border border-purple-500/30 shadow-lg">
+        <div className="absolute -bottom-7 whitespace-nowrap text-[9px] md:text-[10px] font-mono text-white/80 uppercase tracking-[0.2em] bg-black/60 px-2.5 py-1 rounded-full backdrop-blur-md border border-[#c9a86a]/30 shadow-lg">
           API Gateway
         </div>
       </motion.div>
