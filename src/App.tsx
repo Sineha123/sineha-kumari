@@ -4,20 +4,23 @@ import {
   Bot, Brain, Eye, Zap, BookOpen, Code2, ShoppingBag, Lock,
   Gamepad2, Bitcoin, Users, CalendarCheck, Video,
   ExternalLink, Mail, Phone, MapPin,
-  Award, Trophy, Briefcase, GraduationCap, Globe, Cpu,
+  Award, Trophy, Briefcase, GraduationCap, Globe, Cpu, Activity,
 } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import LenisProvider from './LenisProvider'
 import BentoLayout from './BentoLayout'
 import LightPillar from './components/LightPillar'
 import ExpandedView from './components/ExpandedView'
+import SplashScreen from './components/SplashScreen'
+import CursorGlow from './components/CursorGlow'
+import LiquidBackground from './components/LiquidBackground'
 import type { SectionMeta } from './components/ExpandedView'
 import './index.css'
 
 /* ─── Shared glass card ─── */
 function GlassCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10 ${className}`}>
+    <div className={`sk-glass-hover bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10 ${className}`}>
       {children}
     </div>
   );
@@ -369,6 +372,9 @@ const PROJECT_ICON_MAP: Record<string, React.ElementType> = {
   users: Users,
   calendar: CalendarCheck,
   video: Video,
+  pulse: Activity,
+  echo: Globe,
+  portfolio: Code2,
 };
 
 interface Project {
@@ -383,6 +389,33 @@ interface Project {
 
 function ProjectsContent() {
   const projects: Project[] = [
+    {
+      name: 'NVIAM Pulse',
+      color: '#c9a86a',
+      iconKey: 'pulse',
+      desc: 'A full-stack platform project with a clean dashboard-style interface, responsive layouts, and a modern web stack — built to present data and workflows in a fast, polished UI.',
+      tags: ['Full-Stack', 'Web App', 'Dashboard', 'Responsive UI'],
+      github: null,
+      live: null,
+    },
+    {
+      name: 'Hyderabad Citizen Echo',
+      color: '#d8dde3',
+      iconKey: 'echo',
+      desc: 'A civic-tech web platform for Hyderabad citizens to share local issues and community updates through a clean, accessible interface — designed around real neighbourhood problems.',
+      tags: ['Civic Tech', 'Web Platform', 'Community', 'Hyderabad'],
+      github: null,
+      live: null,
+    },
+    {
+      name: 'This Portfolio — Bento + Ballpit',
+      color: '#e8e2d5',
+      iconKey: 'portfolio',
+      desc: 'The site you are looking at: a bento-grid portfolio with an animated Ballpit physics background, liquid ripple effects, golden cursor glow, splash screen, and expanded section views. React + TypeScript + Framer Motion.',
+      tags: ['React', 'TypeScript', 'Framer Motion', 'Canvas', 'Tailwind'],
+      github: 'https://github.com/Sineha123/sineha-kumari',
+      live: 'https://sineha-kumari.vercel.app',
+    },
     {
       name: 'MEGAN AI Assistant',
       color: '#c7ccd4',
@@ -509,17 +542,34 @@ function ProjectsContent() {
           A portfolio built across AI assistants, full-stack applications, computer vision, cryptography, e-commerce, and automation — each project driven by real-world problems and shipped with production-quality code.
         </p>
       </GlassCard>
+      <a
+        href="https://github.com/Sineha123?tab=repositories"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="sk-project-card group flex items-center gap-4 rounded-3xl border border-[#c9a86a]/35 bg-[#c9a86a]/[0.07] p-6 backdrop-blur-md md:p-7"
+      >
+        <div className="sk-project-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#c9a86a]/40 bg-[#c9a86a]/15">
+          <FaGithub size={22} className="text-[#e8e2d5]" />
+        </div>
+        <div className="flex-1">
+          <h3 className="text-base font-semibold text-white md:text-lg">More on GitHub</h3>
+          <p className="mt-0.5 text-sm leading-relaxed text-white/50">
+            Browse all my repositories — AI tools, full-stack apps, automation workflows and experiments.
+          </p>
+        </div>
+        <ExternalLink size={18} className="shrink-0 text-[#c9a86a] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+      </a>
       {projects.map((proj) => {
         const Icon = PROJECT_ICON_MAP[proj.iconKey];
         return (
           <div
             key={proj.name}
-            className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-8"
+            className="sk-project-card bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-8"
             style={{ borderLeft: `3px solid ${proj.color}50` }}
           >
             <div className="flex items-start gap-4 mb-3">
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
+                className="sk-project-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
                 style={{ backgroundColor: `${proj.color}18`, border: `1px solid ${proj.color}30` }}
               >
                 <Icon size={18} style={{ color: proj.color }} />
@@ -547,7 +597,7 @@ function ProjectsContent() {
                     href={proj.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors text-white/55 hover:text-white/90 text-xs font-mono"
+                    className="sk-btn-glow flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white/55 hover:text-white/90 text-xs font-mono"
                   >
                     <FaGithub size={12} />
                     GitHub
@@ -558,7 +608,7 @@ function ProjectsContent() {
                     href={proj.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-mono transition-all hover:opacity-80"
+                    className="sk-btn-glow flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-mono hover:opacity-90"
                     style={{ borderColor: `${proj.color}40`, backgroundColor: `${proj.color}15`, color: proj.color }}
                   >
                     <ExternalLink size={12} />
@@ -623,7 +673,7 @@ function ContactContent() {
             href={contact.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-200 group"
+            className="sk-btn-glow flex items-center gap-4 p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 group"
           >
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
@@ -638,6 +688,29 @@ function ContactContent() {
           </a>
         ))}
       </div>
+
+      <GlassCard>
+        <div className="flex flex-col items-center gap-4 text-center">
+          <div className="flex items-center gap-2.5">
+            <FaGithub size={19} className="text-[#c9a86a]" />
+            <h3 className="text-base font-semibold text-white md:text-lg">Explore My GitHub</h3>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-white/50">
+            All project code, experiments and this portfolio's source live on GitHub.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href="https://github.com/Sineha123?tab=repositories" target="_blank" rel="noopener noreferrer" className="sk-btn-glow rounded-full border border-[#c9a86a]/60 bg-[#c9a86a]/12 px-5 py-2 text-sm font-medium text-[#e8e2d5]">
+              All Repositories
+            </a>
+            <a href="https://github.com/Sineha123/sineha-kumari" target="_blank" rel="noopener noreferrer" className="sk-btn-glow rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-medium text-white/80">
+              Portfolio Repo
+            </a>
+            <a href="https://github.com/Sineha123" target="_blank" rel="noopener noreferrer" className="sk-btn-glow rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-medium text-white/80">
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+      </GlassCard>
 
       <GlassCard>
         <div className="text-center">
@@ -714,6 +787,9 @@ function App() {
 
   return (
     <LayoutGroup>
+      <SplashScreen />
+      <CursorGlow />
+      <LiquidBackground />
       {backgroundAlive && (
         <div className="fixed inset-0 z-[-1] pointer-events-none w-screen h-screen">
           <LightPillar
