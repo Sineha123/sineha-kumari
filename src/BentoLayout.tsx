@@ -2,9 +2,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BorderGlow from './components/BorderGlow';
 import Ballpit from './components/Ballpit';
-import GradientText from './components/GradientText';
 import ProcessFlow from './components/ProcessFlow';
-import RippleGrid from './components/RippleGrid';
 import InteractiveArchitecture from './components/InteractiveArchitecture';
 import { FiActivity, FiZap, FiDatabase, FiMail, FiArrowDown } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
@@ -82,8 +80,6 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
   const rad = useResponsiveRadius();
   const boxRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [roleIndex, setRoleIndex] = useState(0);
-  const spotlightRaf = useRef(0);
-  const spotlightAt = useRef(0);
 
   useEffect(() => {
     const id = window.setInterval(
@@ -93,21 +89,6 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
     return () => window.clearInterval(id);
   }, []);
 
-  /* Cursor spotlight: writes --mx/--my on the hovered bento box (rAF-throttled) */
-  const handleSpotlight = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const now = performance.now();
-    if (now - spotlightAt.current < 50) return;
-    spotlightAt.current = now;
-    const target = (e.target as HTMLElement).closest<HTMLElement>('.sk-bento-box');
-    if (!target) return;
-    const { clientX, clientY } = e;
-    cancelAnimationFrame(spotlightRaf.current);
-    spotlightRaf.current = requestAnimationFrame(() => {
-      const rect = target.getBoundingClientRect();
-      target.style.setProperty('--mx', `${clientX - rect.left}px`);
-      target.style.setProperty('--my', `${clientY - rect.top}px`);
-    });
-  }, []);
 
   const glowConfig = {
     edgeSensitivity: 30,
@@ -135,7 +116,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
   return (
     <div className="w-full max-w-[1600px] mx-auto px-1 md:px-2 lg:px-3 py-4 md:py-8 min-h-[150vh] text-white">
       {/* Showcase header — centered, animated, name prominent */}
-      <header className="sk-reveal relative mb-12 mt-8 md:mt-16 px-4 text-center" style={{ animationDelay: '0.05s' }}>
+      <header className="sk-reveal relative mb-10 mt-8 md:mt-14 px-4 text-center" style={{ animationDelay: '0.05s' }}>
         {/* floating gold/grey orbs */}
         <span aria-hidden="true" className="sk-float-orb left-[12%] top-6 hidden h-3 w-3 bg-[#c9a86a]/70 shadow-[0_0_18px_rgba(201,168,106,0.8)] md:block" />
         <span aria-hidden="true" className="sk-float-orb right-[14%] top-16 hidden h-2 w-2 bg-white/60 shadow-[0_0_14px_rgba(255,255,255,0.7)] md:block" style={{ animationDelay: '1.4s' }} />
@@ -156,7 +137,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
           <span aria-hidden="true" className="sk-pulse-dot absolute bottom-1.5 right-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#0e1013] bg-[#c9a86a]" />
         </div>
 
-        <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-[#c9a86a]/40 bg-[#c9a86a]/10 px-4 py-1.5 backdrop-blur-sm">
+        <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-[#c9a86a]/40 bg-[#c9a86a]/10 px-4 py-1.5">
           <span aria-hidden="true" className="sk-pulse-dot h-2 w-2 rounded-full bg-[#c9a86a]" />
           <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#e8e2d5]">Open to Remote Roles</span>
         </div>
@@ -194,13 +175,13 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
           >
             View Projects
           </button>
-          <a href="https://github.com/Sineha123" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="sk-btn-glow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/80 backdrop-blur-sm">
+          <a href="https://github.com/Sineha123" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="sk-btn-glow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/80">
             <FaGithub size={15} /> GitHub
           </a>
-          <a href="https://www.linkedin.com/in/sineha-kumari-050a63265/" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="sk-btn-glow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/80 backdrop-blur-sm">
+          <a href="https://www.linkedin.com/in/sineha-kumari-050a63265/" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="sk-btn-glow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/80">
             <FaLinkedin size={15} /> LinkedIn
           </a>
-          <a href="mailto:sneharani817@gmail.com" onClick={(e) => e.stopPropagation()} className="sk-btn-glow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/80 backdrop-blur-sm">
+          <a href="mailto:sneharani817@gmail.com" onClick={(e) => e.stopPropagation()} className="sk-btn-glow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/80">
             <FiMail size={15} /> Email
           </a>
         </div>
@@ -208,7 +189,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         {/* truthful stats pills */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           {['16+ Projects', '4 Internships', "SZABIST '27", 'Hyderabad · Remote-ready'].map((stat) => (
-            <span key={stat} className="sk-pill-pop rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-mono text-white/55 backdrop-blur-sm">
+            <span key={stat} className="sk-pill-pop rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-mono text-white/55">
               {stat}
             </span>
           ))}
@@ -230,19 +211,8 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         </button>
       </header>
 
-      {/* Premium animated wave divider */}
-      <div aria-hidden="true" className="relative mx-auto mb-10 h-14 max-w-5xl overflow-hidden md:mb-14 md:h-20">
-        <svg className="sk-header-wave absolute left-0 top-0 h-full w-[200%]" viewBox="0 0 2880 120" preserveAspectRatio="none">
-          <path d="M0,62 C240,18 480,104 720,62 C960,20 1200,104 1440,62 C1680,20 1920,104 2160,62 C2400,20 2640,104 2880,62" fill="none" stroke="rgba(201,168,106,0.55)" strokeWidth="2" />
-          <path d="M0,78 C240,38 480,116 720,78 C960,40 1200,116 1440,78 C1680,40 1920,116 2160,78 C2400,40 2640,116 2880,78" fill="none" stroke="rgba(216,221,227,0.28)" strokeWidth="1.4" />
-          <path d="M0,46 C240,8 480,86 720,46 C960,8 1200,86 1440,46 C1680,8 1920,86 2160,46 C2400,8 2640,86 2880,46" fill="none" stroke="rgba(154,163,174,0.22)" strokeWidth="1.2" />
-        </svg>
-        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#c9a86a] drop-shadow-[0_0_10px_rgba(201,168,106,0.8)]">◆</span>
-        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0f0f11] to-transparent" />
-        <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0f0f11] to-transparent" />
-      </div>
 
-      <div onMouseMove={handleSpotlight} className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[250px]">
+      <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[250px]">
         
         {/* 1. Hero Section — 3 rows tall */}
         <div ref={setRef(0)} className="sk-bento-box sk-reveal col-span-1 md:col-span-4 lg:col-span-4 row-span-4 md:row-span-3 cursor-pointer" style={{ animationDelay: '0.18s' }} onClick={() => handleClick(0)}>
@@ -258,17 +228,10 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                   <motion.div layoutId="card-profile" className="flex flex-col gap-4 mt-4 md:mt-0">
                     <h2 className="text-[2.2rem] md:text-[3.5rem] lg:text-[4.5rem] xl:text-[5rem] font-bold tracking-tighter leading-[1]">
                       <span className="text-white">Digital craft that feels closer to an </span>
-                      <GradientText
-                        colors={["#ffffff", "#9aa3ae", "#c9a86a", "#ffffff"]}
-                        animationSpeed={10}
-                        showBorder={false}
-                        className="inline"
-                      >
-                        experience
-                      </GradientText>
+                      <span className="sk-gradient-text">experience</span>
                       <span className="text-white"> than a website.</span>
                     </h2>
-                    <div className="backdrop-blur-sm border border-white/[0.07] rounded-2xl px-5 py-3.5 w-fit max-w-md" style={{ backgroundColor: 'rgba(14,16,19,0.6)' }}>
+                    <div className=" border border-white/[0.07] rounded-2xl px-5 py-3.5 w-fit max-w-md" style={{ backgroundColor: 'rgba(14,16,19,0.6)' }}>
                       <p className="text-white/50 text-sm md:text-base lg:text-lg font-light leading-relaxed">Engineered for founders, studios &amp; technical brands that want more atmosphere, more trust, and more intent.</p>
                     </div>
                   </motion.div>
@@ -286,22 +249,8 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         <div ref={setRef(1)} className="sk-bento-box sk-reveal col-span-1 md:col-span-2 lg:col-span-2 !row-span-4 md:!row-span-3 lg:!row-span-3" style={{ minHeight: 'auto', animationDelay: '0.3s' }}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
             <div className="relative h-full overflow-hidden" style={{ borderRadius: `${rad}px` }}>
-              {/* RippleGrid background */}
-              <div className="absolute inset-0 z-0 overflow-hidden" style={{ borderRadius: `${rad}px` }}>
-                <RippleGrid
-                  enableRainbow={false}
-                  gridColor="#7d8590"
-                  rippleIntensity={0.04}
-                  gridSize={16}
-                  gridThickness={8}
-                  mouseInteraction={true}
-                  mouseInteractionRadius={0.7}
-                  glowIntensity={0.2}
-                  opacity={0.65}
-                  fadeDistance={1.8}
-                  vignetteStrength={1.6}
-                />
-              </div>
+              {/* Static dot-grid background */}
+              <div aria-hidden="true" className="sk-dot-grid absolute inset-0 z-0 overflow-hidden" style={{ borderRadius: `${rad}px` }} />
               {/* Foreground content */}
               <div className="relative z-10 h-full flex flex-col gap-3 md:gap-4 p-5 md:p-7 lg:p-8 overflow-hidden">
                 
@@ -322,36 +271,25 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                   </div>
                   <div className="px-4 py-3 font-mono text-[11px] md:text-xs leading-[1.8]">
                     {CODE_LINES.map((line, i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.3 + i * 0.1, duration: 0.35, ease: 'easeOut' }}
-                        className="flex"
-                      >
+                      <div key={i} className="flex">
                         <span style={{ color: line.color }}>{line.prefix}</span>
                         <span className="text-white/50">{line.text}</span>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Tech stack pills — all from CV */}
                 <div className="flex flex-wrap gap-1.5 shrink-0">
-                  {TECH_PILLS.map((pill, i) => (
-                    <motion.div
+                  {TECH_PILLS.map((pill) => (
+                    <div
                       key={pill.name}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.4 + i * 0.04, type: 'spring', stiffness: 280, damping: 20 }}
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="sk-pill-pop flex cursor-default items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/[0.08] text-[10px] md:text-xs font-medium backdrop-blur-sm"
+                      className="sk-pill-pop flex cursor-default items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/[0.08] text-[10px] md:text-xs font-medium"
                       style={{ backgroundColor: 'rgba(14,16,19,0.55)' }}
                     >
                       <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: pill.color, boxShadow: `0 0 6px ${pill.color}60` }}></div>
                       <span className="text-white/65">{pill.name}</span>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
 
@@ -386,7 +324,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         <div ref={setRef(2)} className="sk-bento-box sk-reveal col-span-1 md:col-span-2 lg:col-span-2 row-span-1" style={{ animationDelay: '0.42s' }}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
             <div className="flex h-full cursor-pointer flex-col justify-between p-6 md:p-7" onClick={() => handleClick(2)}>
-              <motion.span layoutId="label-info" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">03 / Info</motion.span>
+              <motion.span layoutId="label-info" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full">03 / Info</motion.span>
               <motion.div layoutId="card-info" className="flex flex-col gap-2">
                 <h2 className="text-xl font-medium text-white/85">Open to Remote Roles</h2>
                 <p className="text-white/35 text-sm">Education · Courses · Certificates · Achievements</p>
@@ -406,7 +344,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         <div ref={setRef(3)} className="sk-bento-box sk-reveal col-span-1 md:col-span-2 lg:col-span-4 row-span-1 cursor-pointer" style={{ animationDelay: '0.52s' }} onClick={() => handleClick(3)}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
             <div className="p-6 md:p-8 h-full flex flex-col justify-between">
-              <motion.span layoutId="label-experience" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">04 / Experience</motion.span>
+              <motion.span layoutId="label-experience" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full">04 / Experience</motion.span>
               <motion.div layoutId="card-experience" className="flex flex-col gap-1">
                 <h2 className="text-xl md:text-3xl font-medium text-white/70">RadixTech · DecodeLabs · GAO Tek · iTeck</h2>
                 <p className="text-white/30 text-sm hidden md:block">Web Dev → Full-Stack → AI → Automation. Click to explore.</p>
@@ -419,7 +357,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         <div ref={setRef(4)} className="sk-bento-box sk-reveal col-span-1 md:col-span-4 lg:col-span-3 row-span-1 cursor-pointer" style={{ animationDelay: '0.62s' }} onClick={() => handleClick(4)}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
             <div className="p-6 md:p-8 h-full flex flex-col justify-between">
-              <motion.span layoutId="label-projects" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">05 / Projects</motion.span>
+              <motion.span layoutId="label-projects" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full">05 / Projects</motion.span>
               <motion.div layoutId="card-projects" className="flex flex-col gap-1">
                 <h2 className="text-xl font-medium text-white/70">MEGAN AI · MindScribe · Green Code · NVIAM IDE</h2>
                 <p className="text-white/30 text-sm hidden md:block">16 AI &amp; full-stack projects with GitHub repos. Click to explore.</p>
@@ -432,7 +370,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         <div ref={setRef(5)} className="sk-bento-box sk-reveal col-span-1 md:col-span-4 lg:col-span-3 row-span-1 cursor-pointer" style={{ animationDelay: '0.72s' }} onClick={() => handleClick(5)}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
             <div className="p-6 md:p-8 h-full flex flex-col justify-between">
-              <motion.span layoutId="label-contact" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">06 / Contact</motion.span>
+              <motion.span layoutId="label-contact" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full">06 / Contact</motion.span>
               <motion.div layoutId="card-contact" className="flex flex-col gap-1">
                 <h2 className="text-xl font-medium text-white/70">sneharani817@gmail.com</h2>
                 <p className="text-white/30 text-sm hidden md:block">+92 333 1368255 · LinkedIn · GitHub</p>

@@ -8,9 +8,7 @@ import {
   Sparkles, BadgeCheck, BookOpenCheck, Target, Layers,
 } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import LenisProvider from './LenisProvider'
 import BentoLayout from './BentoLayout'
-import LightPillar from './components/LightPillar'
 import ExpandedView from './components/ExpandedView'
 import SplashScreen from './components/SplashScreen'
 import CursorGlow from './components/CursorGlow'
@@ -22,9 +20,9 @@ import './index.css'
 function slideProps(index: number) {
   const fromLeft = index % 2 === 0;
   return {
-    initial: { opacity: 0, x: fromLeft ? -48 : 48, scale: 0.985 },
-    whileInView: { opacity: 1, x: 0, scale: 1 },
-    viewport: { once: false, amount: 0.08 },
+    initial: { opacity: 0, x: fromLeft ? -36 : 36 },
+    whileInView: { opacity: 1, x: 0 },
+    viewport: { once: true, amount: 0.05 },
     transition: {
       type: 'spring' as const,
       stiffness: 92,
@@ -48,7 +46,7 @@ function GlassCard({
 }) {
   return (
     <motion.div {...slideProps(slide)} className="h-full">
-      <div className={`sk-glass sk-glass-lift ${featured ? 'sk-glass-auto ' : ''}h-full rounded-3xl p-6 md:p-10 ${className}`}>
+      <div className={`sk-glass sk-glass-lift ${featured ? '' : ''}h-full rounded-3xl p-6 md:p-10 ${className}`}>
         {children}
       </div>
     </motion.div>
@@ -737,7 +735,7 @@ function ProjectsContent() {
         href="https://github.com/Sineha123?tab=repositories"
         target="_blank"
         rel="noopener noreferrer"
-        className="sk-glass sk-glass-auto sk-project-card group flex items-center gap-4 rounded-3xl p-6 md:p-7"
+        className="sk-glass sk-project-card group flex items-center gap-4 rounded-3xl p-6 md:p-7"
       >
         <div className="sk-project-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#c9a86a]/40 bg-[#c9a86a]/15">
           <FaGithub size={22} className="text-[#e8e2d5]" />
@@ -948,7 +946,7 @@ function App() {
       ...section,
       children: SECTION_CONTENT[section.id] ?? (
         <div className="space-y-8">
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 md:p-12">
+          <div className="bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12">
             <h3 className="text-2xl md:text-3xl font-medium text-white/90 mb-6">{section.label}</h3>
             <p className="text-white/60 text-lg leading-relaxed">Content coming soon.</p>
           </div>
@@ -984,29 +982,15 @@ function App() {
       <CursorGlow />
       <LiquidBackground />
       {backgroundAlive && (
-        <div className="fixed inset-0 z-[-1] pointer-events-none hidden h-screen w-screen md:block">
-          <LightPillar
-            topColor="#2f353d"
-            bottomColor="#c9a86a"
-            intensity={0.25}
-            rotationSpeed={0.25}
-            glowAmount={0.002}
-            pillarWidth={6.9}
-            pillarHeight={0.7}
-            noiseIntensity={0.15}
-            pillarRotation={64}
-            interactive={false}
-            mixBlendMode="screen"
-            quality="low"
-          />
-        </div>
+        <div
+          aria-hidden="true"
+          className="sk-static-ambience pointer-events-none fixed inset-0 z-[-1] hidden h-screen w-screen md:block"
+        />
       )}
 
       {backgroundAlive && (
         <div className="relative z-10">
-          <LenisProvider>
-            <BentoLayout onBoxClick={handleBoxClick} />
-          </LenisProvider>
+          <BentoLayout onBoxClick={handleBoxClick} />
         </div>
       )}
 

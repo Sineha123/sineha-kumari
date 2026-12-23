@@ -15,10 +15,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Lenis smooth scroll */
-  html.lenis, html.lenis body {
-    height: auto;
-  }
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
   }
@@ -54,11 +50,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: sk-shine-move 8s ease-in-out infinite;
-}
-@keyframes sk-shine-move {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  background-position: 32% 50%;
 }
 
 /* Rotating conic gold ring around header photo */
@@ -67,7 +59,6 @@
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2.5px));
   animation: sk-rotate 7s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(201,168,106,0.4));
 }
 @keyframes sk-rotate { to { transform: rotate(360deg); } }
 
@@ -80,7 +71,6 @@
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   animation: sk-rotate 2.6s linear infinite;
-  filter: drop-shadow(0 0 7px rgba(201,168,106,0.45));
 }
 .sk-splash-word {
   opacity: 0;
@@ -92,7 +82,7 @@
   width: 0%;
   background: linear-gradient(90deg, #454c58, #c9a86a, #e8e2d5);
   box-shadow: 0 0 14px rgba(201,168,106,0.65);
-  animation: sk-progress-fill 1.55s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: sk-progress-fill 1.05s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 @keyframes sk-progress-fill { to { width: 100%; } }
 .sk-splash-sweep {
@@ -123,23 +113,10 @@
   border-radius: 44px;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
 }
-.sk-bento-box::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 44px;
-  pointer-events: none;
-  z-index: 30;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  background:
-    radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(201,168,106,0.16), rgba(255,255,255,0.05) 42%, transparent 68%);
-}
 .sk-bento-box:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 34px rgba(0,0,0,0.5), 0 0 18px rgba(201,168,106,0.12);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.5), 0 0 14px rgba(201,168,106,0.10);
 }
-.sk-bento-box:hover::after { opacity: 1; }
 .sk-bento-box:active { transform: translateY(-2px) scale(0.992); }
 
 /* Expanded-view glass cards */
@@ -204,11 +181,7 @@
   position: absolute;
   border-radius: 9999px;
   pointer-events: none;
-  animation: sk-float-y 7s ease-in-out infinite;
-}
-@keyframes sk-float-y {
-  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.55; }
-  50% { transform: translateY(-16px) translateX(8px); opacity: 1; }
+  opacity: 0.75;
 }
 
 /* Pulsing availability dot */
@@ -258,10 +231,8 @@
   isolation: isolate;
   background:
     linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.035) 34%, rgba(201,168,106,0.055) 72%, rgba(20,23,28,0.22) 100%),
-    linear-gradient(180deg, rgba(58,64,72,0.42), rgba(23,27,33,0.55));
+    linear-gradient(180deg, rgba(44,50,59,0.78), rgba(18,21,26,0.86));
   border: 1px solid rgba(201,168,106,0.24);
-  backdrop-filter: blur(9px) saturate(1.1);
-  -webkit-backdrop-filter: blur(9px) saturate(1.1);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.16),
     inset 0 -18px 34px rgba(0,0,0,0.20),
@@ -295,25 +266,6 @@
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.45s ease;
 }
 .sk-glass-lift:hover { transform: translateY(-4px); }
-/* slow automatic light sweep on featured glass */
-.sk-glass-auto::after {
-  content: '';
-  position: absolute;
-  top: -35%;
-  bottom: -35%;
-  width: 30%;
-  left: -42%;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.07), rgba(201,168,106,0.10), transparent);
-  transform: skewX(-16deg);
-  animation: sk-glass-auto-sweep 11s ease-in-out infinite;
-}
-@keyframes sk-glass-auto-sweep {
-  0%, 55% { left: -42%; opacity: 0; }
-  68% { opacity: 1; }
-  92%, 100% { left: 118%; opacity: 0; }
-}
 /* project cards are framer-animated: no CSS transform transition fight */
 .sk-project-card {
   transition: border-color 0.4s ease, box-shadow 0.45s ease, background-color 0.4s ease;
@@ -327,7 +279,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: sk-shine-move 9s ease-in-out infinite;
+  background-position: 32% 50%;
 }
 .sk-gold-divider {
   height: 1px;
@@ -365,11 +317,6 @@
   background: #c9a86a;
   border: 2px solid #14171c;
   box-shadow: 0 0 0 4px rgba(201,168,106,0.18), 0 0 18px rgba(201,168,106,0.75);
-  animation: sk-timeline-pulse 2.2s ease-in-out infinite;
-}
-@keyframes sk-timeline-pulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(201,168,106,0.22), 0 0 14px rgba(201,168,106,0.55); }
-  50% { box-shadow: 0 0 0 7px rgba(201,168,106,0.08), 0 0 24px rgba(201,168,106,0.85); }
 }
 @media (min-width: 768px) {
   .sk-timeline-dot { left: -32px; }
@@ -387,49 +334,29 @@
 .sk-inner-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(28px);
+  filter: blur(18px);
 }
 .sk-inner-orb-gold {
-  width: 460px; height: 460px; right: -150px; top: -210px;
+  width: 380px; height: 380px; right: -150px; top: -210px;
   background: radial-gradient(circle, rgba(201,168,106,0.30), rgba(201,168,106,0.06) 58%, transparent 72%);
-  animation: sk-orb-drift-a 22s ease-in-out infinite;
 }
 .sk-inner-orb-grey {
-  width: 520px; height: 520px; left: -220px; bottom: -260px;
+  width: 420px; height: 420px; left: -220px; bottom: -260px;
   background: radial-gradient(circle, rgba(69,76,88,0.55), rgba(69,76,88,0.12) 58%, transparent 72%);
-  animation: sk-orb-drift-b 26s ease-in-out infinite;
 }
 .sk-inner-orb-cream {
   width: 320px; height: 320px; left: 42%; top: 34%;
   background: radial-gradient(circle, rgba(216,201,163,0.15), rgba(216,201,163,0.03) 58%, transparent 72%);
-  animation: sk-orb-drift-a 30s ease-in-out infinite reverse;
-}
-@keyframes sk-orb-drift-a {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-56px, 42px) scale(1.08); }
-}
-@keyframes sk-orb-drift-b {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(64px, -38px) scale(1.06); }
 }
 .sk-inner-dust {
   position: absolute;
   border-radius: 9999px;
   background: #d8c9a3;
   box-shadow: 0 0 6px rgba(201,168,106,0.7);
-  animation: sk-dust-twinkle 3.6s ease-in-out infinite;
+  opacity: 0.55;
 }
-@keyframes sk-dust-twinkle {
-  0%, 100% { opacity: 0.18; transform: translateY(0); }
-  50% { opacity: 0.9; transform: translateY(-14px); }
-}
-/* inner bottom waves slide sideways (path period = half the 200% width) */
-.sk-inner-waves { animation: sk-wave-slide 24s linear infinite; }
-.sk-header-wave { animation: sk-wave-slide 19s linear infinite; }
-@keyframes sk-wave-slide {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
+/* inner bottom waves: static layered shape (sliding 200%-wide SVG repainted
+   every frame and was a visible lag source; shape/glow kept, motion removed) */
 
 /* Slim gold scrollbar inside expanded sections */
 .sk-scroll { scrollbar-width: thin; scrollbar-color: rgba(201,168,106,0.55) rgba(255,255,255,0.05); }
@@ -441,9 +368,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sk-glass-auto::after,
   .sk-inner-waves,
-  .sk-header-wave,
   .sk-inner-orb,
   .sk-inner-dust,
   .sk-timeline-dot,
@@ -463,8 +388,6 @@
 ════════════════════════════════════════════ */
 @media (max-width: 767px) {
   .sk-glass {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,0.16),
       0 8px 20px rgba(0,0,0,0.38);
@@ -474,21 +397,12 @@
       inset 0 1px 0 rgba(255,255,255,0.2),
       0 10px 24px rgba(0,0,0,0.45);
   }
-  /* Tailwind blur utilities: cap at 4px on phones */
-  .backdrop-blur-sm, .backdrop-blur-md {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-  }
   /* one inner orb only; no auto sweep; slower waves */
   .sk-inner-orb-grey, .sk-inner-orb-cream { display: none; }
-  .sk-inner-orb-gold { width: 320px; height: 320px; filter: blur(22px); }
-  .sk-glass-auto::after { display: none; }
-  .sk-inner-waves { animation-duration: 34s; }
-  .sk-header-wave { animation-duration: 28s; }
+  .sk-inner-orb-gold { width: 320px; height: 320px; filter: blur(14px); }
   .sk-inner-dust { box-shadow: none; }
   /* no hover lift/shadow churn on touch */
   .sk-bento-box:hover { transform: none; box-shadow: none; }
-  .sk-bento-box::after { display: none; }
   .sk-glass-lift:hover, .sk-glass-hover:hover { transform: none; }
 }
 
@@ -496,4 +410,53 @@
 html, body, #root { overflow-x: clip; }
 @supports not (overflow: clip) {
   html, body, #root { overflow-x: hidden; }
+}
+
+/* ════════════════════════════════════════════
+   SK SMOOTH v2 — static replacements for WebGL
+   static CSS replacements
+════════════════════════════════════════════ */
+
+/* Pure-CSS bento border glow (was pointer-tracking JS) */
+.sk-border-glow {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201,168,106,0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    inset 0 0 0 1px rgba(255,255,255,0.03),
+    0 10px 28px rgba(0,0,0,0.42);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.sk-border-glow:hover {
+  border-color: rgba(201,168,106,0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.10),
+    0 14px 32px rgba(0,0,0,0.5),
+    0 0 18px rgba(201,168,106,0.13);
+}
+
+/* Static gradient text (static CSS) */
+.sk-gradient-text {
+  background: linear-gradient(100deg, #ffffff, #9aa3ae 38%, #c9a86a 68%, #e8e2d5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Static dot grid (static CSS) */
+.sk-dot-grid {
+  background-image: radial-gradient(rgba(154,163,174,0.20) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 42%, black 30%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 42%, black 30%, transparent 88%);
+  opacity: 0.55;
+}
+
+/* Static ambience (static CSS): gold pillar glow, zero JS */
+.sk-static-ambience {
+  background:
+    linear-gradient(115deg, transparent 42%, rgba(201,168,106,0.055) 52%, rgba(232,226,213,0.035) 57%, transparent 68%),
+    radial-gradient(900px 560px at 82% -8%, rgba(201,168,106,0.10), transparent 60%),
+    radial-gradient(820px 520px at 6% 108%, rgba(69,76,88,0.34), transparent 62%);
 }
