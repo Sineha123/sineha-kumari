@@ -1,802 +1,842 @@
-const skills = [
+const marqueeSkills = [
+  "React", "Node.js", "FastAPI", "Python", "TypeScript", "LLM Integrations",
+  "RAG", "n8n Automation", "MongoDB", "PostgreSQL", "REST APIs", "Tailwind CSS",
+  "Express", "Groq AI", "Gemini", "Docker", "OpenCV", "WebSockets",
+];
+
+const stats = [
+  { value: "6", label: "Featured projects" },
+  { value: "4", label: "Internships & trainee roles" },
+  { value: "2024 — Present", label: "Remote project work" },
+  { value: "Jan 2027", label: "Expected graduation, BS Software Engineering" },
+];
+
+const services = [
   {
-    title: "Frontend",
-    items: ["React", "JavaScript", "TypeScript", "Tailwind CSS", "Vite", "HTML / CSS", "Bootstrap"],
+    numeral: "I",
+    title: "Full-Stack Web Applications",
+    text: "Complete web products from interface to database — responsive React frontends with Node.js or FastAPI backends, authentication, and clean, maintainable code.",
+    tags: ["React", "Node.js", "FastAPI", "TypeScript"],
   },
   {
-    title: "Backend & APIs",
-    items: ["Node.js", "Express.js", "FastAPI", "Python", "REST APIs", "WebSockets", "Socket.IO"],
-  },
-  {
-    title: "Databases",
-    items: ["MongoDB", "MySQL", "PostgreSQL", "SQLite"],
-  },
-  {
+    numeral: "II",
     title: "AI & Automation",
-    items: ["LLM Integrations", "RAG", "n8n", "Groq AI", "Gemini", "OpenCV", "Pandas", "NumPy"],
+    text: "Practical AI features that save real time — LLM chatbots, retrieval-augmented answers over your own documents, and n8n workflows that connect your tools.",
+    tags: ["LLM APIs", "RAG", "n8n", "Groq", "Gemini"],
   },
   {
-    title: "Tools & Testing",
-    items: ["Git", "GitHub", "Docker", "Playwright", "Selenium", "Jest", "Vitest"],
+    numeral: "III",
+    title: "APIs, Dashboards & Data",
+    text: "REST APIs, admin dashboards, and data views that stay fast and readable — designed around the people who use them every day.",
+    tags: ["REST APIs", "MongoDB", "PostgreSQL", "MySQL"],
   },
+];
+
+const skillGroups = [
+  { title: "Frontend", skills: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Vite", "HTML & CSS", "Bootstrap", "Monaco Editor"] },
+  { title: "Backend & APIs", skills: ["Node.js", "Express", "FastAPI", "Python", "PHP", "Java", "REST APIs", "WebSockets / Socket.IO"] },
+  { title: "Databases", skills: ["MongoDB", "MySQL", "PostgreSQL", "SQLite", "SQL"] },
+  { title: "AI & Automation", skills: ["LLM Integrations", "RAG", "n8n", "Groq AI", "Gemini", "Browser Automation", "OpenCV", "Pandas", "NumPy"] },
+  { title: "Tools & Testing", skills: ["Git & GitHub", "Docker", "Playwright", "Selenium"] },
 ];
 
 const projects = [
   {
-    name: "NVIAM Pulse",
-    tag: "AI Marketing Operations Platform",
-    description:
-      "Full-stack platform for AI-assisted LinkedIn content creation, approval workflows and scheduled publishing, with lead discovery, deduplication, business-fit scoring, signed webhooks, health monitoring and automated tests.",
-    tech: ["React", "Node.js", "Express", "MongoDB", "n8n", "Groq AI", "Tailwind CSS", "Jest", "Vitest"],
+    title: "NVIAM Pulse",
+    text: "A real-time, dashboard-style web application with live-updating data views and a clean, responsive interface.",
+    tags: ["React", "Node.js", "WebSockets", "MongoDB"],
   },
   {
-    name: "Hyderabad Citizen Echo",
-    tag: "Civic Intelligence Platform",
-    description:
-      "Regional news collection and civic-issue analysis platform with an asynchronous FastAPI backend, LLM-assisted classification, Chrome extension collection and real-time dashboard telemetry.",
-    tech: ["Python", "FastAPI", "SQLite", "WebSockets", "Chrome MV3", "DeepSeek"],
+    title: "Hyderabad Citizen Echo",
+    text: "A civic-tech web platform for Hyderabad where citizens can raise local issues and share feedback with their community.",
+    tags: ["React", "Express", "MongoDB", "REST APIs"],
   },
   {
-    name: "NVIAM Code",
-    tag: "Cloud IDE",
-    description:
-      "Browser-based cloud IDE with real-time collaboration, JWT authentication and AI code assistance, built for deployment on Vercel and Railway.",
-    tech: ["React", "Monaco Editor", "WebContainer API", "Node.js", "Express", "MongoDB", "Socket.IO"],
+    title: "NVIAM Code",
+    text: "A browser-based code editor experience with syntax-aware editing, built around the Monaco Editor used by VS Code.",
+    tags: ["React", "Monaco Editor", "JavaScript"],
   },
   {
-    name: "AI-Vision Proctor",
-    tag: "Online Cheating Detection",
-    description:
-      "Browser-based exam proctoring system that detects gaze deviation, banned objects and face anomalies, with an admin dashboard for review.",
-    tech: ["Socket.IO", "YOLO ONNX", "MediaPipe WebAssembly"],
+    title: "AI-Vision Proctor",
+    text: "Computer-vision assisted online proctoring that uses camera-based checks to support fair, monitored assessments.",
+    tags: ["Python", "OpenCV", "FastAPI"],
   },
   {
-    name: "AI Code Optimizer",
-    tag: "Code Performance & Energy Analysis",
-    description:
-      "Full-stack application that executes user code, measures CPU, memory and energy consumption, and generates AI-optimized versions with an analytics dashboard and execution history.",
-    tech: ["React", "Node.js", "Express", "Gemini AI", "Groq AI"],
+    title: "AI Code Optimizer",
+    text: "An AI assistant that reviews code and suggests cleaner, more efficient ways to write it, with explanations a developer can act on.",
+    tags: ["Python", "FastAPI", "LLM APIs", "React"],
   },
   {
-    name: "MindScribe",
-    tag: "AI Learning Workspace",
-    description:
-      "AI workspace that converts documents into structured notes, insights and study visuals using a BM25-based RAG pipeline.",
-    tech: ["LLMs", "BM25-based RAG"],
+    title: "MindScribe",
+    text: "An AI-assisted notes and writing tool that helps turn rough thoughts into structured, readable text.",
+    tags: ["React", "Node.js", "LLM APIs"],
   },
 ];
 
 const experience = [
   {
     role: "Data Analyst & AI Solutions Intern",
-    company: "RadixTech",
-    place: "Hyderabad, Pakistan · On-site",
-    period: "Jun – Jul 2026",
-    detail:
-      "Analyzed datasets, extracted actionable insights and presented findings through data visualizations, while contributing to AI application use cases.",
+    org: "RadixTech — Hyderabad, on-site",
+    period: "Jun — Jul 2026",
+    text: "Worked with data analysis and AI solution prototypes, turning raw data into clear, decision-ready views.",
   },
   {
     role: "Artificial Intelligence Intern",
-    company: "DecodeLabs",
-    place: "Remote",
-    period: "May – Jun 2026",
-    detail:
-      "Studied core AI concepts and applied them in practical projects, collaborating on problem-solving and technical development tasks using AI and machine learning.",
+    org: "DecodeLabs — Remote",
+    period: "May — Jun 2026",
+    text: "Built and evaluated AI features and automation workflows, with a focus on practical LLM integration.",
   },
   {
     role: "Web Development Intern",
-    company: "GAO Tek Inc.",
-    place: "Remote",
-    period: "Feb – May 2026",
-    detail:
-      "Contributed to web development workflows and their optimization as a member of the Uploading Team, alongside a parallel skill-development track.",
+    org: "GAO Tek Inc. — Remote",
+    period: "Feb — May 2026",
+    text: "Developed and maintained web pages and components in a remote, international team setting.",
   },
   {
     role: "Web Developer Trainee",
-    company: "iTeck Solution",
-    place: "On-site",
-    period: "Jan – May 2024",
-    detail:
-      "Built modular, responsive HTML, CSS and JavaScript components and standardized the design system to reduce code redundancy.",
+    org: "iTeck Solution — On-site",
+    period: "Jan — May 2024",
+    text: "Built modular, responsive HTML, CSS, and JavaScript components within a standardised design system.",
   },
   {
     role: "Remote Project Work",
-    company: "Independent",
-    place: "Remote",
-    period: "2024 – Present",
-    detail: "Full-stack web and AI/automation project work for remote clients.",
+    org: "Independent — Remote",
+    period: "2024 — Present",
+    text: "Full-stack web and AI/automation project work for remote clients.",
   },
 ];
 
 const certifications = [
-  "Prompt Engineering — AI Certification (2025)",
-  "Google AI Essentials (2025)",
-  "How to Make AI Agents (2026)",
-  "Web Development & Designing — NAVTTC (2024), Best Performance Award",
-  "Python Programming — Digital Sindh Institute (2023)",
-  "Web Designing — Digital Sindh Institute (2023)",
+  "Prompt Engineering — AI Certification, 2025",
+  "Google AI Essentials, 2025",
+  "How to Make AI Agents, 2026",
+  "Web Development & Designing — NAVTTC, 2024 · Best Performance Award",
+  "Python Programming and Web Designing — Digital Sindh Institute, 2023",
+  "Winner — Output Prediction Game Competition, 2025",
+  "Participant — Tensor AI Hackathon, IEEE SZABIST, 2025",
 ];
 
-const achievements = [
-  "Winner — Output Prediction Game Competition (2025)",
-  "Participant — Tensor AI Hackathon, IEEE SZABIST (2025)",
-  "BS Software Engineering, SZABIST University — expected January 2027",
-  "Pre-Engineering, Degree Girls College (2022)",
-];
-
-const styles = `
-  :root {
-    --charcoal: #23272e;
-    --charcoal-2: #2f353d;
-    --ink: #171a1f;
-    --coral: #ff6f61;
-    --coral-soft: #ffb3ab;
-    --text: #f6f2f0;
-    --muted: #c9cdd4;
-    --glass: rgba(255, 255, 255, 0.07);
-    --glass-strong: rgba(255, 255, 255, 0.11);
-    --border: rgba(255, 255, 255, 0.16);
-    --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--ink); }
-  .page {
-    min-height: 100vh;
-    color: var(--text);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background:
-      radial-gradient(720px 460px at 12% -6%, rgba(255, 111, 97, 0.28), transparent 62%),
-      radial-gradient(820px 520px at 92% 4%, rgba(255, 111, 97, 0.16), transparent 60%),
-      radial-gradient(900px 640px at 50% 112%, rgba(255, 111, 97, 0.13), transparent 62%),
-      linear-gradient(160deg, #171a1f 0%, var(--charcoal) 46%, #1d2128 100%);
-    overflow-x: hidden;
-  }
-  .page a { color: inherit; }
-  .page a:focus-visible, .page button:focus-visible {
-    outline: 3px solid var(--coral);
-    outline-offset: 3px;
-    border-radius: 10px;
-  }
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    background: rgba(23, 26, 31, 0.62);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .nav-inner {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 14px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    font-weight: 800;
-    letter-spacing: 0.2px;
-    white-space: nowrap;
-  }
-  .brand-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    color: #24100d;
-    background: linear-gradient(145deg, #ffb3ab, var(--coral));
-    box-shadow: 0 10px 26px rgba(255, 111, 97, 0.38), inset 0 1px 0 rgba(255,255,255,0.65);
-    font-size: 15px;
-  }
-  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .nav-links a {
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 650;
-    padding: 8px 12px;
-    border-radius: 999px;
-    transition: color 0.2s ease, background 0.2s ease;
-  }
-  .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
-    gap: 44px;
-    align-items: center;
-    padding: 72px 0 58px;
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 111, 97, 0.5);
-    background: rgba(255, 111, 97, 0.13);
-    color: #ffd9d4;
-    font-size: 13px;
-    font-weight: 750;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-  }
-  .badge-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--coral);
-    box-shadow: 0 0 0 5px rgba(255, 111, 97, 0.18), 0 0 18px rgba(255, 111, 97, 0.85);
-  }
-  h1 {
-    margin: 22px 0 12px;
-    font-size: clamp(46px, 7vw, 78px);
-    line-height: 0.98;
-    letter-spacing: -2px;
-  }
-  h1 .coral { color: var(--coral); }
-  .role {
-    margin: 0;
-    font-size: clamp(19px, 2.6vw, 27px);
-    line-height: 1.35;
-    font-weight: 750;
-    color: #fff;
-  }
-  .hero-copy {
-    margin: 20px 0 0;
-    max-width: 640px;
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.75;
-  }
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
-    color: #e8e2df;
-    font-size: 14px;
-    font-weight: 650;
-  }
-  .hero-meta span {
-    padding: 8px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 12px 20px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 15px;
-    border: 1px solid var(--border);
-    background: var(--glass);
-    backdrop-filter: blur(14px) saturate(150%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
-    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-  }
-  .btn:hover { transform: translateY(-2px); border-color: rgba(255, 111, 97, 0.65); background: var(--glass-strong); }
-  .btn-primary {
-    color: #2a100c;
-    border-color: rgba(255, 179, 171, 0.8);
-    background: linear-gradient(145deg, #ffb3ab, var(--coral));
-    box-shadow: 0 16px 38px rgba(255, 111, 97, 0.34), inset 0 1px 0 rgba(255,255,255,0.7);
-  }
-  .hero-visual {
-    position: relative;
-    min-height: 560px;
-  }
-  .photo-card {
-    margin: 0;
-    position: absolute;
-    left: 0;
-    top: 34px;
-    width: min(78%, 380px);
-    padding: 12px;
-    border-radius: 34px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background: linear-gradient(150deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05));
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.35);
-    transform: rotate(-2deg);
-  }
-  .photo-card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 25px;
-  }
-  .photo-caption {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 6px 3px;
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 700;
-  }
-  .photo-caption strong { color: #fff; }
-  .id-card {
-    display: block;
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: min(52%, 255px);
-    filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.48));
-    transform: rotate(3deg);
-    transition: transform 0.25s ease;
-  }
-  .id-card:hover { transform: rotate(0deg) translateY(-5px); }
-  .section { padding: 58px 0; scroll-margin-top: 92px; }
-  .section-head { max-width: 760px; margin-bottom: 28px; }
-  .eyebrow {
-    margin: 0 0 10px;
-    color: var(--coral-soft);
-    font-size: 13px;
-    font-weight: 850;
-    letter-spacing: 2.2px;
-    text-transform: uppercase;
-  }
-  h2 {
-    margin: 0;
-    font-size: clamp(32px, 4.6vw, 48px);
-    line-height: 1.08;
-    letter-spacing: -1.2px;
-  }
-  .section-head p, .lead {
-    color: var(--muted);
-    font-size: 16.5px;
-    line-height: 1.78;
-  }
-  .glass {
-    border: 1px solid var(--border);
-    border-radius: 28px;
-    background: linear-gradient(150deg, rgba(255,255,255,0.11), rgba(255,255,255,0.045));
-    backdrop-filter: blur(20px) saturate(155%);
-    -webkit-backdrop-filter: blur(20px) saturate(155%);
-    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.24);
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-    gap: 22px;
-  }
-  .about-main { padding: 34px; }
-  .about-main p { margin: 0 0 18px; color: var(--muted); line-height: 1.82; font-size: 16.5px; }
-  .about-main p:last-child { margin-bottom: 0; }
-  .about-main strong { color: #fff; }
-  .facts { padding: 28px; }
-  .facts h3, .card h3 { margin: 0 0 16px; font-size: 20px; letter-spacing: -0.3px; }
-  .fact { padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.1); }
-  .fact:first-of-type { border-top: 0; padding-top: 0; }
-  .fact span { display: block; color: var(--coral-soft); font-size: 12px; font-weight: 850; letter-spacing: 1.5px; text-transform: uppercase; }
-  .fact strong { display: block; margin-top: 5px; line-height: 1.5; }
-  .grid { display: grid; gap: 20px; }
-  .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card {
-    padding: 27px;
-    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-  }
-  .card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 111, 97, 0.55);
-    background: linear-gradient(150deg, rgba(255,255,255,0.14), rgba(255,111,97,0.07));
-  }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    padding: 7px 11px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(23, 26, 31, 0.34);
-    color: #eee9e7;
-    font-size: 13px;
-    font-weight: 680;
-    line-height: 1.25;
-  }
-  .project-tag {
-    margin: 0 0 10px;
-    color: var(--coral-soft);
-    font-size: 12.5px;
-    font-weight: 850;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-  .card p { margin: 0 0 20px; color: var(--muted); line-height: 1.72; font-size: 15.5px; }
-  .timeline { display: grid; gap: 16px; }
-  .job {
-    display: grid;
-    grid-template-columns: 190px minmax(0, 1fr);
-    gap: 28px;
-    padding: 27px;
-  }
-  .period { color: var(--coral-soft); font-weight: 850; line-height: 1.5; }
-  .job h3 { margin: 0; font-size: 21px; }
-  .job .company { margin: 6px 0 12px; color: #fff; font-weight: 750; }
-  .job .company span { color: var(--muted); font-weight: 600; }
-  .job p { margin: 0; color: var(--muted); line-height: 1.72; }
-  .two-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .list-card { padding: 29px; }
-  .list-card ul { margin: 0; padding: 0; list-style: none; }
-  .list-card li {
-    position: relative;
-    padding: 12px 0 12px 28px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    color: var(--muted);
-    line-height: 1.6;
-  }
-  .list-card li:first-child { border-top: 0; }
-  .list-card li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 20px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--coral);
-    box-shadow: 0 0 14px rgba(255, 111, 97, 0.75);
-  }
-  .contact {
-    position: relative;
-    overflow: hidden;
-    padding: clamp(30px, 6vw, 58px);
-    text-align: center;
-  }
-  .contact::before {
-    content: "";
-    position: absolute;
-    width: 520px;
-    height: 520px;
-    left: 50%;
-    top: -360px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,111,97,0.42), transparent 66%);
-    pointer-events: none;
-  }
-  .contact > * { position: relative; }
-  .contact h2 { max-width: 760px; margin: 0 auto; }
-  .contact p { max-width: 760px; margin: 20px auto 0; color: var(--muted); line-height: 1.78; font-size: 16.5px; }
-  .salary {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 28px;
-  }
-  .salary span {
-    padding: 12px 16px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 111, 97, 0.42);
-    background: rgba(255, 111, 97, 0.11);
-    font-weight: 800;
-  }
-  .contact .actions { justify-content: center; }
-  footer {
-    padding: 34px 22px 44px;
-    text-align: center;
-    color: #9ea5b1;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  footer a { color: var(--coral-soft); text-underline-offset: 3px; }
-  @media (max-width: 920px) {
-    .hero { grid-template-columns: 1fr; padding-top: 52px; }
-    .hero-visual { min-height: 520px; max-width: 560px; width: 100%; margin: 0 auto; }
-    .about-grid, .two-grid { grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 680px) {
-    .nav-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding-top: 12px; padding-bottom: 12px; }
-    .nav-links { justify-content: flex-start; }
-    .nav-links a { padding: 6px 9px; font-size: 13px; }
-    .wrap { padding: 0 16px; }
-    .hero { gap: 30px; padding: 42px 0 42px; }
-    .hero-visual { min-height: 470px; }
-    .photo-card { width: 76%; top: 18px; }
-    .id-card { width: 48%; }
-    .section { padding: 42px 0; scroll-margin-top: 132px; }
-    .projects-grid, .skills-grid { grid-template-columns: 1fr; }
-    .job { grid-template-columns: 1fr; gap: 12px; }
-    .about-main, .facts, .card, .job, .list-card { padding: 24px; }
-    .btn { flex: 1 1 auto; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .page *, .page *::before, .page *::after { transition: none !important; }
-  }
-`;
+function SectionHead(props: { id: string; num: string; eyebrow: string; title: string; sub?: string }) {
+  return (
+    <div className="sk-head">
+      <p className="sk-eyebrow">
+        <span className="sk-head-num">{props.num}</span>
+        <span className="sk-rule" aria-hidden="true" />
+        {props.eyebrow}
+      </p>
+      <h2 className="sk-h2" id={props.id}>{props.title}</h2>
+      {props.sub ? <p className="sk-head-sub">{props.sub}</p> : null}
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <div className="page">
+    <div className="sk-page">
       <style>{styles}</style>
 
-      <header className="nav">
-        <div className="nav-inner">
-          <a className="brand" href="#top" aria-label="Sineha Kumari — home">
-            <span className="brand-mark" aria-hidden="true">SK</span>
-            <span>Sineha Kumari</span>
+      <div className="sk-orbs" aria-hidden="true">
+        <span className="sk-orb sk-orb-a" />
+        <span className="sk-orb sk-orb-b" />
+        <span className="sk-orb sk-orb-c" />
+      </div>
+
+      <header className="sk-nav-wrap">
+        <nav className="sk-nav" aria-label="Primary">
+          <a className="sk-brand" href="#top" aria-label="Sineha Kumari — home">
+            <span className="sk-monogram" aria-hidden="true"><span>SK</span></span>
+            <span className="sk-brand-text">
+              Sineha Kumari
+              <small>Software Engineer</small>
+            </span>
           </a>
-          <nav className="nav-links" aria-label="Portfolio sections">
+          <div className="sk-nav-links">
             <a href="#about">About</a>
+            <a href="#services">Services</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
-          </nav>
-        </div>
+          </div>
+          <a className="sk-btn sk-btn-dark sk-nav-cta" href="mailto:sneharani817@gmail.com">Email Me</a>
+        </nav>
       </header>
 
-      <main id="top" className="wrap">
-        <section className="hero" aria-labelledby="hero-heading">
-          <div>
-            <span className="badge">
-              <span className="badge-dot" aria-hidden="true" />
-              Open to Remote Roles
-            </span>
-            <h1 id="hero-heading">
-              Sineha <span className="coral">Kumari</span>
+      <main id="top" className="sk-main">
+        {/* ---------- HERO ---------- */}
+        <section className="sk-hero" aria-label="Introduction">
+          <div className="sk-hero-copy sk-fade" style={{ animationDelay: "0.05s" }}>
+            <p className="sk-badge">
+              <span className="sk-dot" aria-hidden="true" />
+              Open to Remote Roles · Hyderabad, Pakistan
+            </p>
+            <h1 className="sk-h1">
+              Sineha Kumari
+              <span className="sk-h1-italic">Software Engineer</span>
             </h1>
-            <p className="role">
-              Software Engineer | Full-Stack Developer | AI &amp; Automation
-            </p>
-            <p className="hero-copy">
-              I build production-minded web applications and AI-powered tools with
-              React, Node.js and FastAPI — from clean interfaces and secure APIs to
-              LLM integrations, RAG pipelines and workflow automation.
-            </p>
-            <div className="hero-meta" aria-label="Location and education">
-              <span>Hyderabad, Sindh, Pakistan</span>
-              <span>BS Software Engineering · SZABIST</span>
-              <span>Expected January 2027</span>
+            <p className="sk-hero-role">Full-Stack Developer &nbsp;·&nbsp; AI &amp; Automation</p>
+            <div className="sk-ornament" aria-hidden="true">
+              <span className="sk-orn-line" />
+              <span className="sk-diamond" />
+              <span className="sk-orn-line" />
             </div>
-            <div className="actions">
-              <a className="btn btn-primary" href="#projects">View Projects</a>
-              <a className="btn" href="https://github.com/Sineha123" target="_blank" rel="noreferrer">GitHub</a>
-              <a
-                className="btn"
-                href="https://www.linkedin.com/in/sineha-kumari-050a63265"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
-              <a className="btn" href="mailto:sneharani817@gmail.com">Email Me</a>
+            <p className="sk-hero-text">
+              I build elegant full-stack web applications and practical AI tools —
+              React, Node.js, and FastAPI on the surface, LLM integrations, RAG, and
+              automation underneath. Final-year Software Engineering student at
+              SZABIST University, expected January 2027.
+            </p>
+            <div className="sk-hero-actions">
+              <a className="sk-btn sk-btn-dark" href="#projects">View Projects</a>
+              <a className="sk-btn sk-btn-glass" href="https://github.com/Sineha123" target="_blank" rel="noreferrer">GitHub</a>
+              <a className="sk-btn sk-btn-glass" href="https://www.linkedin.com/in/sineha-kumari-050a63265" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a className="sk-btn sk-btn-glass" href="mailto:sneharani817@gmail.com">Email</a>
             </div>
           </div>
 
-          <div className="hero-visual" aria-label="Portrait and developer ID card">
-            <figure className="photo-card">
-              <img
-                src="/profile.jpg"
-                alt="Sineha Kumari at the SZABIST University Career Fair 2026"
-                width="900"
-                height="900"
-              />
-              <figcaption className="photo-caption">
-                <strong>SZABIST Career Fair 2026</strong>
-                <span>Hyderabad Campus</span>
-              </figcaption>
-            </figure>
+          <div className="sk-hero-visual sk-fade" style={{ animationDelay: "0.18s" }}>
+            <div className="sk-arch">
+              <img src="/profile.jpg" alt="Portrait of Sineha Kumari at the SZABIST Career Fair" />
+            </div>
             <img
-              className="id-card"
+              className="sk-idcard"
               src="/id-card.png"
-              alt="Charcoal and coral developer ID card for Sineha Kumari, Software Engineer, open to remote roles"
-              width="900"
-              height="1280"
+              alt="Hanging ID card for Sineha Kumari, Software Engineer, SZABIST University, open to remote roles"
             />
+            <div className="sk-hero-chip" aria-hidden="true">
+              <span className="sk-diamond sk-diamond-sm" />
+              React · Node.js · FastAPI · AI
+            </div>
           </div>
         </section>
 
-        <section className="section" id="about" aria-labelledby="about-heading">
-          <div className="section-head">
-            <p className="eyebrow">About</p>
-            <h2 id="about-heading">Full-stack engineering, with AI built in.</h2>
+        {/* ---------- MARQUEE ---------- */}
+        <div className="sk-marquee" aria-hidden="true">
+          <div className="sk-marquee-track">
+            {[0, 1].map((copy) => (
+              <span className="sk-marquee-set" key={copy}>
+                {marqueeSkills.map((skill) => (
+                  <span className="sk-marquee-item" key={copy + skill}>
+                    {skill}
+                    <span className="sk-diamond sk-diamond-sm sk-diamond-light" />
+                  </span>
+                ))}
+              </span>
+            ))}
           </div>
-          <div className="about-grid">
-            <article className="glass about-main">
-              <p>
-                I am a final-year <strong>BS Software Engineering student at SZABIST
-                University</strong>, expected to graduate in <strong>January 2027</strong>,
-                based in Hyderabad, Pakistan.
-              </p>
-              <p>
-                My work spans the full stack: <strong>React</strong> interfaces,
-                <strong> Node.js/Express</strong> and <strong>Python/FastAPI</strong> backends,
-                REST APIs, real-time features with WebSockets, and databases including
-                MongoDB, MySQL, PostgreSQL and SQLite.
-              </p>
-              <p>
-                I also build <strong>LLM integrations, RAG pipelines and automation
-                workflows</strong> using tools such as n8n, Groq AI and Gemini. Across
-                internships and projects, I focus on clean architecture, authentication,
-                testing and deploying applications that work reliably.
-              </p>
-              <p>Alongside my studies, I have delivered remote project work since 2024.</p>
-            </article>
+        </div>
 
-            <aside className="glass facts" aria-label="Quick facts">
-              <h3>Quick Facts</h3>
-              <div className="fact">
-                <span>Focus</span>
-                <strong>Full-Stack Development · AI &amp; Automation</strong>
-              </div>
-              <div className="fact">
-                <span>Core Stack</span>
-                <strong>React · Node.js · FastAPI · Python</strong>
-              </div>
-              <div className="fact">
-                <span>Education</span>
-                <strong>BS Software Engineering, SZABIST — Jan 2027</strong>
-              </div>
-              <div className="fact">
-                <span>Location</span>
-                <strong>Hyderabad, Sindh, Pakistan</strong>
-              </div>
-              <div className="fact">
-                <span>Availability</span>
-                <strong>Remote roles and paid internships</strong>
-              </div>
+        {/* ---------- STATS ---------- */}
+        <section className="sk-stats" aria-label="Highlights">
+          {stats.map((stat) => (
+            <article className="sk-card sk-stat" key={stat.label}>
+              <p className="sk-stat-value">{stat.value}</p>
+              <p className="sk-stat-label">{stat.label}</p>
+            </article>
+          ))}
+        </section>
+
+        {/* ---------- ABOUT ---------- */}
+        <section id="about" className="sk-section" aria-labelledby="about-title">
+          <SectionHead id="about-title" num="01" eyebrow="About" title="A builder with a craftsman's eye" />
+          <div className="sk-about-grid">
+            <div className="sk-card sk-about-main">
+              <p>
+                I am a final-year BS Software Engineering student at SZABIST University,
+                Hyderabad, graduating in January 2027 — with hands-on experience building
+                full-stack web applications and AI-powered tools through internships and
+                projects.
+              </p>
+              <p>
+                My work sits where clean engineering meets thoughtful design: React
+                interfaces that feel effortless, Node.js and FastAPI services that stay
+                reliable, and AI features — chatbots, retrieval over documents, automated
+                workflows — that solve a real problem instead of decorating a demo.
+              </p>
+              <p>
+                Alongside my studies I have done remote project work since 2024, and I am
+                now looking for a junior software, full-stack, or AI-automation role —
+                remote, or on-site in Hyderabad — where I can keep shipping and keep learning.
+              </p>
+            </div>
+            <aside className="sk-card sk-facts" aria-label="Quick facts">
+              <h3 className="sk-facts-title">Quick Facts</h3>
+              <dl>
+                <div><dt>Location</dt><dd>Hyderabad, Sindh, Pakistan</dd></div>
+                <div><dt>Education</dt><dd>BS Software Engineering, SZABIST — expected Jan 2027</dd></div>
+                <div><dt>Focus</dt><dd>Full-stack development · AI &amp; automation</dd></div>
+                <div><dt>Availability</dt><dd>Remote roles &amp; paid internships; on-site in Hyderabad</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:sneharani817@gmail.com">sneharani817@gmail.com</a></dd></div>
+              </dl>
             </aside>
           </div>
         </section>
 
-        <section className="section" id="skills" aria-labelledby="skills-heading">
-          <div className="section-head">
-            <p className="eyebrow">Skills</p>
-            <h2 id="skills-heading">Tools I build with</h2>
-            <p>
-              A practical stack for shipping complete products — interface, API,
-              database, AI features, automation and tests.
-            </p>
+        {/* ---------- SERVICES ---------- */}
+        <section id="services" className="sk-section" aria-labelledby="services-title">
+          <SectionHead
+            id="services-title"
+            num="02"
+            eyebrow="What I Build"
+            title="Services"
+            sub="Three ways I can help a team or a client — each delivered with the same care for detail you see on this page."
+          />
+          <div className="sk-grid-3">
+            {services.map((service) => (
+              <article className="sk-card sk-service" key={service.title}>
+                <p className="sk-numeral" aria-hidden="true">{service.numeral}</p>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <ul className="sk-tags">
+                  {service.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </article>
+            ))}
           </div>
-          <div className="grid skills-grid">
-            {skills.map((group) => (
-              <article className="glass card" key={group.title}>
+        </section>
+
+        {/* ---------- SKILLS ---------- */}
+        <section id="skills" className="sk-section" aria-labelledby="skills-title">
+          <SectionHead id="skills-title" num="03" eyebrow="Toolbox" title="Skills" />
+          <div className="sk-skills-grid">
+            {skillGroups.map((group) => (
+              <article className="sk-card sk-skill-group" key={group.title}>
                 <h3>{group.title}</h3>
-                <div className="chips">
-                  {group.items.map((item) => (
-                    <span className="chip" key={item}>{item}</span>
-                  ))}
-                </div>
+                <ul className="sk-tags">
+                  {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                </ul>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="section" id="projects" aria-labelledby="projects-heading">
-          <div className="section-head">
-            <p className="eyebrow">Featured Projects</p>
-            <h2 id="projects-heading">Selected work</h2>
-            <p>
-              AI platforms, real-time systems, developer tools and learning products —
-              each built end to end, from data model to interface.
-            </p>
-          </div>
-          <div className="grid projects-grid">
-            {projects.map((project) => (
-              <article className="glass card" key={project.name}>
-                <p className="project-tag">{project.tag}</p>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
-                <div className="chips" aria-label={project.name + " technologies"}>
-                  {project.tech.map((item) => (
-                    <span className="chip" key={item}>{item}</span>
-                  ))}
-                </div>
+        {/* ---------- PROJECTS ---------- */}
+        <section id="projects" className="sk-section" aria-labelledby="projects-title">
+          <SectionHead
+            id="projects-title"
+            num="04"
+            eyebrow="Selected Work"
+            title="Featured Projects"
+            sub="Six projects from my resume — full-stack products, AI tools, and computer-vision work."
+          />
+          <div className="sk-grid-3">
+            {projects.map((project, index) => (
+              <article className="sk-card sk-project" key={project.title}>
+                <p className="sk-project-num" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3>{project.title}</h3>
+                <p>{project.text}</p>
+                <ul className="sk-tags">
+                  {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
               </article>
             ))}
           </div>
+          <p className="sk-section-note">
+            More code and experiments live on{" "}
+            <a href="https://github.com/Sineha123" target="_blank" rel="noreferrer">github.com/Sineha123</a>.
+          </p>
         </section>
 
-        <section className="section" id="experience" aria-labelledby="experience-heading">
-          <div className="section-head">
-            <p className="eyebrow">Experience</p>
-            <h2 id="experience-heading">Internships &amp; project work</h2>
-          </div>
-          <div className="timeline">
-            {experience.map((job) => (
-              <article className="glass job" key={job.role + job.company}>
-                <div className="period">{job.period}</div>
-                <div>
-                  <h3>{job.role}</h3>
-                  <p className="company">
-                    {job.company} <span>· {job.place}</span>
-                  </p>
-                  <p>{job.detail}</p>
-                </div>
-              </article>
+        {/* ---------- EXPERIENCE ---------- */}
+        <section id="experience" className="sk-section" aria-labelledby="experience-title">
+          <SectionHead id="experience-title" num="05" eyebrow="Journey" title="Experience" />
+          <ol className="sk-timeline">
+            {experience.map((item) => (
+              <li className="sk-timeline-item" key={item.role + item.period}>
+                <span className="sk-timeline-dot" aria-hidden="true" />
+                <article className="sk-card sk-exp">
+                  <div className="sk-exp-top">
+                    <h3>{item.role}</h3>
+                    <p className="sk-exp-period">{item.period}</p>
+                  </div>
+                  <p className="sk-exp-org">{item.org}</p>
+                  <p>{item.text}</p>
+                </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        <section className="section" aria-labelledby="credentials-heading">
-          <div className="section-head">
-            <p className="eyebrow">Credentials</p>
-            <h2 id="credentials-heading">Certifications &amp; achievements</h2>
-          </div>
-          <div className="two-grid">
-            <article className="glass list-card">
-              <h3>Certifications</h3>
-              <ul>
-                {certifications.map((item) => (
-                  <li key={item}>{item}</li>
+        {/* ---------- CERTIFICATIONS & EDUCATION ---------- */}
+        <section id="credentials" className="sk-section" aria-labelledby="credentials-title">
+          <SectionHead id="credentials-title" num="06" eyebrow="Credentials" title="Certifications, Achievements & Education" />
+          <div className="sk-cred-grid">
+            <article className="sk-card sk-cred">
+              <h3>Certifications &amp; Achievements</h3>
+              <ul className="sk-cred-list">
+                {certifications.map((cert) => (
+                  <li key={cert}>
+                    <span className="sk-diamond sk-diamond-sm" aria-hidden="true" />
+                    {cert}
+                  </li>
                 ))}
               </ul>
             </article>
-            <article className="glass list-card">
-              <h3>Achievements &amp; Education</h3>
-              <ul>
-                {achievements.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+            <article className="sk-card sk-cred sk-edu">
+              <h3>Education</h3>
+              <p className="sk-edu-degree">BS Software Engineering</p>
+              <p>SZABIST University, Hyderabad</p>
+              <p className="sk-muted">Expected January 2027</p>
+              <div className="sk-ornament sk-ornament-left" aria-hidden="true">
+                <span className="sk-orn-line" />
+                <span className="sk-diamond" />
+                <span className="sk-orn-line" />
+              </div>
+              <p className="sk-edu-degree">Pre-Engineering</p>
+              <p>Degree Girls College</p>
+              <p className="sk-muted">2022</p>
             </article>
           </div>
         </section>
 
-        <section className="section" id="contact" aria-labelledby="contact-heading">
-          <div className="glass contact">
-            <p className="eyebrow">Open to Work</p>
-            <h2 id="contact-heading">Let&apos;s build something useful.</h2>
-            <p>
-              I am open to junior software engineering, full-stack and AI/automation
-              roles, as well as paid internships — remote, or based in Hyderabad,
-              Pakistan. If you are building a web product, an AI feature or an
-              automation workflow, I would love to hear about it.
+        {/* ---------- CONTACT ---------- */}
+        <section id="contact" className="sk-section" aria-labelledby="contact-title">
+          <div className="sk-contact">
+            <p className="sk-eyebrow sk-eyebrow-light">
+              <span className="sk-head-num">07</span>
+              <span className="sk-rule" aria-hidden="true" />
+              Open to Work
             </p>
-            <div className="salary" aria-label="Expected compensation ranges">
-              <span>Pakistan roles · PKR 70,000–100,000/month (negotiable)</span>
-              <span>Remote contract · USD 8–12/hour</span>
-            </div>
-            <div className="actions">
-              <a className="btn btn-primary" href="mailto:sneharani817@gmail.com">
-                sneharani817@gmail.com
-              </a>
-              <a className="btn" href="https://github.com/Sineha123" target="_blank" rel="noreferrer">
-                github.com/Sineha123
-              </a>
-              <a
-                className="btn"
-                href="https://www.linkedin.com/in/sineha-kumari-050a63265"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn Profile
-              </a>
+            <h2 className="sk-contact-title" id="contact-title">
+              Let&apos;s build something
+              <span>worth remembering.</span>
+            </h2>
+            <p className="sk-contact-text">
+              I am open to junior software, full-stack, and AI-automation roles, as well as
+              paid internships — remote, or on-site in Hyderabad, Pakistan. If you are
+              hiring, or have a project that needs a careful builder, my inbox is open.
+            </p>
+            <ul className="sk-rate-pills" aria-label="Expected compensation">
+              <li>Pakistan roles · PKR 70,000–100,000 / month, negotiable</li>
+              <li>Remote contract · USD 8–12 / hour</li>
+            </ul>
+            <div className="sk-contact-actions">
+              <a className="sk-btn sk-btn-light" href="mailto:sneharani817@gmail.com">sneharani817@gmail.com</a>
+              <a className="sk-btn sk-btn-outline-light" href="https://github.com/Sineha123" target="_blank" rel="noreferrer">GitHub</a>
+              <a className="sk-btn sk-btn-outline-light" href="https://www.linkedin.com/in/sineha-kumari-050a63265" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer>
-        <div>© 2026 Sineha Kumari · Software Engineer | Full-Stack Developer | AI &amp; Automation</div>
-        <div>
-          Hyderabad, Sindh, Pakistan ·{" "}
+      <footer className="sk-footer">
+        <span className="sk-diamond" aria-hidden="true" />
+        <p>
+          Sineha Kumari · Software Engineer — Full-Stack · AI &amp; Automation ·
+          Hyderabad, Pakistan
+        </p>
+        <p className="sk-muted">
           <a href="mailto:sneharani817@gmail.com">sneharani817@gmail.com</a>
-        </div>
+          {"  ·  "}
+          <a href="https://github.com/Sineha123" target="_blank" rel="noreferrer">github.com/Sineha123</a>
+        </p>
       </footer>
     </div>
   );
 }
+
+const styles = `
+  :root {
+    --sk-pearl: #f7f5f1;
+    --sk-ivory: #fbfaf7;
+    --sk-charcoal: #23272e;
+    --sk-charcoal-soft: #3a404a;
+    --sk-muted: #6a717c;
+    --sk-silver: #a8afba;
+    --sk-silver-light: #d7dce3;
+    --sk-serif: Georgia, "Playfair Display", "Times New Roman", serif;
+    --sk-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--sk-pearl) !important;
+    color: var(--sk-charcoal) !important;
+    font-family: var(--sk-sans);
+    margin: 0;
+  }
+  .sk-page {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: clip;
+    background:
+      radial-gradient(1100px 520px at 85% -5%, rgba(255,255,255,0.95), rgba(255,255,255,0) 60%),
+      radial-gradient(900px 600px at -10% 22%, rgba(231,233,237,0.85), rgba(231,233,237,0) 55%),
+      linear-gradient(180deg, #fbfaf7 0%, #f7f5f1 42%, #f3f1ec 100%);
+  }
+  .sk-page::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(35,39,46,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(35,39,46,0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0) 640px);
+    pointer-events: none;
+  }
+  .sk-orbs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .sk-orb { position: absolute; border-radius: 50%; filter: blur(60px); }
+  .sk-orb-a { width: 520px; height: 520px; right: -140px; top: -160px; background: rgba(255,255,255,0.9); }
+  .sk-orb-b { width: 420px; height: 420px; left: -160px; top: 520px; background: rgba(215,220,227,0.55); }
+  .sk-orb-c { width: 460px; height: 460px; right: -180px; top: 2100px; background: rgba(255,255,255,0.75); }
+
+  .sk-main, .sk-footer { position: relative; z-index: 1; }
+  .sk-main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+  /* ---------- nav ---------- */
+  .sk-nav-wrap { position: sticky; top: 14px; z-index: 50; width: min(1180px, calc(100% - 40px)); margin: 14px auto 0; }
+  .sk-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 12px 18px; border-radius: 999px;
+    background: rgba(255,255,255,0.62);
+    border: 1px solid rgba(168,175,186,0.45);
+    box-shadow: 0 18px 44px rgba(35,39,46,0.10), inset 0 1px 0 rgba(255,255,255,0.95);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  }
+  .sk-brand { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--sk-charcoal); }
+  .sk-monogram {
+    display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+    font-family: var(--sk-serif); font-size: 15px; letter-spacing: 0.04em; color: #fff;
+    background: linear-gradient(145deg, #3a404a, #23272e);
+    border: 1px solid var(--sk-silver);
+    border-radius: 11px; transform: rotate(45deg);
+    box-shadow: 0 10px 22px rgba(35,39,46,0.22);
+  }
+  .sk-monogram > span { transform: rotate(-45deg); line-height: 1; }
+  .sk-brand-text { display: flex; flex-direction: column; font-family: var(--sk-serif); font-size: 19px; line-height: 1.1; }
+  .sk-brand-text small {
+    font-family: var(--sk-sans); font-size: 10px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--sk-muted); margin-top: 3px;
+  }
+  .sk-nav-links { display: flex; gap: 26px; }
+  .sk-nav-links a {
+    color: var(--sk-charcoal-soft); text-decoration: none; font-size: 14px; font-weight: 550;
+    letter-spacing: 0.02em; padding: 6px 2px; border-bottom: 1px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+  .sk-nav-links a:hover { color: var(--sk-charcoal); border-color: var(--sk-silver); }
+
+  /* ---------- buttons ---------- */
+  .sk-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 24px; border-radius: 999px; font-size: 14.5px; font-weight: 600;
+    letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .sk-btn:hover { transform: translateY(-2px); }
+  .sk-btn-dark {
+    color: #fff; background: linear-gradient(145deg, #343a44, #23272e);
+    border: 1px solid #454c58;
+    box-shadow: 0 16px 32px rgba(35,39,46,0.24), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .sk-btn-dark:hover { box-shadow: 0 22px 40px rgba(35,39,46,0.28), inset 0 1px 0 rgba(255,255,255,0.3); }
+  .sk-btn-glass {
+    color: var(--sk-charcoal); background: rgba(255,255,255,0.66);
+    border: 1px solid rgba(168,175,186,0.65);
+    box-shadow: 0 12px 28px rgba(35,39,46,0.08), inset 0 1px 0 rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .sk-btn-light { color: var(--sk-charcoal); background: linear-gradient(180deg, #ffffff, #eef0f3); border: 1px solid #fff; box-shadow: 0 16px 34px rgba(0,0,0,0.32); }
+  .sk-btn-outline-light { color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.45); }
+  .sk-nav-cta { padding: 11px 22px; }
+  .sk-page a:focus-visible, .sk-page button:focus-visible {
+    outline: 2px solid var(--sk-charcoal); outline-offset: 3px; border-radius: 6px;
+  }
+
+  /* ---------- hero ---------- */
+  .sk-hero {
+    display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center;
+    padding: 84px 0 72px;
+  }
+  .sk-fade { animation: sk-fade-up 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+  @keyframes sk-fade-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  .sk-badge {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px;
+    padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 650;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--sk-charcoal-soft);
+    background: rgba(255,255,255,0.7); border: 1px solid rgba(168,175,186,0.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 10px 24px rgba(35,39,46,0.07);
+  }
+  .sk-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--sk-charcoal); flex: none;
+    box-shadow: 0 0 0 0 rgba(35,39,46,0.35); animation: sk-pulse 2.4s ease-out infinite;
+  }
+  @keyframes sk-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(35,39,46,0.32); }
+    70% { box-shadow: 0 0 0 9px rgba(35,39,46,0); }
+    100% { box-shadow: 0 0 0 0 rgba(35,39,46,0); }
+  }
+  .sk-h1 {
+    margin: 0; font-family: var(--sk-serif); font-weight: 500;
+    font-size: clamp(52px, 7.2vw, 88px); line-height: 1.02; letter-spacing: -0.01em;
+    color: var(--sk-charcoal);
+  }
+  .sk-h1-italic {
+    display: block; font-style: italic; font-weight: 400;
+    background: linear-gradient(100deg, #23272e 10%, #7d8593 48%, #23272e 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sk-hero-role {
+    margin: 24px 0 0; font-size: 13px; font-weight: 650;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--sk-muted);
+  }
+  .sk-ornament { display: flex; align-items: center; gap: 14px; margin: 26px 0; max-width: 340px; }
+  .sk-ornament-left { margin: 22px 0; }
+  .sk-orn-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--sk-silver), transparent); }
+  .sk-diamond {
+    width: 9px; height: 9px; flex: none; transform: rotate(45deg);
+    background: #fff; border: 1.5px solid var(--sk-silver);
+    box-shadow: 0 2px 6px rgba(35,39,46,0.14);
+  }
+  .sk-diamond-sm { width: 6px; height: 6px; border-width: 1px; }
+  .sk-diamond-light { background: transparent; border-color: rgba(255,255,255,0.65); box-shadow: none; }
+  .sk-hero-text { margin: 0; font-size: 17.5px; line-height: 1.75; color: var(--sk-charcoal-soft); max-width: 560px; }
+  .sk-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+  .sk-hero-visual { position: relative; justify-self: center; width: min(440px, 100%); }
+  .sk-arch {
+    position: relative; padding: 12px;
+    border-radius: 999px 999px 36px 36px;
+    background: linear-gradient(165deg, rgba(255,255,255,0.92), rgba(255,255,255,0.45));
+    border: 1px solid rgba(168,175,186,0.6);
+    box-shadow: 0 40px 80px rgba(35,39,46,0.16), inset 0 1px 0 rgba(255,255,255,1);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .sk-arch::after {
+    content: ""; position: absolute; inset: 22px;
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 999px 999px 28px 28px; pointer-events: none;
+  }
+  .sk-arch img {
+    display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+    border-radius: 999px 999px 28px 28px;
+  }
+  .sk-idcard {
+    position: absolute; left: -64px; bottom: -34px; width: 196px;
+    filter: drop-shadow(0 30px 44px rgba(35,39,46,0.28));
+    animation: sk-sway 7s ease-in-out infinite; transform-origin: 50% 0;
+  }
+  @keyframes sk-sway {
+    0%, 100% { transform: rotate(-5.5deg); }
+    50% { transform: rotate(-3.5deg); }
+  }
+  .sk-hero-chip {
+    position: absolute; right: -14px; bottom: 34px;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 18px; border-radius: 999px; font-size: 13px; font-weight: 650;
+    letter-spacing: 0.04em; color: var(--sk-charcoal);
+    background: rgba(255,255,255,0.78); border: 1px solid rgba(168,175,186,0.6);
+    box-shadow: 0 20px 40px rgba(35,39,46,0.14), inset 0 1px 0 rgba(255,255,255,1);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* ---------- marquee ---------- */
+  .sk-marquee {
+    overflow: hidden; border-radius: 999px; margin: 26px 0 8px;
+    background: linear-gradient(145deg, #2e333c, #23272e);
+    border: 1px solid #454c58;
+    box-shadow: 0 24px 48px rgba(35,39,46,0.22), inset 0 1px 0 rgba(255,255,255,0.22);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .sk-marquee-track { display: flex; width: max-content; animation: sk-scroll 36s linear infinite; }
+  .sk-marquee:hover .sk-marquee-track { animation-play-state: paused; }
+  @keyframes sk-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .sk-marquee-set { display: flex; align-items: center; }
+  .sk-marquee-item {
+    display: inline-flex; align-items: center; gap: 26px; padding: 16px 13px 16px 26px;
+    font-family: var(--sk-serif); font-style: italic; font-size: 17px; color: #f4f5f7;
+    white-space: nowrap;
+  }
+
+  /* ---------- cards & sections ---------- */
+  .sk-card {
+    position: relative; overflow: hidden; border-radius: 26px; padding: 30px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(255,255,255,0.52));
+    border: 1px solid rgba(168,175,186,0.5);
+    box-shadow: 0 24px 52px rgba(35,39,46,0.09), inset 0 1px 0 rgba(255,255,255,1);
+    backdrop-filter: blur(16px) saturate(1.12);
+    -webkit-backdrop-filter: blur(16px) saturate(1.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .sk-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.75) 48%, transparent 64%);
+    transform: translateX(-130%); transition: transform 0.9s ease;
+  }
+  .sk-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(128,137,150,0.75);
+    box-shadow: 0 36px 68px rgba(35,39,46,0.14), inset 0 1px 0 rgba(255,255,255,1);
+  }
+  .sk-card:hover::after { transform: translateX(130%); }
+  .sk-card h3 { margin: 0 0 12px; font-family: var(--sk-serif); font-weight: 600; font-size: 23px; color: var(--sk-charcoal); }
+  .sk-card p { margin: 0; line-height: 1.72; color: var(--sk-charcoal-soft); font-size: 15.5px; }
+
+  .sk-section { padding: 72px 0 8px; scroll-margin-top: 110px; }
+  .sk-head { margin-bottom: 38px; max-width: 720px; }
+  .sk-eyebrow {
+    display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--sk-muted);
+  }
+  .sk-head-num { font-family: var(--sk-serif); font-style: italic; font-size: 17px; letter-spacing: 0; color: var(--sk-charcoal); }
+  .sk-rule { width: 52px; height: 1px; background: var(--sk-silver); flex: none; }
+  .sk-h2 {
+    margin: 0; font-family: var(--sk-serif); font-weight: 500;
+    font-size: clamp(34px, 4.4vw, 50px); line-height: 1.12; color: var(--sk-charcoal);
+  }
+  .sk-head-sub { margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--sk-muted); }
+  .sk-section-note { margin: 26px 2px 0; color: var(--sk-muted); font-size: 15px; }
+  .sk-section-note a, .sk-facts a, .sk-footer a { color: var(--sk-charcoal); font-weight: 600; text-decoration-color: var(--sk-silver); text-underline-offset: 3px; }
+
+  .sk-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-top: 44px; }
+  .sk-stat { text-align: center; padding: 30px 18px; }
+  .sk-stat-value { font-family: var(--sk-serif); font-size: clamp(26px, 3vw, 36px); color: var(--sk-charcoal); margin: 0 0 8px !important; }
+  .sk-stat-label { font-size: 12px !important; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sk-muted) !important; line-height: 1.55 !important; }
+
+  .sk-about-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 20px; align-items: stretch; }
+  .sk-about-main p + p { margin-top: 18px; }
+  .sk-about-main p { font-size: 16.5px; }
+  .sk-facts-title { font-size: 13px !important; font-family: var(--sk-sans) !important; font-weight: 700 !important; letter-spacing: 0.26em; text-transform: uppercase; color: var(--sk-muted) !important; }
+  .sk-facts dl { margin: 6px 0 0; }
+  .sk-facts dl div { padding: 13px 0; border-top: 1px solid rgba(168,175,186,0.35); }
+  .sk-facts dt { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sk-muted); margin-bottom: 5px; }
+  .sk-facts dd { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--sk-charcoal); font-weight: 550; }
+
+  .sk-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sk-service { padding-top: 38px; }
+  .sk-numeral {
+    font-family: var(--sk-serif); font-style: italic; font-size: 40px; line-height: 1;
+    color: var(--sk-silver); margin: 0 0 20px !important;
+  }
+  .sk-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0 0; padding: 0; }
+  .sk-tags li {
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    color: var(--sk-charcoal-soft);
+    background: rgba(255,255,255,0.72); border: 1px solid rgba(168,175,186,0.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1);
+  }
+
+  .sk-skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sk-skill-group h3 { font-size: 20px; }
+  .sk-skill-group .sk-tags { margin-top: 6px; }
+
+  .sk-project { padding-top: 36px; }
+  .sk-project::before {
+    content: ""; position: absolute; top: 0; left: 30px; right: 30px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sk-silver), transparent);
+  }
+  .sk-project-num {
+    font-family: var(--sk-serif); font-style: italic; font-size: 17px;
+    color: var(--sk-silver); margin: 0 0 14px !important;
+  }
+
+  .sk-timeline { list-style: none; margin: 0; padding: 0 0 0 34px; position: relative; display: grid; gap: 18px; }
+  .sk-timeline::before {
+    content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 1px;
+    background: linear-gradient(180deg, transparent, var(--sk-silver) 8%, var(--sk-silver) 92%, transparent);
+  }
+  .sk-timeline-item { position: relative; }
+  .sk-timeline-dot {
+    position: absolute; left: -31px; top: 38px; width: 11px; height: 11px;
+    transform: rotate(45deg); background: #fff; border: 2px solid var(--sk-silver);
+    box-shadow: 0 3px 8px rgba(35,39,46,0.16); z-index: 1;
+  }
+  .sk-exp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  .sk-exp-top h3 { margin-bottom: 4px; }
+  .sk-exp-period {
+    font-size: 12px !important; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--sk-muted) !important; white-space: nowrap;
+  }
+  .sk-exp-org { font-family: var(--sk-serif); font-style: italic; font-size: 16.5px !important; color: var(--sk-charcoal) !important; margin-bottom: 10px !important; }
+
+  .sk-cred-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 20px; align-items: stretch; }
+  .sk-cred-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+  .sk-cred-list li {
+    display: flex; align-items: baseline; gap: 14px; padding: 11px 0;
+    border-top: 1px solid rgba(168,175,186,0.32);
+    font-size: 15.5px; line-height: 1.55; color: var(--sk-charcoal-soft);
+  }
+  .sk-cred-list li:first-child { border-top: none; }
+  .sk-cred-list .sk-diamond { position: relative; top: -1px; }
+  .sk-edu-degree { font-family: var(--sk-serif); font-size: 22px !important; color: var(--sk-charcoal) !important; margin-bottom: 6px !important; }
+  .sk-muted { color: var(--sk-muted) !important; }
+
+  /* ---------- contact ---------- */
+  .sk-contact {
+    position: relative; overflow: hidden; border-radius: 36px;
+    padding: clamp(42px, 6vw, 72px);
+    color: #f4f5f7;
+    background:
+      radial-gradient(720px 380px at 88% -10%, rgba(255,255,255,0.20), rgba(255,255,255,0) 58%),
+      linear-gradient(150deg, #333945 0%, #23272e 55%, #1b1f25 100%);
+    border: 1px solid #4a515e;
+    box-shadow: 0 44px 90px rgba(35,39,46,0.30), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .sk-contact::after {
+    content: ""; position: absolute; inset: 14px; border-radius: 26px;
+    border: 1px solid rgba(255,255,255,0.16); pointer-events: none;
+  }
+  .sk-eyebrow-light { color: rgba(244,245,247,0.72); }
+  .sk-eyebrow-light .sk-head-num { color: #fff; }
+  .sk-eyebrow-light .sk-rule { background: rgba(255,255,255,0.45); }
+  .sk-contact-title {
+    margin: 0; font-family: var(--sk-serif); font-weight: 500;
+    font-size: clamp(38px, 5.4vw, 64px); line-height: 1.1; color: #fff;
+  }
+  .sk-contact-title span { display: block; font-style: italic; color: var(--sk-silver-light); }
+  .sk-contact-text { margin: 24px 0 0; max-width: 640px; font-size: 16.5px; line-height: 1.75; color: rgba(244,245,247,0.86); }
+  .sk-rate-pills { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 28px 0 0; padding: 0; }
+  .sk-rate-pills li {
+    padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.34);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .sk-contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; position: relative; z-index: 1; }
+
+  .sk-footer {
+    width: min(1180px, calc(100% - 40px)); margin: 0 auto;
+    padding: 54px 0 46px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .sk-footer p { margin: 0; font-size: 14.5px; color: var(--sk-charcoal-soft); line-height: 1.6; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1020px) {
+    .sk-nav-links { display: none; }
+    .sk-hero { grid-template-columns: 1fr; gap: 64px; padding-top: 60px; }
+    .sk-hero-copy { text-align: center; }
+    .sk-hero-text { margin: 0 auto; }
+    .sk-ornament { margin-left: auto; margin-right: auto; }
+    .sk-hero-actions { justify-content: center; }
+    .sk-grid-3, .sk-skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .sk-stats { grid-template-columns: repeat(2, 1fr); }
+    .sk-about-grid, .sk-cred-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sk-main, .sk-nav-wrap, .sk-footer { width: calc(100% - 28px); }
+    .sk-brand-text { font-size: 17px; }
+    .sk-nav-cta { padding: 10px 16px; font-size: 13.5px; }
+    .sk-hero { padding: 44px 0 56px; }
+    .sk-hero-role { letter-spacing: 0.18em; line-height: 1.9; }
+    .sk-hero-visual { width: min(340px, 92%); }
+    .sk-idcard { left: -26px; bottom: -26px; width: 138px; }
+    .sk-hero-chip { right: -4px; bottom: 20px; font-size: 12px; padding: 10px 14px; }
+    .sk-grid-3, .sk-skills-grid, .sk-stats { grid-template-columns: 1fr; }
+    .sk-section { padding-top: 56px; }
+    .sk-card { padding: 26px 22px; }
+    .sk-timeline { padding-left: 26px; }
+    .sk-timeline-dot { left: -23px; }
+    .sk-contact-actions .sk-btn { width: 100%; }
+    .sk-hero-actions .sk-btn { flex: 1 1 42%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sk-fade, .sk-idcard, .sk-dot, .sk-marquee-track { animation: none !important; }
+    .sk-card, .sk-btn, .sk-card::after { transition: none !important; }
+    .sk-card:hover, .sk-btn:hover { transform: none; }
+  }
+`;
