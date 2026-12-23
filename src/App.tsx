@@ -1,855 +1,758 @@
-const marqueeSkills = [
-  "React", "Node.js", "FastAPI", "Python", "TypeScript", "LLM Integrations",
-  "RAG", "n8n Automation", "MongoDB", "PostgreSQL", "REST APIs", "Tailwind CSS",
-  "Express", "Groq AI", "Gemini", "Docker", "OpenCV", "WebSockets",
-];
+import { useState, useCallback, useRef } from 'react'
+import { LayoutGroup } from 'framer-motion'
+import {
+  Bot, Brain, Eye, Zap, BookOpen, Code2, ShoppingBag, Lock,
+  Gamepad2, Bitcoin, Users, CalendarCheck, Video,
+  ExternalLink, Mail, Phone, MapPin,
+  Award, Trophy, Briefcase, GraduationCap, Globe, Cpu,
+} from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import LenisProvider from './LenisProvider'
+import BentoLayout from './BentoLayout'
+import LightPillar from './components/LightPillar'
+import ExpandedView from './components/ExpandedView'
+import type { SectionMeta } from './components/ExpandedView'
+import './index.css'
 
-const stats = [
-  { value: "6", label: "Featured projects" },
-  { value: "4", label: "Internships & trainee roles" },
-  { value: "2024 — Present", label: "Remote project work" },
-  { value: "Jan 2027", label: "Expected graduation, BS Software Engineering" },
-];
-
-const services = [
-  {
-    numeral: "I",
-    title: "Full-Stack Web Applications",
-    text: "Complete web products from interface to database — responsive React frontends with Node.js or FastAPI backends, authentication, and clean, maintainable code.",
-    tags: ["React", "Node.js", "FastAPI", "TypeScript"],
-  },
-  {
-    numeral: "II",
-    title: "AI & Automation",
-    text: "Practical AI features that save real time — LLM chatbots, retrieval-augmented answers over your own documents, and n8n workflows that connect your tools.",
-    tags: ["LLM APIs", "RAG", "n8n", "Groq", "Gemini"],
-  },
-  {
-    numeral: "III",
-    title: "APIs, Dashboards & Data",
-    text: "REST APIs, admin dashboards, and data views that stay fast and readable — designed around the people who use them every day.",
-    tags: ["REST APIs", "MongoDB", "PostgreSQL", "MySQL"],
-  },
-];
-
-const skillGroups = [
-  { title: "Frontend", skills: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Vite", "HTML & CSS", "Bootstrap", "Monaco Editor"] },
-  { title: "Backend & APIs", skills: ["Node.js", "Express", "FastAPI", "Python", "PHP", "Java", "REST APIs", "WebSockets / Socket.IO"] },
-  { title: "Databases", skills: ["MongoDB", "MySQL", "PostgreSQL", "SQLite", "SQL"] },
-  { title: "AI & Automation", skills: ["LLM Integrations", "RAG", "n8n", "Groq AI", "Gemini", "Browser Automation", "OpenCV", "Pandas", "NumPy"] },
-  { title: "Tools & Testing", skills: ["Git & GitHub", "Docker", "Playwright", "Selenium"] },
-];
-
-const projects = [
-  {
-    title: "NVIAM Pulse",
-    text: "A real-time, dashboard-style web application with live-updating data views and a clean, responsive interface.",
-    tags: ["React", "Node.js", "WebSockets", "MongoDB"],
-  },
-  {
-    title: "Hyderabad Citizen Echo",
-    text: "A civic-tech web platform for Hyderabad where citizens can raise local issues and share feedback with their community.",
-    tags: ["React", "Express", "MongoDB", "REST APIs"],
-  },
-  {
-    title: "NVIAM Code",
-    text: "A browser-based code editor experience with syntax-aware editing, built around the Monaco Editor used by VS Code.",
-    tags: ["React", "Monaco Editor", "JavaScript"],
-  },
-  {
-    title: "AI-Vision Proctor",
-    text: "Computer-vision assisted online proctoring that uses camera-based checks to support fair, monitored assessments.",
-    tags: ["Python", "OpenCV", "FastAPI"],
-  },
-  {
-    title: "AI Code Optimizer",
-    text: "An AI assistant that reviews code and suggests cleaner, more efficient ways to write it, with explanations a developer can act on.",
-    tags: ["Python", "FastAPI", "LLM APIs", "React"],
-  },
-  {
-    title: "MindScribe",
-    text: "An AI-assisted notes and writing tool that helps turn rough thoughts into structured, readable text.",
-    tags: ["React", "Node.js", "LLM APIs"],
-  },
-];
-
-const experience = [
-  {
-    role: "Data Analyst & AI Solutions Intern",
-    org: "RadixTech — Hyderabad, on-site",
-    period: "Jun — Jul 2026",
-    text: "Worked with data analysis and AI solution prototypes, turning raw data into clear, decision-ready views.",
-  },
-  {
-    role: "Artificial Intelligence Intern",
-    org: "DecodeLabs — Remote",
-    period: "May — Jun 2026",
-    text: "Built and evaluated AI features and automation workflows, with a focus on practical LLM integration.",
-  },
-  {
-    role: "Web Development Intern",
-    org: "GAO Tek Inc. — Remote",
-    period: "Feb — May 2026",
-    text: "Developed and maintained web pages and components in a remote, international team setting.",
-  },
-  {
-    role: "Web Developer Trainee",
-    org: "iTeck Solution — On-site",
-    period: "Jan — May 2024",
-    text: "Built modular, responsive HTML, CSS, and JavaScript components within a standardised design system.",
-  },
-  {
-    role: "Remote Project Work",
-    org: "Independent — Remote",
-    period: "2024 — Present",
-    text: "Full-stack web and AI/automation project work for remote clients.",
-  },
-];
-
-const certifications = [
-  "Prompt Engineering — AI Certification, 2025",
-  "Google AI Essentials, 2025",
-  "How to Make AI Agents, 2026",
-  "Web Development & Designing — NAVTTC, 2024 · Best Performance Award",
-  "Python Programming and Web Designing — Digital Sindh Institute, 2023",
-  "Winner — Output Prediction Game Competition, 2025",
-  "Participant — Tensor AI Hackathon, IEEE SZABIST, 2025",
-];
-
-function SectionHead(props: { id: string; num: string; eyebrow: string; title: string; sub?: string }) {
+/* ─── Shared glass card ─── */
+function GlassCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="sk-head">
-      <p className="sk-eyebrow">
-        <span className="sk-head-num">{props.num}</span>
-        <span className="sk-rule" aria-hidden="true" />
-        {props.eyebrow}
-      </p>
-      <h2 className="sk-h2" id={props.id}>{props.title}</h2>
-      {props.sub ? <p className="sk-head-sub">{props.sub}</p> : null}
+    <div className={`bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10 ${className}`}>
+      {children}
     </div>
   );
 }
 
-export default function App() {
+/* ════════════════════════════════════════════
+   PROFILE
+════════════════════════════════════════════ */
+function ProfileContent() {
   return (
-    <div className="sk-page">
-      <style>{styles}</style>
+    <div className="space-y-6">
+      <GlassCard>
+        <h3 className="text-xl md:text-2xl font-semibold text-white/90 mb-4">About Me</h3>
+        <p className="text-white/60 text-base md:text-lg leading-relaxed">
+          Full-stack developer and AI automation enthusiast with hands-on experience building intelligent web applications,
+          AI agents, and workflow automation systems. Proficient in Node.js, React, Python, and modern AI tooling including
+          LLMs, RAG pipelines, and n8n.
+        </p>
+        <p className="text-white/50 text-base leading-relaxed mt-3">
+          Passionate about merging software engineering with real-world AI to build solutions that actually matter.
+          Currently pursuing <span className="text-[#d8c9a3]">BS Software Engineering</span> at SZABIST University (Expected Jan 2027). Also doing remote project work since 2024.
+        </p>
+      </GlassCard>
 
-      <div className="sk-orbs" aria-hidden="true">
-        <span className="sk-orb sk-orb-a" />
-        <span className="sk-orb sk-orb-b" />
-        <span className="sk-orb sk-orb-c" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          { label: 'Location', value: 'Hyderabad, Sindh, Pakistan', icon: MapPin },
+          { label: 'Email', value: 'sneharani817@gmail.com', icon: Mail },
+          { label: 'Phone', value: '+92 333 1368255', icon: Phone },
+        ].map((item) => (
+          <GlassCard key={item.label} className="!p-5">
+            <item.icon size={20} className="text-[#c9a86a] mb-2" />
+            <div className="text-white/40 text-xs font-mono uppercase tracking-widest mb-1">{item.label}</div>
+            <div className="text-white/80 text-sm font-medium">{item.value}</div>
+          </GlassCard>
+        ))}
       </div>
 
-      <header className="sk-nav-wrap">
-        <nav className="sk-nav" aria-label="Primary">
-          <a className="sk-brand" href="#top" aria-label="Sineha Kumari — home">
-            <span className="sk-monogram" aria-hidden="true"><span>SK</span></span>
-            <span className="sk-brand-text">
-              Sineha Kumari
-              <small>Software Engineer</small>
-            </span>
-          </a>
-          <div className="sk-nav-links">
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <a className="sk-btn sk-btn-dark sk-nav-cta" href="mailto:sneharani817@gmail.com">Email Me</a>
-        </nav>
-      </header>
+      <GlassCard>
+        <div className="flex items-center gap-3 mb-5">
+          <Award size={20} className="text-[#c9a86a]" />
+          <h3 className="text-xl font-semibold text-white/90">Certifications &amp; Awards</h3>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {[
+            { title: 'Best Performance Award', org: 'NAVTTC', year: '2024', color: '#c9a86a' },
+            { title: 'Web Development &amp; Designing', org: 'NAVTTC', year: '2024', color: '#d8dde3' },
+            { title: 'Prompt Engineering — AI Certification', org: 'AI Institute', year: '2024', color: '#9aa3ae' },
+            { title: 'Python Programming', org: 'Digital Sindh Institute', year: '2023', color: '#e8e2d5' },
+            { title: 'Web Designing', org: 'Digital Sindh Institute', year: '2023', color: '#c7ccd4' },
+          ].map((cert) => (
+            <div key={cert.title} className="flex items-start gap-3 p-4 rounded-2xl border border-white/[0.06] bg-white/[0.02]">
+              <div className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: cert.color, boxShadow: `0 0 8px ${cert.color}` }}></div>
+              <div>
+                <div className="text-white/80 text-sm font-medium" dangerouslySetInnerHTML={{ __html: cert.title }} />
+                <div className="text-white/35 text-xs mt-0.5">{cert.org} · {cert.year}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </GlassCard>
 
-      <main id="top" className="sk-main">
-        {/* ---------- HERO ---------- */}
-        <section className="sk-hero" aria-label="Introduction">
-          <div className="sk-hero-copy sk-fade" style={{ animationDelay: "0.05s" }}>
-            <p className="sk-badge">
-              <span className="sk-dot" aria-hidden="true" />
-              Open to Remote Roles · Hyderabad, Pakistan
-            </p>
-            <h1 className="sk-h1">
-              Sineha Kumari
-              <span className="sk-h1-italic">Software Engineer</span>
-            </h1>
-            <p className="sk-hero-role">Full-Stack Developer &nbsp;·&nbsp; AI &amp; Automation</p>
-            <div className="sk-ornament" aria-hidden="true">
-              <span className="sk-orn-line" />
-              <span className="sk-diamond" />
-              <span className="sk-orn-line" />
+      <GlassCard>
+        <div className="flex items-center gap-3 mb-5">
+          <Trophy size={20} className="text-[#c9a86a]" />
+          <h3 className="text-xl font-semibold text-white/90">Activities &amp; Achievements</h3>
+        </div>
+        <div className="space-y-3">
+          {[
+            { title: 'Winner — Output Prediction Game Competition', year: '2025' },
+            { title: 'Participant — Tensor AI Hackathon (IEEE SZABIST)', year: '2025' },
+            { title: 'Volunteer — SZABIST Convocation & Events', year: '2025' },
+            { title: 'Logistics Secretary — Microsoft Society, SZABIST', year: 'Ongoing' },
+            { title: 'Participant — MS Hackathon, Microsoft Society', year: '2024' },
+          ].map((act) => (
+            <div key={act.title} className="flex items-center justify-between py-2 border-b border-white/[0.05] last:border-0">
+              <span className="text-white/65 text-sm">{act.title}</span>
+              <span className="text-white/30 text-xs font-mono shrink-0 ml-4">{act.year}</span>
             </div>
-            <p className="sk-hero-text">
-              I build elegant full-stack web applications and practical AI tools —
-              React, Node.js, and FastAPI on the surface, LLM integrations, RAG, and
-              automation underneath. Final-year Software Engineering student at
-              SZABIST University, expected January 2027.
-            </p>
-            <div className="sk-hero-actions">
-              <a className="sk-btn sk-btn-dark" href="#projects">View Projects</a>
-              <a className="sk-btn sk-btn-glass" href="https://github.com/Sineha123" target="_blank" rel="noreferrer">GitHub</a>
-              <a className="sk-btn sk-btn-glass" href="https://www.linkedin.com/in/sineha-kumari-050a63265" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a className="sk-btn sk-btn-glass" href="mailto:sneharani817@gmail.com">Email</a>
-            </div>
-          </div>
+          ))}
+        </div>
+      </GlassCard>
 
-          <div className="sk-hero-visual sk-fade" style={{ animationDelay: "0.18s" }}>
-            <div className="sk-arch">
-              <img src="/profile.jpg" alt="Portrait of Sineha Kumari at the SZABIST Career Fair" />
+      <GlassCard>
+        <div className="flex items-center gap-3 mb-4">
+          <Globe size={18} className="text-[#9aa3ae]" />
+          <h3 className="text-xl font-semibold text-white/90">Languages</h3>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {[
+            { lang: 'English', level: 'Upper Intermediate' },
+            { lang: 'Urdu', level: 'Upper Intermediate' },
+            { lang: 'Sindhi', level: 'Native' },
+          ].map((l) => (
+            <div key={l.lang} className="px-4 py-2 rounded-full border border-white/10 bg-white/5">
+              <span className="text-white/80 text-sm font-medium">{l.lang}</span>
+              <span className="text-white/35 text-xs ml-2">· {l.level}</span>
             </div>
-            <img
-              className="sk-idcard"
-              src="/id-card.png"
-              alt="Hanging ID card for Sineha Kumari, Software Engineer, SZABIST University, open to remote roles"
-            />
-            <div className="sk-hero-chip" aria-hidden="true">
-              <span className="sk-diamond sk-diamond-sm" />
-              React · Node.js · FastAPI · AI
-            </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </GlassCard>
+    </div>
+  );
+}
 
-        {/* ---------- MARQUEE ---------- */}
-        <div className="sk-marquee" aria-hidden="true">
-          <div className="sk-marquee-track">
-            {[0, 1].map((copy) => (
-              <span className="sk-marquee-set" key={copy}>
-                {marqueeSkills.map((skill) => (
-                  <span className="sk-marquee-item" key={copy + skill}>
-                    {skill}
-                    <span className="sk-diamond sk-diamond-sm sk-diamond-light" />
-                  </span>
-                ))}
+/* ════════════════════════════════════════════
+   STACK
+════════════════════════════════════════════ */
+function StackContent() {
+  const categories = [
+    {
+      title: 'Languages',
+      color: '#b8bec7',
+      icon: Code2,
+      items: ['Python', 'JavaScript (ES6+)', 'PHP', 'Java', 'SQL'],
+    },
+    {
+      title: 'Frontend',
+      color: '#c9a86a',
+      icon: Globe,
+      items: ['React.js', 'Vite', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'HTML5', 'CSS3', 'Monaco Editor', 'Vanilla JS'],
+    },
+    {
+      title: 'Backend & Databases',
+      color: '#d8dde3',
+      icon: Cpu,
+      items: ['Node.js', 'Express.js', 'FastAPI', 'MongoDB', 'MySQL', 'MS SQL', 'PostgreSQL', 'File-based JSON DB'],
+    },
+    {
+      title: 'AI / Automation',
+      color: '#9aa3ae',
+      icon: Brain,
+      items: ['n8n Workflow Automation', 'LLM & RAG (Basic)', 'AI Agents', 'Browser Automation', 'NumPy', 'Pandas'],
+    },
+    {
+      title: 'DevOps & Tools',
+      color: '#e8e2d5',
+      icon: Briefcase,
+      items: ['Docker', 'Git', 'GitHub', 'Playwright', 'Selenium', 'WebSocket', 'Socket.IO', 'JWT Auth', 'REST APIs'],
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <p className="text-white/55 text-base md:text-lg leading-relaxed">
+          A versatile toolkit spanning frontend elegance, backend power, AI intelligence, and DevOps efficiency —
+          everything needed to ship complete, production-ready products.
+        </p>
+      </GlassCard>
+      {categories.map((cat) => (
+        <GlassCard key={cat.title}>
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: cat.color, boxShadow: `0 0 12px ${cat.color}` }}></div>
+            <cat.icon size={16} style={{ color: cat.color }} />
+            <h3 className="text-lg md:text-xl font-semibold text-white/90">{cat.title}</h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {cat.items.map((item) => (
+              <span
+                key={item}
+                className="px-3 py-1.5 rounded-full text-sm border font-medium"
+                style={{ borderColor: `${cat.color}30`, backgroundColor: `${cat.color}10`, color: `${cat.color}dd` }}
+              >
+                {item}
               </span>
             ))}
           </div>
-        </div>
-
-        {/* ---------- STATS ---------- */}
-        <section className="sk-stats" aria-label="Highlights">
-          {stats.map((stat) => (
-            <article className="sk-card sk-stat" key={stat.label}>
-              <p className="sk-stat-value">{stat.value}</p>
-              <p className="sk-stat-label">{stat.label}</p>
-            </article>
-          ))}
-        </section>
-
-        {/* ---------- ABOUT ---------- */}
-        <section id="about" className="sk-section" aria-labelledby="about-title">
-          <SectionHead id="about-title" num="01" eyebrow="About" title="A builder with a craftsman's eye" />
-          <div className="sk-about-grid">
-            <div className="sk-card sk-about-main">
-              <p>
-                I am a final-year BS Software Engineering student at SZABIST University,
-                Hyderabad, graduating in January 2027 — with hands-on experience building
-                full-stack web applications and AI-powered tools through internships and
-                projects.
-              </p>
-              <p>
-                My work sits where clean engineering meets thoughtful design: React
-                interfaces that feel effortless, Node.js and FastAPI services that stay
-                reliable, and AI features — chatbots, retrieval over documents, automated
-                workflows — that solve a real problem instead of decorating a demo.
-              </p>
-              <p>
-                Alongside my studies I have done remote project work since 2024, and I am
-                now looking for a junior software, full-stack, or AI-automation role —
-                remote, or on-site in Hyderabad — where I can keep shipping and keep learning.
-              </p>
-            </div>
-            <aside className="sk-card sk-facts" aria-label="Quick facts">
-              <h3 className="sk-facts-title">Quick Facts</h3>
-              <dl>
-                <div><dt>Location</dt><dd>Hyderabad, Sindh, Pakistan</dd></div>
-                <div><dt>Education</dt><dd>BS Software Engineering, SZABIST — expected Jan 2027</dd></div>
-                <div><dt>Focus</dt><dd>Full-stack development · AI &amp; automation</dd></div>
-                <div><dt>Availability</dt><dd>Remote roles &amp; paid internships; on-site in Hyderabad</dd></div>
-                <div><dt>Email</dt><dd><a href="mailto:sneharani817@gmail.com">sneharani817@gmail.com</a></dd></div>
-              </dl>
-            </aside>
-          </div>
-        </section>
-
-        {/* ---------- SERVICES ---------- */}
-        <section id="services" className="sk-section" aria-labelledby="services-title">
-          <SectionHead
-            id="services-title"
-            num="02"
-            eyebrow="What I Build"
-            title="Services"
-            sub="Three ways I can help a team or a client — each delivered with the same care for detail you see on this page."
-          />
-          <div className="sk-grid-3">
-            {services.map((service) => (
-              <article className="sk-card sk-service" key={service.title}>
-                <p className="sk-numeral" aria-hidden="true">{service.numeral}</p>
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-                <ul className="sk-tags">
-                  {service.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* ---------- SKILLS ---------- */}
-        <section id="skills" className="sk-section" aria-labelledby="skills-title">
-          <SectionHead id="skills-title" num="03" eyebrow="Toolbox" title="Skills" />
-          <div className="sk-skills-grid">
-            {skillGroups.map((group) => (
-              <article className="sk-card sk-skill-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <ul className="sk-tags">
-                  {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* ---------- PROJECTS ---------- */}
-        <section id="projects" className="sk-section" aria-labelledby="projects-title">
-          <SectionHead
-            id="projects-title"
-            num="04"
-            eyebrow="Selected Work"
-            title="Featured Projects"
-            sub="Six projects from my resume — full-stack products, AI tools, and computer-vision work."
-          />
-          <div className="sk-grid-3">
-            {projects.map((project, index) => (
-              <article className="sk-card sk-project" key={project.title}>
-                <p className="sk-project-num" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3>{project.title}</h3>
-                <p>{project.text}</p>
-                <ul className="sk-tags">
-                  {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <p className="sk-section-note">
-            More code and experiments live on{" "}
-            <a href="https://github.com/Sineha123" target="_blank" rel="noreferrer">github.com/Sineha123</a>.
-          </p>
-        </section>
-
-        {/* ---------- EXPERIENCE ---------- */}
-        <section id="experience" className="sk-section" aria-labelledby="experience-title">
-          <SectionHead id="experience-title" num="05" eyebrow="Journey" title="Experience" />
-          <ol className="sk-timeline">
-            {experience.map((item) => (
-              <li className="sk-timeline-item" key={item.role + item.period}>
-                <span className="sk-timeline-dot" aria-hidden="true" />
-                <article className="sk-card sk-exp">
-                  <div className="sk-exp-top">
-                    <h3>{item.role}</h3>
-                    <p className="sk-exp-period">{item.period}</p>
-                  </div>
-                  <p className="sk-exp-org">{item.org}</p>
-                  <p>{item.text}</p>
-                </article>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* ---------- CERTIFICATIONS & EDUCATION ---------- */}
-        <section id="credentials" className="sk-section" aria-labelledby="credentials-title">
-          <SectionHead id="credentials-title" num="06" eyebrow="Credentials" title="Certifications, Achievements & Education" />
-          <div className="sk-cred-grid">
-            <article className="sk-card sk-cred">
-              <h3>Certifications &amp; Achievements</h3>
-              <ul className="sk-cred-list">
-                {certifications.map((cert) => (
-                  <li key={cert}>
-                    <span className="sk-diamond sk-diamond-sm" aria-hidden="true" />
-                    {cert}
-                  </li>
-                ))}
-              </ul>
-            </article>
-            <article className="sk-card sk-cred sk-edu">
-              <h3>Education</h3>
-              <p className="sk-edu-degree">BS Software Engineering</p>
-              <p>SZABIST University, Hyderabad</p>
-              <p className="sk-muted">Expected January 2027</p>
-              <div className="sk-ornament sk-ornament-left" aria-hidden="true">
-                <span className="sk-orn-line" />
-                <span className="sk-diamond" />
-                <span className="sk-orn-line" />
-              </div>
-              <p className="sk-edu-degree">Pre-Engineering</p>
-              <p>Degree Girls College</p>
-              <p className="sk-muted">2022</p>
-            </article>
-          </div>
-        </section>
-
-        {/* ---------- CONTACT ---------- */}
-        <section id="contact" className="sk-section" aria-labelledby="contact-title">
-          <div className="sk-contact">
-            <p className="sk-eyebrow sk-eyebrow-light">
-              <span className="sk-head-num">07</span>
-              <span className="sk-rule" aria-hidden="true" />
-              Open to Work
-            </p>
-            <h2 className="sk-contact-title" id="contact-title">
-              Let&apos;s build something
-              <span>worth remembering.</span>
-            </h2>
-            <p className="sk-contact-text">
-              I am open to junior software, full-stack, and AI-automation roles, as well as
-              paid internships — remote, or on-site in Hyderabad, Pakistan. If you are
-              hiring, or have a project that needs a careful builder, my inbox is open.
-            </p>
-            <ul className="sk-rate-pills" aria-label="Expected compensation">
-              <li>Pakistan roles · PKR 70,000–100,000 / month, negotiable</li>
-              <li>Remote contract · USD 8–12 / hour</li>
-            </ul>
-            <div className="sk-contact-actions">
-              <a className="sk-btn sk-btn-light" href="mailto:sneharani817@gmail.com">sneharani817@gmail.com</a>
-              <a className="sk-btn sk-btn-outline-light" href="https://github.com/Sineha123" target="_blank" rel="noreferrer">GitHub</a>
-              <a className="sk-btn sk-btn-outline-light" href="https://www.linkedin.com/in/sineha-kumari-050a63265" target="_blank" rel="noreferrer">LinkedIn</a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="sk-footer">
-        <span className="sk-diamond" aria-hidden="true" />
-        <p>
-          Sineha Kumari · Software Engineer — Full-Stack · AI &amp; Automation ·
-          Hyderabad, Pakistan
-        </p>
-        <p className="sk-muted">
-          <a href="mailto:sneharani817@gmail.com">sneharani817@gmail.com</a>
-          {"  ·  "}
-          <a href="https://github.com/Sineha123" target="_blank" rel="noreferrer">github.com/Sineha123</a>
-        </p>
-      </footer>
+        </GlassCard>
+      ))}
     </div>
   );
 }
 
-const styles = `
-  :root {
-    --sk-pearl: #0e1013;
-    --sk-ivory: #14171c;
-    --sk-charcoal: #f4f5f7;
-    --sk-charcoal-soft: #c3c9d2;
-    --sk-muted: #9aa3ae;
-    --sk-silver: #8b939f;
-    --sk-silver-light: #d7dce3;
-    --sk-gold: #c9a86a;
-    --sk-gold-soft: rgba(201,168,106,0.55);
-    --sk-serif: Georgia, "Playfair Display", "Times New Roman", serif;
-    --sk-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--sk-pearl) !important;
-    color: var(--sk-charcoal) !important;
-    font-family: var(--sk-sans);
-    margin: 0;
-  }
-  ::selection { background: var(--sk-gold); color: #111318; }
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: #0b0d10; }
-  ::-webkit-scrollbar-thumb { background: #2c313a; border-radius: 999px; border: 2px solid #0b0d10; }
-  ::-webkit-scrollbar-thumb:hover { background: #454c58; }
-  .sk-page {
-    position: relative;
-    min-height: 100vh;
-    overflow-x: clip;
-    background:
-      radial-gradient(1100px 520px at 85% -5%, rgba(255,255,255,0.13), rgba(255,255,255,0) 60%),
-      radial-gradient(900px 600px at -10% 22%, rgba(201,168,106,0.06), rgba(201,168,106,0) 55%),
-      radial-gradient(1000px 700px at 50% 115%, rgba(255,255,255,0.07), rgba(255,255,255,0) 60%),
-      linear-gradient(180deg, #14171c 0%, #0e1013 42%, #0b0d10 100%);
-  }
-  .sk-page::before {
-    content: "";
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0) 640px);
-    pointer-events: none;
-  }
-  .sk-orbs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .sk-orb { position: absolute; border-radius: 50%; filter: blur(60px); }
-  .sk-orb-a { width: 520px; height: 520px; right: -140px; top: -160px; background: rgba(255,255,255,0.15); }
-  .sk-orb-b { width: 420px; height: 420px; left: -160px; top: 520px; background: rgba(201,168,106,0.08); }
-  .sk-orb-c { width: 460px; height: 460px; right: -180px; top: 2100px; background: rgba(255,255,255,0.10); }
+/* ════════════════════════════════════════════
+   INFO
+════════════════════════════════════════════ */
+function InfoContent() {
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <div className="flex items-center gap-3 mb-2">
+          <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#c9a86a] animate-pulse"></span>
+          <h3 className="text-xl font-semibold text-white/90">Open to Remote Roles</h3>
+        </div>
+        <p className="text-white/55 text-base leading-relaxed">
+          Currently open to remote roles and internships in full-stack development and AI automation.
+          Especially interested in AI-integrated products, automation tools, and innovative SaaS platforms.
+        </p>
+        <div className="flex flex-wrap gap-2 mt-4">
+          {['Remote · Hyderabad, Pakistan', 'Full-Stack · AI & Automation', 'Open to Remote Roles'].map((pill) => (
+            <span key={pill} className="px-3 py-1.5 rounded-full text-xs font-mono border border-[#c9a86a]/30 bg-[#c9a86a]/10 text-[#e8e2d5]">
+              {pill}
+            </span>
+          ))}
+        </div>
+      </GlassCard>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <GlassCard className="!p-6">
+          <div className="flex items-center gap-2 mb-3">
+            <GraduationCap size={16} className="text-[#c9a86a]" />
+            <div className="text-white/40 text-xs font-mono uppercase tracking-widest">Education</div>
+          </div>
+          <div className="text-white/85 font-semibold">BS Software Engineering</div>
+          <div className="text-white/50 text-sm mt-1">SZABIST University · Expected Jan 2027</div>
+        </GlassCard>
+        <GlassCard className="!p-6">
+          <div className="flex items-center gap-2 mb-3">
+            <GraduationCap size={16} className="text-[#9aa3ae]" />
+            <div className="text-white/40 text-xs font-mono uppercase tracking-widest">Prior Education</div>
+          </div>
+          <div className="text-white/85 font-semibold">Pre-Engineering</div>
+          <div className="text-white/50 text-sm mt-1">Degree Girls College · 2022</div>
+        </GlassCard>
+      </div>
+      <GlassCard>
+        <h3 className="text-lg font-semibold text-white/90 mb-4">Quick Links</h3>
+        <div className="flex flex-wrap gap-3">
+          {[
+            { label: 'Email', href: 'mailto:sneharani817@gmail.com', Icon: Mail },
+            { label: 'LinkedIn', value: 'Sineha Kumari', href: 'https://www.linkedin.com/in/sineha-kumari-050a63265/', Icon: FaLinkedin, color: '#c7ccd4' },
+            { label: 'GitHub', value: 'github.com/Sineha123', href: 'https://github.com/Sineha123', Icon: FaGithub, color: '#b8bec7' },
+          ].map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors text-white/70 hover:text-white text-sm"
+            >
+              <link.Icon size={14} />
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </div>
+      </GlassCard>
+    </div>
+  );
+}
 
-  .sk-main, .sk-footer { position: relative; z-index: 1; }
-  .sk-main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+/* ════════════════════════════════════════════
+   EXPERIENCE
+════════════════════════════════════════════ */
+function ExperienceContent() {
+  const jobs = [
+    {
+      company: 'RadixTech',
+      role: 'Data Analyst & AI Solutions Intern',
+      period: 'Jun 2026 — Jul 2026 · Hyderabad',
+      color: '#c9a86a',
+      active: false,
+      bullets: [
+        'Data analysis and AI solutions internship based in Hyderabad, Sindh.',
+        'Applied Python and AI tooling to practical data problems in a professional team setting.',
+      ],
+    },
+    {
+      company: 'DecodeLabs',
+      role: 'Artificial Intelligence Intern',
+      period: 'May 2026 — Jun 2026 · Remote',
+      color: '#d8dde3',
+      active: false,
+      bullets: [
+        'Remote Artificial Intelligence internship.',
+        'Built and explored AI-powered tools and workflows.',
+      ],
+    },
+    {
+      company: 'GAO Tek Inc.',
+      role: 'Web Development Intern',
+      period: 'Feb 2026 — May 2026 · Remote',
+      color: '#9aa3ae',
+      active: false,
+      bullets: [
+        'Remote web development internship.',
+        'Built and maintained web pages and development workflows.',
+      ],
+    },
+    {
+      company: 'iTeck Solution',
+      role: 'Web Developer Trainee',
+      period: 'Jan 2024 — May 2024',
+      color: '#e8e2d5',
+      active: false,
+      bullets: [
+        'Developed modular HTML, CSS, and JavaScript components.',
+        'Standardized the design system and cut code redundancy significantly.',
+        'Ensured cross-device compatibility and responsive design across all deliverables.',
+      ],
+    },
+  ];
 
-  /* ---------- nav ---------- */
-  .sk-nav-wrap { position: sticky; top: 14px; z-index: 50; width: min(1180px, calc(100% - 40px)); margin: 14px auto 0; }
-  .sk-nav {
-    display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    padding: 12px 18px; border-radius: 999px;
-    background: rgba(20,23,28,0.55);
-    border: 1px solid rgba(255,255,255,0.13);
-    box-shadow: 0 18px 44px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
-    backdrop-filter: blur(18px) saturate(1.15);
-    -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  }
-  .sk-brand { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--sk-charcoal); }
-  .sk-monogram {
-    display: grid; place-items: center; width: 40px; height: 40px; flex: none;
-    font-family: var(--sk-serif); font-size: 15px; letter-spacing: 0.04em; color: #fff;
-    background: linear-gradient(145deg, #2c313a, #14171c);
-    border: 1px solid var(--sk-gold-soft);
-    border-radius: 11px; transform: rotate(45deg);
-    box-shadow: 0 10px 22px rgba(0,0,0,0.5), 0 0 18px rgba(255,255,255,0.10);
-  }
-  .sk-monogram > span { transform: rotate(-45deg); line-height: 1; }
-  .sk-brand-text { display: flex; flex-direction: column; font-family: var(--sk-serif); font-size: 19px; line-height: 1.1; }
-  .sk-brand-text small {
-    font-family: var(--sk-sans); font-size: 10px; letter-spacing: 0.24em;
-    text-transform: uppercase; color: var(--sk-muted); margin-top: 3px;
-  }
-  .sk-nav-links { display: flex; gap: 26px; }
-  .sk-nav-links a {
-    color: var(--sk-charcoal-soft); text-decoration: none; font-size: 14px; font-weight: 550;
-    letter-spacing: 0.02em; padding: 6px 2px; border-bottom: 1px solid transparent;
-    transition: color 0.25s ease, border-color 0.25s ease;
-  }
-  .sk-nav-links a:hover { color: #fff; border-color: var(--sk-gold); }
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <p className="text-white/55 text-base md:text-lg leading-relaxed">
+          From early frontend training to AI-powered full-stack internships — a consistent journey of
+          growth, real-world problem solving, and building things that work.
+        </p>
+      </GlassCard>
 
-  /* ---------- buttons ---------- */
-  .sk-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 13px 24px; border-radius: 999px; font-size: 14.5px; font-weight: 600;
-    letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-  }
-  .sk-btn:hover { transform: translateY(-2px); }
-  .sk-btn-dark {
-    color: #111318; background: linear-gradient(180deg, #ffffff, #dde1e7);
-    border: 1px solid #ffffff;
-    box-shadow: 0 16px 36px rgba(0,0,0,0.5), 0 0 26px rgba(255,255,255,0.16), inset 0 1px 0 #ffffff;
-  }
-  .sk-btn-dark:hover { border-color: var(--sk-gold); box-shadow: 0 22px 44px rgba(0,0,0,0.55), 0 0 34px rgba(255,255,255,0.22), inset 0 1px 0 #ffffff; }
-  .sk-btn-glass {
-    color: var(--sk-charcoal); background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.20);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.16);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  }
-  .sk-btn-glass:hover { border-color: var(--sk-gold-soft); background: rgba(255,255,255,0.09); }
-  .sk-btn-light { color: #111318; background: linear-gradient(180deg, #ffffff, #eef0f3); border: 1px solid #fff; box-shadow: 0 16px 34px rgba(0,0,0,0.32); }
-  .sk-btn-outline-light { color: #fff; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.28); }
-  .sk-btn-outline-light:hover { border-color: var(--sk-gold); }
-  .sk-nav-cta { padding: 11px 22px; }
-  .sk-page a:focus-visible, .sk-page button:focus-visible {
-    outline: 2px solid var(--sk-gold); outline-offset: 3px; border-radius: 6px;
-  }
+      {jobs.map((job) => (
+        <div
+          key={job.company}
+          className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10"
+          style={{ borderLeft: `3px solid ${job.color}60` }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+            <div>
+              <h3 className="text-lg md:text-xl font-semibold" style={{ color: job.color }}>{job.company}</h3>
+              <p className="text-white/70 text-base font-medium">{job.role}</p>
+            </div>
+            <span className="text-white/35 text-sm font-mono shrink-0">{job.period}</span>
+          </div>
+          <ul className="space-y-2">
+            {job.bullets.map((b, j) => (
+              <li key={j} className="flex items-start gap-3 text-white/55 text-sm leading-relaxed">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: job.color }}></span>
+                {b}
+              </li>
+            ))}
+          </ul>
+          {job.active && (
+            <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c9a86a]/10 border border-[#c9a86a]/25">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c9a86a] animate-pulse"></span>
+              <span className="text-[#c9a86a] text-xs font-mono">Currently Active</span>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 
-  /* ---------- hero ---------- */
-  .sk-hero {
-    display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center;
-    padding: 84px 0 72px;
-  }
-  .sk-fade { animation: sk-fade-up 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
-  @keyframes sk-fade-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-  .sk-badge {
-    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px;
-    padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 650;
-    letter-spacing: 0.16em; text-transform: uppercase; color: var(--sk-charcoal-soft);
-    background: rgba(255,255,255,0.06); border: 1px solid var(--sk-gold-soft);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 10px 24px rgba(0,0,0,0.4);
-  }
-  .sk-dot {
-    width: 8px; height: 8px; border-radius: 50%; background: #ffffff; flex: none;
-    box-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 0 0 rgba(255,255,255,0.4); animation: sk-pulse 2.4s ease-out infinite;
-  }
-  @keyframes sk-pulse {
-    0% { box-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 0 0 rgba(255,255,255,0.35); }
-    70% { box-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 0 9px rgba(255,255,255,0); }
-    100% { box-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 0 0 rgba(255,255,255,0); }
-  }
-  .sk-h1 {
-    margin: 0; font-family: var(--sk-serif); font-weight: 500;
-    font-size: clamp(52px, 7.2vw, 88px); line-height: 1.02; letter-spacing: -0.01em;
-    color: var(--sk-charcoal);
-  }
-  .sk-h1-italic {
-    display: block; font-style: italic; font-weight: 400;
-    background: linear-gradient(100deg, #ffffff 5%, #aeb6c0 45%, #c9a86a 80%, #f4f5f7 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .sk-hero-role {
-    margin: 24px 0 0; font-size: 13px; font-weight: 650;
-    letter-spacing: 0.3em; text-transform: uppercase; color: var(--sk-gold);
-  }
-  .sk-ornament { display: flex; align-items: center; gap: 14px; margin: 26px 0; max-width: 340px; }
-  .sk-ornament-left { margin: 22px 0; }
-  .sk-orn-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--sk-gold-soft), transparent); }
-  .sk-diamond {
-    width: 9px; height: 9px; flex: none; transform: rotate(45deg);
-    background: rgba(255,255,255,0.08); border: 1.5px solid var(--sk-gold);
-    box-shadow: 0 0 10px rgba(201,168,106,0.35);
-  }
-  .sk-diamond-sm { width: 6px; height: 6px; border-width: 1px; }
-  .sk-diamond-light { background: transparent; border-color: var(--sk-gold); box-shadow: 0 0 8px rgba(201,168,106,0.4); }
-  .sk-hero-text { margin: 0; font-size: 17.5px; line-height: 1.75; color: var(--sk-charcoal-soft); max-width: 560px; }
-  .sk-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+/* ════════════════════════════════════════════
+   PROJECTS
+════════════════════════════════════════════ */
+const PROJECT_ICON_MAP: Record<string, React.ElementType> = {
+  bot: Bot,
+  brain: Brain,
+  eye: Eye,
+  zap: Zap,
+  book: BookOpen,
+  code: Code2,
+  bag: ShoppingBag,
+  lock: Lock,
+  game: Gamepad2,
+  bitcoin: Bitcoin,
+  users: Users,
+  calendar: CalendarCheck,
+  video: Video,
+};
 
-  .sk-hero-visual { position: relative; justify-self: center; width: min(440px, 100%); }
-  .sk-arch {
-    position: relative; padding: 12px;
-    border-radius: 999px 999px 36px 36px;
-    background: linear-gradient(165deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
-    border: 1px solid rgba(255,255,255,0.24);
-    box-shadow: 0 40px 90px rgba(0,0,0,0.6), 0 0 80px rgba(255,255,255,0.10), inset 0 1px 0 rgba(255,255,255,0.35);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  }
-  .sk-arch::after {
-    content: ""; position: absolute; inset: 22px;
-    border: 1px solid rgba(201,168,106,0.4);
-    border-radius: 999px 999px 28px 28px; pointer-events: none;
-  }
-  .sk-arch img {
-    display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-    border-radius: 999px 999px 28px 28px;
-  }
-  .sk-idcard {
-    position: absolute; left: -64px; bottom: -34px; width: 196px;
-    filter: drop-shadow(0 30px 44px rgba(0,0,0,0.65)) drop-shadow(0 0 22px rgba(255,255,255,0.10));
-    animation: sk-sway 7s ease-in-out infinite; transform-origin: 50% 0;
-  }
-  @keyframes sk-sway {
-    0%, 100% { transform: rotate(-5.5deg); }
-    50% { transform: rotate(-3.5deg); }
-  }
-  .sk-hero-chip {
-    position: absolute; right: -14px; bottom: 34px;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 12px 18px; border-radius: 999px; font-size: 13px; font-weight: 650;
-    letter-spacing: 0.04em; color: var(--sk-charcoal);
-    background: rgba(24,27,33,0.72); border: 1px solid rgba(255,255,255,0.20);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.20);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  }
+interface Project {
+  name: string;
+  color: string;
+  iconKey: keyof typeof PROJECT_ICON_MAP;
+  desc: string;
+  tags: string[];
+  github: string | null;
+  live: string | null;
+}
 
-  /* ---------- marquee ---------- */
-  .sk-marquee {
-    overflow: hidden; border-radius: 999px; margin: 26px 0 8px;
-    background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
-    border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: 0 24px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  }
-  .sk-marquee-track { display: flex; width: max-content; animation: sk-scroll 36s linear infinite; }
-  .sk-marquee:hover .sk-marquee-track { animation-play-state: paused; }
-  @keyframes sk-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .sk-marquee-set { display: flex; align-items: center; }
-  .sk-marquee-item {
-    display: inline-flex; align-items: center; gap: 26px; padding: 16px 13px 16px 26px;
-    font-family: var(--sk-serif); font-style: italic; font-size: 17px; color: #f4f5f7;
-    white-space: nowrap;
-  }
+function ProjectsContent() {
+  const projects: Project[] = [
+    {
+      name: 'MEGAN AI Assistant',
+      color: '#c7ccd4',
+      iconKey: 'bot',
+      desc: 'A JARVIS-style desktop AI assistant built with FastAPI + Python. Supports voice I/O, browser automation (Playwright/Selenium), file management, WhatsApp messaging, system control, and memory-based learning using LLM orchestration.',
+      tags: ['FastAPI', 'Python', 'Playwright', 'Selenium', 'LLM', 'Voice I/O'],
+      github: 'https://github.com/Sineha123/Megan-assistant-',
+      live: null,
+    },
+    {
+      name: 'MindScribe',
+      color: '#b8bec7',
+      iconKey: 'brain',
+      desc: 'An AI-powered learning and knowledge workspace that combines LLMs with a BM25-based RAG pipeline to transform documents into structured notes, personalized insights, and interactive study visuals.',
+      tags: ['LLM', 'RAG', 'BM25', 'Node.js', 'React'],
+      github: 'https://github.com/Sineha123/MindScribe',
+      live: null,
+    },
+    {
+      name: 'AI Vision Proctor',
+      color: '#c9a86a',
+      iconKey: 'eye',
+      desc: 'Browser-first exam proctoring system using Socket.IO, YOLO ONNX, and MediaPipe WebAssembly. Detects gaze deviation, banned objects, and face anomalies in real time with a live admin dashboard.',
+      tags: ['YOLO ONNX', 'Socket.IO', 'MediaPipe', 'WebAssembly', 'Real-time'],
+      github: 'https://github.com/Sineha123/online-cheat-detection',
+      live: null,
+    },
+    {
+      name: 'Green Code — AI Code Optimizer',
+      color: '#d8dde3',
+      iconKey: 'zap',
+      desc: 'Full-stack web app (React + Node.js/Express) that executes code, measures CPU/memory/energy metrics, and uses Gemini/Groq AI to generate optimized versions — with analytics dashboard and execution history.',
+      tags: ['React', 'Node.js', 'Express', 'Gemini AI', 'Groq', 'Analytics'],
+      github: 'https://github.com/Sineha123/ai-code-optimizer',
+      live: null,
+    },
+    {
+      name: 'StudyFlow AI',
+      color: '#9aa3ae',
+      iconKey: 'book',
+      desc: 'An n8n automation workflow that detects incoming assignments via Gmail/Telegram, uses Gemini AI to extract topics and generate study plans and quizzes, stores data in Supabase, and sends reminders to Google Calendar and Telegram.',
+      tags: ['n8n', 'Gemini AI', 'Supabase', 'Gmail API', 'Telegram', 'Automation'],
+      github: 'https://github.com/Sineha123/StudyFlow-AI-',
+      live: null,
+    },
+    {
+      name: 'NVIAM Code — Cloud IDE',
+      color: '#e8e2d5',
+      iconKey: 'code',
+      desc: 'A browser-based cloud IDE built with React (Monaco Editor, WebContainer API) and a Node.js/Express/MongoDB backend. Features real-time Socket.IO collaboration, JWT auth, and Google Gemini AI code assistance.',
+      tags: ['Monaco Editor', 'WebContainer', 'Socket.IO', 'JWT', 'MongoDB', 'Gemini AI'],
+      github: 'https://github.com/NVIAM37/NVIAM-Code',
+      live: null,
+    },
+    {
+      name: 'SOLE. — Premium Sneaker Store',
+      color: '#c7ccd4',
+      iconKey: 'bag',
+      desc: 'A premium e-commerce frontend for a thrift sneaker store based in Karachi. Features GSAP scroll-linked animations, Framer Motion page transitions, Zustand cart/favorites state, interactive 3D product drops via Sketchfab API, and a glassmorphism design system.',
+      tags: ['React 18', 'Vite', 'GSAP', 'Framer Motion', 'Zustand', 'Sketchfab API'],
+      github: 'https://github.com/Sineha123/sole',
+      live: 'https://sole-three.vercel.app/',
+    },
+    {
+      name: 'DES Feistel Cipher Visualizer',
+      color: '#b8bec7',
+      iconKey: 'lock',
+      desc: 'A cinematic educational tool that visualizes the full 16-round Feistel network of DES encryption in-browser — including E-table expansion, XOR merge, S-Box matrix navigation, and P-Box swaps. Fully functional FIPS 46-3 PKCS#7 multi-block engine.',
+      tags: ['HTML', 'React (CDN)', 'Babel', 'Cryptography', 'DES', 'FIPS 46-3'],
+      github: 'https://github.com/Sineha123/feistel-cipher',
+      live: 'https://feistel-cipher.vercel.app/',
+    },
+    {
+      name: 'Gaming Website',
+      color: '#c9a86a',
+      iconKey: 'game',
+      desc: 'A visually immersive gaming-themed website featuring dynamic layouts, animated hero sections, and rich interactive UI elements designed to capture the energy of modern gaming culture.',
+      tags: ['HTML', 'CSS', 'JavaScript', 'Animations', 'UI Design'],
+      github: 'https://github.com/Sineha123/gaming',
+      live: 'https://gaming-coral.vercel.app/',
+    },
+    {
+      name: 'Crypto Atlas App',
+      color: '#d8dde3',
+      iconKey: 'bitcoin',
+      desc: 'A multi-page cryptocurrency tracking web app using the CoinGecko API. Supports real-time price bars, historical charts via Chart.js, portfolio tracker, favorites, alert targets, a crypto converter, and multiple visual themes.',
+      tags: ['HTML5', 'CSS3', 'Vanilla JS', 'CoinGecko API', 'Chart.js', 'LocalStorage'],
+      github: 'https://github.com/Sineha123/crypto-atlas-app',
+      live: 'https://crypto-atlas-app.vercel.app/',
+    },
+    {
+      name: 'VolBank — Volunteer Management',
+      color: '#9aa3ae',
+      iconKey: 'users',
+      desc: 'A web platform to manage volunteers, track participation, and organize community events. Built to simplify the coordination of volunteer activities for organizations and event managers.',
+      tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+      github: 'https://github.com/Sineha123/volbank',
+      live: null,
+    },
+    {
+      name: 'Appointment Booking System',
+      color: '#e8e2d5',
+      iconKey: 'calendar',
+      desc: 'A full-stack appointment booking system with a React frontend and a Node.js/Express backend. Allows users to browse available time slots, book appointments, and manage their schedules.',
+      tags: ['React', 'Node.js', 'Express', 'REST API', 'Full-Stack'],
+      github: 'https://github.com/Sineha123/appointment-frontend',
+      live: null,
+    },
+    {
+      name: 'OpenCV Computer Vision Collection',
+      color: '#c7ccd4',
+      iconKey: 'video',
+      desc: 'A collection of Computer Vision projects built with Python and OpenCV — including Face Mask Detection, Hand Finger Detection, Write-in-Air gesture control, and Blue Color Detection from live video using HSV colorspace.',
+      tags: ['Python', 'OpenCV', 'Computer Vision', 'Face Detection', 'Gesture Control'],
+      github: 'https://github.com/Sineha123/opencv',
+      live: null,
+    },
+  ];
 
-  /* ---------- cards & sections ---------- */
-  .sk-card {
-    position: relative; overflow: hidden; border-radius: 26px; padding: 30px;
-    background: linear-gradient(160deg, rgba(255,255,255,0.075), rgba(255,255,255,0.028));
-    border: 1px solid rgba(255,255,255,0.13);
-    box-shadow: 0 24px 52px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(255,255,255,0.04);
-    backdrop-filter: blur(16px) saturate(1.12);
-    -webkit-backdrop-filter: blur(16px) saturate(1.12);
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-  }
-  .sk-card::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.14) 48%, transparent 64%);
-    transform: translateX(-130%); transition: transform 0.9s ease;
-  }
-  .sk-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(201,168,106,0.45);
-    box-shadow: 0 36px 68px rgba(0,0,0,0.55), 0 0 40px rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.22);
-  }
-  .sk-card:hover::after { transform: translateX(130%); }
-  .sk-card h3 { margin: 0 0 12px; font-family: var(--sk-serif); font-weight: 600; font-size: 23px; color: var(--sk-charcoal); }
-  .sk-card p { margin: 0; line-height: 1.72; color: var(--sk-charcoal-soft); font-size: 15.5px; }
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <p className="text-white/55 text-base md:text-lg leading-relaxed">
+          A portfolio built across AI assistants, full-stack applications, computer vision, cryptography, e-commerce, and automation — each project driven by real-world problems and shipped with production-quality code.
+        </p>
+      </GlassCard>
+      {projects.map((proj) => {
+        const Icon = PROJECT_ICON_MAP[proj.iconKey];
+        return (
+          <div
+            key={proj.name}
+            className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-8"
+            style={{ borderLeft: `3px solid ${proj.color}50` }}
+          >
+            <div className="flex items-start gap-4 mb-3">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
+                style={{ backgroundColor: `${proj.color}18`, border: `1px solid ${proj.color}30` }}
+              >
+                <Icon size={18} style={{ color: proj.color }} />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-base md:text-lg font-semibold" style={{ color: proj.color }}>{proj.name}</h3>
+                <p className="text-white/50 text-sm leading-relaxed mt-1">{proj.desc}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-4 pl-0 md:pl-14">
+              {proj.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-1 rounded-full text-xs border font-mono"
+                  style={{ borderColor: `${proj.color}30`, backgroundColor: `${proj.color}10`, color: `${proj.color}cc` }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            {(proj.github || proj.live) && (
+              <div className="flex gap-3 mt-4 pl-0 md:pl-14">
+                {proj.github && (
+                  <a
+                    href={proj.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors text-white/55 hover:text-white/90 text-xs font-mono"
+                  >
+                    <FaGithub size={12} />
+                    GitHub
+                  </a>
+                )}
+                {proj.live && (
+                  <a
+                    href={proj.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-mono transition-all hover:opacity-80"
+                    style={{ borderColor: `${proj.color}40`, backgroundColor: `${proj.color}15`, color: proj.color }}
+                  >
+                    <ExternalLink size={12} />
+                    Live Demo
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
-  .sk-section { padding: 72px 0 8px; scroll-margin-top: 110px; }
-  .sk-head { margin-bottom: 38px; max-width: 720px; }
-  .sk-eyebrow {
-    display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--sk-gold);
-  }
-  .sk-head-num { font-family: var(--sk-serif); font-style: italic; font-size: 17px; letter-spacing: 0; color: var(--sk-gold); }
-  .sk-rule { width: 52px; height: 1px; background: linear-gradient(90deg, var(--sk-gold), transparent); flex: none; }
-  .sk-h2 {
-    margin: 0; font-family: var(--sk-serif); font-weight: 500;
-    font-size: clamp(34px, 4.4vw, 50px); line-height: 1.12; color: var(--sk-charcoal);
-  }
-  .sk-head-sub { margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: var(--sk-muted); }
-  .sk-section-note { margin: 26px 2px 0; color: var(--sk-muted); font-size: 15px; }
-  .sk-section-note a, .sk-facts a, .sk-footer a { color: var(--sk-charcoal); font-weight: 600; text-decoration-color: var(--sk-gold); text-underline-offset: 3px; }
+/* ════════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════════ */
+function ContactContent() {
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <p className="text-white/55 text-base md:text-lg leading-relaxed">
+          Have a project in mind? Looking for a full-stack developer with AI expertise?
+          Let's connect — I'm always open to exciting opportunities and collaborations.
+        </p>
+      </GlassCard>
 
-  .sk-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-top: 44px; }
-  .sk-stat { text-align: center; padding: 30px 18px; }
-  .sk-stat-value { font-family: var(--sk-serif); font-size: clamp(26px, 3vw, 36px); color: var(--sk-charcoal); margin: 0 0 8px !important; }
-  .sk-stat-label { font-size: 12px !important; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sk-muted) !important; line-height: 1.55 !important; }
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[
+          {
+            label: 'Email',
+            value: 'sneharani817@gmail.com',
+            href: 'mailto:sneharani817@gmail.com',
+            Icon: Mail,
+            color: '#b8bec7',
+          },
+          {
+            label: 'Phone',
+            value: '+92 333 1368255',
+            href: 'tel:+923331368255',
+            Icon: Phone,
+            color: '#c9a86a',
+          },
+          {
+            label: 'LinkedIn',
+            value: 'Sineha Kumari',
+            href: 'https://www.linkedin.com/in/sineha-kumari-050a63265/',
+            Icon: FaLinkedin,
+            color: '#d8dde3',
+          },
+          {
+            label: 'GitHub',
+            value: 'github.com/Sineha123',
+            href: 'https://github.com/Sineha123',
+            Icon: FaGithub,
+            color: '#9aa3ae',
+          },
+        ].map((contact) => (
+          <a
+            key={contact.label}
+            href={contact.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-200 group"
+          >
+            <div
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: `${contact.color}18`, border: `1px solid ${contact.color}35` }}
+            >
+              <contact.Icon size={18} style={{ color: contact.color }} />
+            </div>
+            <div>
+              <div className="text-white/35 text-xs font-mono uppercase tracking-widest">{contact.label}</div>
+              <div className="text-white/80 text-sm font-medium group-hover:text-white transition-colors">{contact.value}</div>
+            </div>
+          </a>
+        ))}
+      </div>
 
-  .sk-about-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 20px; align-items: stretch; }
-  .sk-about-main p + p { margin-top: 18px; }
-  .sk-about-main p { font-size: 16.5px; }
-  .sk-facts-title { font-size: 13px !important; font-family: var(--sk-sans) !important; font-weight: 700 !important; letter-spacing: 0.26em; text-transform: uppercase; color: var(--sk-muted) !important; }
-  .sk-facts dl { margin: 6px 0 0; }
-  .sk-facts dl div { padding: 13px 0; border-top: 1px solid rgba(255,255,255,0.10); }
-  .sk-facts dt { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sk-muted); margin-bottom: 5px; }
-  .sk-facts dd { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--sk-charcoal); font-weight: 550; }
+      <GlassCard>
+        <div className="text-center">
+          <div className="flex justify-center mb-3">
+            <MapPin size={18} className="text-white/40" />
+          </div>
+          <div className="text-white/40 text-sm mb-1">Location</div>
+          <div className="text-white/80 text-lg font-medium">Hyderabad, Sindh, Pakistan</div>
+          <div className="text-white/35 text-sm mt-1">Remote-friendly · Open to Remote Roles</div>
+        </div>
+      </GlassCard>
+    </div>
+  );
+}
 
-  .sk-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .sk-service { padding-top: 38px; }
-  .sk-numeral {
-    font-family: var(--sk-serif); font-style: italic; font-size: 40px; line-height: 1;
-    color: var(--sk-gold); margin: 0 0 20px !important;
-  }
-  .sk-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0 0; padding: 0; }
-  .sk-tags li {
-    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-    color: var(--sk-charcoal-soft);
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
-  }
+/* ════════════════════════════════════════════
+   CONTENT MAP
+════════════════════════════════════════════ */
+const SECTION_CONTENT: Record<string, React.ReactNode> = {
+  profile: <ProfileContent />,
+  stack: <StackContent />,
+  info: <InfoContent />,
+  experience: <ExperienceContent />,
+  projects: <ProjectsContent />,
+  contact: <ContactContent />,
+};
 
-  .sk-skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .sk-skill-group h3 { font-size: 20px; }
-  .sk-skill-group .sk-tags { margin-top: 6px; }
+/* ════════════════════════════════════════════
+   APP ROOT
+════════════════════════════════════════════ */
+function App() {
+  const [expandedSection, setExpandedSection] = useState<SectionMeta | null>(null)
+  const [expandedRect, setExpandedRect] = useState<DOMRect | null>(null)
+  const [showOverlay, setShowOverlay] = useState(false)
+  const [backgroundAlive, setBackgroundAlive] = useState(true)
+  const scrollPosRef = useRef(0)
 
-  .sk-project { padding-top: 36px; }
-  .sk-project::before {
-    content: ""; position: absolute; top: 0; left: 30px; right: 30px; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--sk-gold-soft), transparent);
-  }
-  .sk-project-num {
-    font-family: var(--sk-serif); font-style: italic; font-size: 17px;
-    color: var(--sk-gold); margin: 0 0 14px !important;
-  }
+  const handleBoxClick = useCallback((section: SectionMeta, rect: DOMRect) => {
+    scrollPosRef.current = window.scrollY
 
-  .sk-timeline { list-style: none; margin: 0; padding: 0 0 0 34px; position: relative; display: grid; gap: 18px; }
-  .sk-timeline::before {
-    content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 1px;
-    background: linear-gradient(180deg, transparent, rgba(201,168,106,0.55) 8%, rgba(139,147,159,0.6) 92%, transparent);
-  }
-  .sk-timeline-item { position: relative; }
-  .sk-timeline-dot {
-    position: absolute; left: -31px; top: 38px; width: 11px; height: 11px;
-    transform: rotate(45deg); background: #14171c; border: 2px solid var(--sk-gold);
-    box-shadow: 0 0 12px rgba(201,168,106,0.45); z-index: 1;
-  }
-  .sk-exp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; flex-wrap: wrap; }
-  .sk-exp-top h3 { margin-bottom: 4px; }
-  .sk-exp-period {
-    font-size: 12px !important; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--sk-muted) !important; white-space: nowrap;
-  }
-  .sk-exp-org { font-family: var(--sk-serif); font-style: italic; font-size: 16.5px !important; color: var(--sk-gold) !important; margin-bottom: 10px !important; }
+    const sectionWithContent: SectionMeta = {
+      ...section,
+      children: SECTION_CONTENT[section.id] ?? (
+        <div className="space-y-8">
+          <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12">
+            <h3 className="text-2xl md:text-3xl font-medium text-white/90 mb-6">{section.label}</h3>
+            <p className="text-white/60 text-lg leading-relaxed">Content coming soon.</p>
+          </div>
+        </div>
+      ),
+    }
 
-  .sk-cred-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 20px; align-items: stretch; }
-  .sk-cred-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
-  .sk-cred-list li {
-    display: flex; align-items: baseline; gap: 14px; padding: 11px 0;
-    border-top: 1px solid rgba(255,255,255,0.10);
-    font-size: 15.5px; line-height: 1.55; color: var(--sk-charcoal-soft);
-  }
-  .sk-cred-list li:first-child { border-top: none; }
-  .sk-cred-list .sk-diamond { position: relative; top: -1px; }
-  .sk-edu-degree { font-family: var(--sk-serif); font-size: 22px !important; color: var(--sk-charcoal) !important; margin-bottom: 6px !important; }
-  .sk-muted { color: var(--sk-muted) !important; }
+    setExpandedSection(sectionWithContent)
+    setExpandedRect(rect)
+    setShowOverlay(true)
+  }, [])
 
-  /* ---------- contact ---------- */
-  .sk-contact {
-    position: relative; overflow: hidden; border-radius: 36px;
-    padding: clamp(42px, 6vw, 72px);
-    color: #f4f5f7;
-    background:
-      radial-gradient(720px 380px at 88% -10%, rgba(255,255,255,0.14), rgba(255,255,255,0) 58%),
-      radial-gradient(600px 360px at 0% 110%, rgba(201,168,106,0.10), rgba(201,168,106,0) 60%),
-      linear-gradient(150deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 55%, rgba(0,0,0,0.25) 100%);
-    border: 1px solid rgba(201,168,106,0.4);
-    box-shadow: 0 44px 90px rgba(0,0,0,0.6), 0 0 70px rgba(255,255,255,0.05), inset 0 1px 0 rgba(255,255,255,0.22);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  }
-  .sk-contact::after {
-    content: ""; position: absolute; inset: 14px; border-radius: 26px;
-    border: 1px solid rgba(201,168,106,0.32); pointer-events: none;
-  }
-  .sk-eyebrow-light { color: var(--sk-gold); }
-  .sk-eyebrow-light .sk-head-num { color: var(--sk-gold); }
-  .sk-eyebrow-light .sk-rule { background: linear-gradient(90deg, var(--sk-gold), transparent); }
-  .sk-contact-title {
-    margin: 0; font-family: var(--sk-serif); font-weight: 500;
-    font-size: clamp(38px, 5.4vw, 64px); line-height: 1.1; color: #fff;
-  }
-  .sk-contact-title span { display: block; font-style: italic; color: var(--sk-gold); }
-  .sk-contact-text { margin: 24px 0 0; max-width: 640px; font-size: 16.5px; line-height: 1.75; color: rgba(244,245,247,0.86); }
-  .sk-rate-pills { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 28px 0 0; padding: 0; }
-  .sk-rate-pills li {
-    padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
-    background: rgba(255,255,255,0.05); border: 1px solid var(--sk-gold-soft);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
-  }
-  .sk-contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; position: relative; z-index: 1; }
+  const handleExpandComplete = useCallback(() => {
+    setBackgroundAlive(false)
+  }, [])
 
-  .sk-footer {
-    width: min(1180px, calc(100% - 40px)); margin: 0 auto;
-    padding: 54px 0 46px; text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-  }
-  .sk-footer p { margin: 0; font-size: 14.5px; color: var(--sk-charcoal-soft); line-height: 1.6; }
+  const handleClose = useCallback(() => {
+    setBackgroundAlive(true)
+    setTimeout(() => {
+      window.scrollTo(0, scrollPosRef.current)
+    }, 50)
+  }, [])
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 1020px) {
-    .sk-nav-links { display: none; }
-    .sk-hero { grid-template-columns: 1fr; gap: 64px; padding-top: 60px; }
-    .sk-hero-copy { text-align: center; }
-    .sk-hero-text { margin: 0 auto; }
-    .sk-ornament { margin-left: auto; margin-right: auto; }
-    .sk-hero-actions { justify-content: center; }
-    .sk-grid-3, .sk-skills-grid { grid-template-columns: repeat(2, 1fr); }
-    .sk-stats { grid-template-columns: repeat(2, 1fr); }
-    .sk-about-grid, .sk-cred-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .sk-main, .sk-nav-wrap, .sk-footer { width: calc(100% - 28px); }
-    .sk-brand-text { font-size: 17px; }
-    .sk-nav-cta { padding: 10px 16px; font-size: 13.5px; }
-    .sk-hero { padding: 44px 0 56px; }
-    .sk-hero-role { letter-spacing: 0.18em; line-height: 1.9; }
-    .sk-hero-visual { width: min(340px, 92%); }
-    .sk-idcard { left: -26px; bottom: -26px; width: 138px; }
-    .sk-hero-chip { right: -4px; bottom: 20px; font-size: 12px; padding: 10px 14px; }
-    .sk-grid-3, .sk-skills-grid, .sk-stats { grid-template-columns: 1fr; }
-    .sk-section { padding-top: 56px; }
-    .sk-card { padding: 26px 22px; }
-    .sk-timeline { padding-left: 26px; }
-    .sk-timeline-dot { left: -23px; }
-    .sk-contact-actions .sk-btn { width: 100%; }
-    .sk-hero-actions .sk-btn { flex: 1 1 42%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .sk-fade, .sk-idcard, .sk-dot, .sk-marquee-track { animation: none !important; }
-    .sk-card, .sk-btn, .sk-card::after { transition: none !important; }
-    .sk-card:hover, .sk-btn:hover { transform: none; }
-  }
-`;
+  const handleCloseComplete = useCallback(() => {
+    setShowOverlay(false)
+    setExpandedSection(null)
+    setExpandedRect(null)
+  }, [])
+
+  return (
+    <LayoutGroup>
+      {backgroundAlive && (
+        <div className="fixed inset-0 z-[-1] pointer-events-none w-screen h-screen">
+          <LightPillar
+            topColor="#2f353d"
+            bottomColor="#c9a86a"
+            intensity={0.4}
+            rotationSpeed={0.4}
+            glowAmount={0.002}
+            pillarWidth={6.9}
+            pillarHeight={0.7}
+            noiseIntensity={0.3}
+            pillarRotation={64}
+            interactive={false}
+            mixBlendMode="screen"
+            quality="low"
+          />
+        </div>
+      )}
+
+      {backgroundAlive && (
+        <div className="relative z-10">
+          <LenisProvider>
+            <BentoLayout onBoxClick={handleBoxClick} />
+          </LenisProvider>
+        </div>
+      )}
+
+      {showOverlay && expandedSection && expandedRect && (
+        <ExpandedView
+          section={expandedSection}
+          originRect={expandedRect}
+          borderRadius={44}
+          onClose={handleClose}
+          onExpandComplete={handleExpandComplete}
+          onCloseComplete={handleCloseComplete}
+        />
+      )}
+    </LayoutGroup>
+  )
+}
+
+export default App

@@ -10,36 +10,36 @@ import { FiActivity, FiZap, FiDatabase } from 'react-icons/fi';
 import type { SectionMeta } from './components/ExpandedView';
 
 const TECH_PILLS = [
-  { name: 'React.js', color: '#61DAFB' },
-  { name: 'Node.js', color: '#68A063' },
-  { name: 'TypeScript', color: '#3178C6' },
-  { name: 'Next.js', color: '#ffffff' },
-  { name: 'Python', color: '#FFD43B' },
-  { name: 'FastAPI', color: '#009688' },
-  { name: 'MongoDB', color: '#47A248' },
-  { name: 'MySQL', color: '#4479A1' },
-  { name: 'Docker', color: '#2496ED' },
-  { name: 'Tailwind CSS', color: '#38BDF8' },
-  { name: 'Express.js', color: '#aaaaaa' },
-  { name: 'Socket.IO', color: '#010101' },
-  { name: 'JWT Auth', color: '#FB015B' },
-  { name: 'n8n', color: '#EA4B71' },
-  { name: 'Playwright', color: '#2EAD33' },
-  { name: 'PostgreSQL', color: '#336791' },
-  { name: 'Vite', color: '#646CFF' },
-  { name: 'PHP', color: '#8993BE' },
-  { name: 'REST APIs', color: '#FF6B35' },
-  { name: 'Git & GitHub', color: '#F05032' },
-  { name: 'LLM / RAG', color: '#B388FF' },
-  { name: 'WebSocket', color: '#7EC8E3' },
+  { name: 'React.js', color: '#c9a86a' },
+  { name: 'Node.js', color: '#d8dde3' },
+  { name: 'TypeScript', color: '#9aa3ae' },
+  { name: 'Next.js', color: '#e8e2d5' },
+  { name: 'Python', color: '#c7ccd4' },
+  { name: 'FastAPI', color: '#b8bec7' },
+  { name: 'MongoDB', color: '#c9a86a' },
+  { name: 'MySQL', color: '#d8dde3' },
+  { name: 'Docker', color: '#9aa3ae' },
+  { name: 'Tailwind CSS', color: '#e8e2d5' },
+  { name: 'Express.js', color: '#c7ccd4' },
+  { name: 'Socket.IO', color: '#b8bec7' },
+  { name: 'JWT Auth', color: '#c9a86a' },
+  { name: 'n8n', color: '#d8dde3' },
+  { name: 'Playwright', color: '#9aa3ae' },
+  { name: 'PostgreSQL', color: '#e8e2d5' },
+  { name: 'Vite', color: '#c7ccd4' },
+  { name: 'PHP', color: '#b8bec7' },
+  { name: 'REST APIs', color: '#c9a86a' },
+  { name: 'Git & GitHub', color: '#d8dde3' },
+  { name: 'LLM / RAG', color: '#9aa3ae' },
+  { name: 'WebSocket', color: '#e8e2d5' },
 ];
 
 const CODE_LINES = [
-  { prefix: 'const', text: ' dev = {', color: '#c792ea' },
-  { prefix: '  name:', text: ' "Sineha Kumari",', color: '#82aaff' },
-  { prefix: '  role:', text: ' "Full-Stack & AI Dev",', color: '#c3e88d' },
-  { prefix: '  passion:', text: ' "Building smart apps",', color: '#82aaff' },
-  { prefix: '};', text: '', color: '#89ddff' },
+  { prefix: 'const', text: ' dev = {', color: '#c7ccd4' },
+  { prefix: '  name:', text: ' "Sineha Kumari",', color: '#b8bec7' },
+  { prefix: '  role:', text: ' "Full-Stack & AI Dev",', color: '#c9a86a' },
+  { prefix: '  passion:', text: ' "Building smart apps",', color: '#d8dde3' },
+  { prefix: '};', text: '', color: '#9aa3ae' },
 ];
 
 function useResponsiveRadius() {
@@ -61,7 +61,7 @@ const SECTIONS: SectionMeta[] = [
   { id: 'profile', label: '01 / Profile', title: 'Full-Stack Developer & AI Automation Engineer.' },
   { id: 'stack', label: '02 / Stack', title: 'React · Node.js · Python · AI & more.' },
   { id: 'info', label: '03 / Info', title: 'Open to Opportunities' },
-  { id: 'experience', label: '04 / Experience', title: 'From startups to enterprise — building real products.' },
+  { id: 'experience', label: '04 / Experience', title: 'Internships in data, AI & web development.' },
   { id: 'projects', label: '05 / Projects', title: 'AI-Powered & Full-Stack Projects' },
   { id: 'contact', label: '06 / Contact', title: 'Get in Touch' },
 ];
@@ -76,14 +76,14 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
 
   const glowConfig = {
     edgeSensitivity: 30,
-    glowColor: '290 80 60',
-    backgroundColor: '#0f0f11',
+    glowColor: '40 40 62',
+    backgroundColor: '#0e1013',
     borderRadius: rad,
     glowRadius: rad + 12,
     glowIntensity: 3.2,
     coneSpread: 45,
     animated: false,
-    colors: ['#4f46e5', '#ec4899', '#8b5cf6']
+    colors: ['#3a4048', '#c9a86a', '#e8e2d5']
   };
 
   const handleClick = useCallback((index: number) => {
@@ -101,6 +101,11 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
     <div className="w-full max-w-[1600px] mx-auto px-1 md:px-2 lg:px-3 py-4 md:py-8 min-h-[150vh] text-white">
       {/* Showcase header — centered, name prominent */}
       <header className="mb-12 mt-8 md:mt-16 px-4 text-center">
+        <img
+          src="/profile.jpg"
+          alt="Sineha Kumari"
+          className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover mx-auto mb-5 ring-2 ring-[#c9a86a]/70 shadow-[0_0_36px_rgba(201,168,106,0.25)]"
+        />
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mix-blend-plus-lighter">
           Sineha Kumari
         </h1>
@@ -119,7 +124,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
           <BorderGlow className="w-full h-full" {...glowConfig}>
             <div className="relative h-full overflow-hidden" style={{ borderRadius: `${rad}px` }}>
               <div className="absolute inset-0 z-0 overflow-hidden" style={{ borderRadius: `${rad}px` }}>
-                <Ballpit count={35} gravity={0.008} friction={1} wallBounce={0.92} followCursor={false} colors={[0x3300ff, 0xf0c7ff]} />
+                <Ballpit count={35} gravity={0.008} friction={1} wallBounce={0.92} followCursor={false} colors={[0x454c58, 0xd8dde3, 0xc9a86a]} />
               </div>
               <div className="relative z-10 h-full flex flex-col md:flex-row">
                 {/* Left — editorial text */}
@@ -129,7 +134,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                     <h2 className="text-[2.2rem] md:text-[3.5rem] lg:text-[4.5rem] xl:text-[5rem] font-bold tracking-tighter leading-[1]">
                       <span className="text-white">Digital craft that feels closer to an </span>
                       <GradientText
-                        colors={["#7B5EFF", "#FF9FFC", "#C4B5FD", "#7B5EFF"]}
+                        colors={["#ffffff", "#9aa3ae", "#c9a86a", "#ffffff"]}
                         animationSpeed={6}
                         showBorder={false}
                         className="inline"
@@ -138,7 +143,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                       </GradientText>
                       <span className="text-white"> than a website.</span>
                     </h2>
-                    <div className="backdrop-blur-2xl border border-white/[0.07] rounded-2xl px-5 py-3.5 w-fit max-w-md" style={{ backgroundColor: 'rgba(15,15,20,0.6)' }}>
+                    <div className="backdrop-blur-2xl border border-white/[0.07] rounded-2xl px-5 py-3.5 w-fit max-w-md" style={{ backgroundColor: 'rgba(14,16,19,0.6)' }}>
                       <p className="text-white/50 text-sm md:text-base lg:text-lg font-light leading-relaxed">Engineered for founders, studios &amp; technical brands that want more atmosphere, more trust, and more intent.</p>
                     </div>
                   </motion.div>
@@ -159,8 +164,8 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
               {/* RippleGrid background */}
               <div className="absolute inset-0 z-0 overflow-hidden" style={{ borderRadius: `${rad}px` }}>
                 <RippleGrid
-                  enableRainbow={true}
-                  gridColor="#8b5cf6"
+                  enableRainbow={false}
+                  gridColor="#7d8590"
                   rippleIntensity={0.06}
                   gridSize={10}
                   gridThickness={12}
@@ -183,11 +188,11 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                 </div>
 
                 {/* Terminal-style code block */}
-                <div className="rounded-2xl border border-white/[0.08] overflow-hidden shrink-0" style={{ backgroundColor: 'rgba(8,8,14,0.75)', boxShadow: '0 4px 24px rgba(139, 92, 246, 0.06)' }}>
+                <div className="rounded-2xl border border-white/[0.08] overflow-hidden shrink-0" style={{ backgroundColor: 'rgba(10,11,13,0.75)', boxShadow: '0 4px 24px rgba(201, 168, 106, 0.06)' }}>
                   <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/[0.06]">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
-                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
-                    <div className="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#454c58]"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#9aa3ae]"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#c9a86a]"></div>
                     <span className="ml-3 text-[10px] md:text-xs text-white/25 font-mono">developer.config.ts</span>
                   </div>
                   <div className="px-4 py-3 font-mono text-[11px] md:text-xs leading-[1.8]">
@@ -215,7 +220,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: 0.4 + i * 0.04, type: 'spring', stiffness: 280, damping: 20 }}
                       className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/[0.08] text-[10px] md:text-xs font-medium backdrop-blur-md"
-                      style={{ backgroundColor: 'rgba(15,15,20,0.55)' }}
+                      style={{ backgroundColor: 'rgba(14,16,19,0.55)' }}
                     >
                       <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: pill.color, boxShadow: `0 0 6px ${pill.color}60` }}></div>
                       <span className="text-white/65">{pill.name}</span>
@@ -232,16 +237,16 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                 <div className="flex items-center justify-between shrink-0 px-1 py-1">
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
-                      <FiActivity className="w-3.5 h-3.5 text-green-400/80" />
+                      <FiActivity className="w-3.5 h-3.5 text-[#c9a86a]/80" />
                       <span className="text-xs text-white/35 font-mono">4+ yrs</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <FiZap className="w-3.5 h-3.5 text-yellow-400/80" />
+                      <FiZap className="w-3.5 h-3.5 text-[#c9a86a]/80" />
                       <span className="text-xs text-white/35 font-mono">AI-native</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FiDatabase className="w-3.5 h-3.5 text-purple-400/80" />
+                    <FiDatabase className="w-3.5 h-3.5 text-[#c9a86a]/80" />
                     <span className="text-xs text-white/35 font-mono">6+ Projects</span>
                   </div>
                 </div>
@@ -256,7 +261,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
             <div className="p-8 h-full flex flex-col justify-between cursor-pointer" onClick={() => handleClick(2)}>
               <motion.span layoutId="label-info" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">03 / Info</motion.span>
               <motion.div layoutId="card-info" className="flex flex-col gap-1">
-                <h2 className="text-xl font-medium text-white/80">Open to Opportunities</h2>
+                <h2 className="text-xl font-medium text-white/80">Open to Remote Roles</h2>
                 <p className="text-white/35 text-sm">Hyderabad, Sindh · Remote-ready</p>
               </motion.div>
             </div>
@@ -269,7 +274,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
             <div className="p-6 md:p-8 h-full flex flex-col justify-between">
               <motion.span layoutId="label-experience" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">04 / Experience</motion.span>
               <motion.div layoutId="card-experience" className="flex flex-col gap-1">
-                <h2 className="text-xl md:text-3xl font-medium text-white/70">GAO Tek · Al Hussain · iTeck · 4 roles &amp; counting.</h2>
+                <h2 className="text-xl md:text-3xl font-medium text-white/70">RadixTech · DecodeLabs · GAO Tek · iTeck</h2>
                 <p className="text-white/30 text-sm hidden md:block">Web Dev → Full-Stack → AI → Automation. Click to explore.</p>
               </motion.div>
             </div>
