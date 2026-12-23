@@ -27,12 +27,6 @@ const GOLD_DUST = [
   { left: '34%', top: '78%', size: 3, delay: '0.6s' },
   { left: '46%', top: '18%', size: 2, delay: '1.7s' },
   { left: '58%', top: '66%', size: 3, delay: '2.6s' },
-  { left: '68%', top: '26%', size: 2, delay: '0.9s' },
-  { left: '78%', top: '74%', size: 2, delay: '1.4s' },
-  { left: '86%', top: '38%', size: 3, delay: '2.3s' },
-  { left: '93%', top: '58%', size: 2, delay: '0.3s' },
-  { left: '40%', top: '46%', size: 2, delay: '3s' },
-  { left: '74%', top: '10%', size: 2, delay: '1.9s' },
 ];
 
 export default function ExpandedView({
@@ -156,9 +150,9 @@ export default function ExpandedView({
 
         {/* Fixed Ballpit background — does NOT scroll */}
         {isProfile && (
-          <div className="absolute inset-0 z-[1] overflow-hidden opacity-70">
+          <div className="absolute inset-0 z-[1] overflow-hidden opacity-55">
             <Ballpit
-              count={80}
+              count={18}
               gravity={0.01}
               friction={1}
               wallBounce={0.94}
@@ -171,7 +165,7 @@ export default function ExpandedView({
         {/* Scrollable content layer — on top of fixed Ballpit */}
         <div
           ref={scrollRef}
-          className="sk-scroll relative z-10 h-full w-full overflow-y-auto" style={{ perspective: 1400 }}
+          className="sk-scroll relative z-10 h-full w-full overflow-y-auto"
         >
           {/* Hero area */}
           <div className="min-h-screen flex flex-col justify-between p-8 md:p-16 lg:p-24">
@@ -179,7 +173,7 @@ export default function ExpandedView({
             <div className="flex items-center justify-between">
               <motion.span
                 layoutId={`label-${section.id}`}
-                className="w-fit rounded-full border border-[#c9a86a]/35 bg-[#c9a86a]/10 px-4 py-1.5 font-mono text-sm uppercase tracking-[0.24em] text-[#e8e2d5] backdrop-blur-md"
+                className="w-fit rounded-full border border-[#c9a86a]/35 bg-[#c9a86a]/10 px-4 py-1.5 font-mono text-sm uppercase tracking-[0.24em] text-[#e8e2d5] backdrop-blur-sm"
                 transition={{ duration: 0.5, ease }}
               >
                 {section.label}
@@ -223,7 +217,7 @@ export default function ExpandedView({
               {/* Close button */}
               <motion.button
                 onClick={handleCloseClick}
-                className="sk-btn-glow absolute right-5 top-5 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#c9a86a]/40 bg-[#14171c]/70 text-white/60 backdrop-blur-md hover:text-white md:right-10 md:top-10"
+                className="sk-btn-glow absolute right-5 top-5 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#c9a86a]/40 bg-[#14171c]/70 text-white/60 backdrop-blur-sm hover:text-white md:right-10 md:top-10"
                 aria-label="Close"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: showContent ? 1 : 0 }}

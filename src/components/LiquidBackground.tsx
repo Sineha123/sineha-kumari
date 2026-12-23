@@ -37,14 +37,15 @@ interface Wave {
   fillBottom: string;
   crest: string;
   crestWidth: number;
-  glow: number;
 }
 
 /**
  * LiquidBackground — premium fixed canvas behind the main screen:
- * slow gradient-mesh orbs (gold/grey), five layered liquid wave ribbons
+ * slow gradient-mesh orbs (gold/grey), three layered liquid wave ribbons
  * with glowing crest lines across the bottom third, expanding water
  * ripple rings where the cursor moves/clicks, and drifting gold dust.
+ * Performance-tuned: ~30fps cap, DPR capped (1 on small screens),
+ * no shadowBlur, paused while the tab is hidden, debounced resize.
  * pointer-events none; reduced-motion draws one static frame only.
  */
 export default function LiquidBackground() {
@@ -59,10 +60,10 @@ export default function LiquidBackground() {
 
     let w = window.innerWidth;
     let h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     const resize = () => {
       w = window.innerWidth;
       h = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1 : 1.25);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
@@ -74,45 +75,34 @@ export default function LiquidBackground() {
     const orbs: Orb[] = [
       { x: 0.82, y: 0.12, r: 0.42, phase: 0.4, speed: 0.11, color: '201,168,106' },
       { x: 0.1, y: 0.78, r: 0.48, phase: 2.2, speed: 0.09, color: '69,76,88' },
-      { x: 0.3, y: 0.2, r: 0.3, phase: 4.1, speed: 0.13, color: '154,163,174' },
-      { x: 0.66, y: 0.88, r: 0.36, phase: 5.3, speed: 0.1, color: '216,201,163' },
     ];
 
     const waves: Wave[] = [
       {
-        amp: 54, len: 0.0034, speed: 0.42, base: 0.74,
+        amp: 50, len: 0.0038, speed: 0.5, base: 0.78,
         fillTop: 'rgba(69,76,88,0.16)', fillBottom: 'rgba(20,23,28,0.05)',
-        crest: 'rgba(154,163,174,0.20)', crestWidth: 1.2, glow: 0,
+        crest: 'rgba(201,168,106,0.34)', crestWidth: 1.5,
       },
       {
-        amp: 46, len: 0.0044, speed: 0.58, base: 0.8,
-        fillTop: 'rgba(201,168,106,0.10)', fillBottom: 'rgba(20,23,28,0.04)',
-        crest: 'rgba(201,168,106,0.34)', crestWidth: 1.5, glow: 14,
+        amp: 32, len: 0.0062, speed: 0.85, base: 0.885,
+        fillTop: 'rgba(201,168,106,0.11)', fillBottom: 'rgba(14,16,19,0.05)',
+        crest: 'rgba(216,201,163,0.42)', crestWidth: 1.6,
       },
       {
-        amp: 36, len: 0.0058, speed: 0.78, base: 0.86,
-        fillTop: 'rgba(216,221,227,0.08)', fillBottom: 'rgba(14,16,19,0.05)',
-        crest: 'rgba(232,226,213,0.30)', crestWidth: 1.3, glow: 10,
-      },
-      {
-        amp: 26, len: 0.0078, speed: 1.05, base: 0.915,
-        fillTop: 'rgba(201,168,106,0.12)', fillBottom: 'rgba(14,16,19,0.06)',
-        crest: 'rgba(216,201,163,0.42)', crestWidth: 1.6, glow: 16,
-      },
-      {
-        amp: 16, len: 0.0105, speed: 1.4, base: 0.96,
+        amp: 17, len: 0.0105, speed: 1.35, base: 0.96,
         fillTop: 'rgba(232,226,213,0.09)', fillBottom: 'rgba(10,12,15,0.08)',
-        crest: 'rgba(255,255,255,0.36)', crestWidth: 1.2, glow: 8,
+        crest: 'rgba(255,255,255,0.36)', crestWidth: 1.2,
       },
     ];
 
     const ripples: Ripple[] = [];
-    const dust: Dust[] = Array.from({ length: 54 }, () => ({
+    const dustCount = w < 640 ? 16 : 26;
+    const dust: Dust[] = Array.from({ length: dustCount }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: 0.7 + Math.random() * 1.9,
-      speed: 0.1 + Math.random() * 0.3,
-      drift: (Math.random() - 0.5) * 0.22,
+      speed: 0.16 + Math.random() * 0.45,
+      drift: (Math.random() - 0.5) * 0.3,
       phase: Math.random() * Math.PI * 2,
       alpha: 0.14 + Math.random() * 0.42,
     }));
@@ -120,8 +110,7 @@ export default function LiquidBackground() {
     const waveY = (wave: Wave, x: number, t: number) =>
       h * wave.base +
       Math.sin(x * wave.len + t * wave.speed * 2.1) * wave.amp +
-      Math.sin(x * wave.len * 2.3 - t * wave.speed * 1.35) * wave.amp * 0.42 +
-      Math.sin(x * wave.len * 0.55 + t * wave.speed * 0.8) * wave.amp * 0.3;
+      Math.sin(x * wave.len * 2.3 - t * wave.speed * 1.35) * wave.amp * 0.42;
 
     const draw = (t: number, animateDust: boolean) => {
       ctx.clearRect(0, 0, w, h);
@@ -144,7 +133,7 @@ export default function LiquidBackground() {
       }
       ctx.restore();
 
-      // gold dust drifting upward with twinkle
+      // gold dust drifting upward with twinkle (plain alpha circles, no shadow)
       for (const d of dust) {
         if (animateDust) {
           d.y -= d.speed;
@@ -164,15 +153,15 @@ export default function LiquidBackground() {
       }
 
       // premium layered liquid wave ribbons
-      const step = w < 640 ? 16 : 12;
+      const step = w < 640 ? 24 : 18;
       for (const wave of waves) {
-        const points: Array<[number, number]> = [];
-        for (let x = 0; x <= w + step; x += step) {
-          points.push([Math.min(x, w), waveY(wave, x, t)]);
-        }
-
         ctx.beginPath();
-        points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        for (let x = 0; x <= w + step; x += step) {
+          const px = Math.min(x, w);
+          const py = waveY(wave, x, t);
+          if (x === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
         ctx.lineTo(w, h);
         ctx.lineTo(0, h);
         ctx.closePath();
@@ -182,35 +171,48 @@ export default function LiquidBackground() {
         ctx.fillStyle = fill;
         ctx.fill();
 
-        // glowing crest line
-        ctx.beginPath();
-        points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-        ctx.strokeStyle = wave.crest;
-        ctx.lineWidth = wave.crestWidth;
-        ctx.shadowColor = 'rgba(201,168,106,0.55)';
-        ctx.shadowBlur = wave.glow;
-        ctx.stroke();
-        ctx.shadowBlur = 0;
+        // crest glow: one wide faint pass under the bright line
+        // (replaces expensive shadowBlur with the same visual halo)
+        for (const [width, style] of [
+          [wave.crestWidth + 5, 'rgba(201,168,106,0.08)'],
+          [wave.crestWidth, wave.crest],
+        ] as Array<[number, string]>) {
+          ctx.beginPath();
+          for (let x = 0; x <= w + step; x += step) {
+            const px = Math.min(x, w);
+            const py = waveY(wave, x, t);
+            if (x === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = style;
+          ctx.lineWidth = width;
+          ctx.stroke();
+        }
 
         // faint echo line just below the crest for liquid depth
         ctx.beginPath();
-        points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y + 9) : ctx.lineTo(x, y + 9)));
+        for (let x = 0; x <= w + step; x += step) {
+          const px = Math.min(x, w);
+          const py = waveY(wave, x, t) + 9;
+          if (x === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
         ctx.strokeStyle = 'rgba(232,226,213,0.07)';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
-      // expanding water ripples
+      // expanding water ripples (2 rings each)
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i];
-        r.r += (r.maxR - r.r) * 0.045 + 0.7;
+        r.r += (r.maxR - r.r) * 0.06 + 0.9;
         const progress = r.r / r.maxR;
         const a = r.alpha * (1 - progress);
         if (progress >= 0.99 || a <= 0.004) {
           ripples.splice(i, 1);
           continue;
         }
-        for (let ring = 0; ring < 3; ring++) {
+        for (let ring = 0; ring < 2; ring++) {
           const rr = r.r - ring * 13;
           if (rr <= 2) continue;
           ctx.beginPath();
@@ -225,59 +227,89 @@ export default function LiquidBackground() {
       }
     };
 
+    let resizeTimer = 0;
+    const onResize = (after?: () => void) => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resize();
+        after?.();
+      }, 150);
+    };
+
     if (reduced) {
       draw(1.4, false);
-      const onResizeStatic = () => {
-        resize();
-        draw(1.4, false);
+      const handler = () => onResize(() => draw(1.4, false));
+      window.addEventListener('resize', handler);
+      return () => {
+        window.clearTimeout(resizeTimer);
+        window.removeEventListener('resize', handler);
       };
-      window.addEventListener('resize', onResizeStatic);
-      return () => window.removeEventListener('resize', onResizeStatic);
     }
 
     let lastX = -999;
     let lastY = -999;
     let lastRippleAt = 0;
     const addRipple = (x: number, y: number, big: boolean) => {
-      if (ripples.length > 26) ripples.shift();
+      if (ripples.length >= 12) ripples.shift();
       ripples.push({
         x,
         y,
         r: big ? 8 : 4,
-        maxR: big ? 150 : 74,
+        maxR: big ? 140 : 68,
         alpha: big ? 0.5 : 0.34,
         width: big ? 2 : 1.3,
       });
     };
     const onMove = (e: PointerEvent) => {
       const now = performance.now();
-      const moved = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-      if (now - lastRippleAt > 110 && moved > 46) {
-        lastRippleAt = now;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        addRipple(e.clientX, e.clientY, false);
-      }
+      if (now - lastRippleAt < 180) return;
+      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) <= 64) return;
+      lastRippleAt = now;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      addRipple(e.clientX, e.clientY, false);
     };
     const onDown = (e: PointerEvent) => addRipple(e.clientX, e.clientY, true);
+    const handler = () => onResize();
 
+    // ~30fps cap: waves/dust are slow, 60fps buys nothing visually
     let raf = 0;
+    let running = false;
+    let lastFrame = 0;
     let t = 0;
-    const tick = () => {
-      t += 0.016;
+    const tick = (now: number) => {
+      if (!running) return;
+      raf = requestAnimationFrame(tick);
+      if (now - lastFrame < 33) return;
+      const dt = Math.min(now - lastFrame, 100) / 1000;
+      lastFrame = now;
+      t += dt;
       draw(t, true);
+    };
+    const start = () => {
+      if (running || document.hidden) return;
+      running = true;
+      lastFrame = performance.now();
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+    const onVisibility = () => (document.hidden ? stop() : start());
+    start();
 
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', handler);
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
+      window.clearTimeout(resizeTimer);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', handler);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
