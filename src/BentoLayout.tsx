@@ -14,7 +14,7 @@ const TECH_PILLS = [
   { name: 'React.js', color: '#c9a86a' },
   { name: 'Node.js', color: '#d8dde3' },
   { name: 'TypeScript', color: '#9aa3ae' },
-  { name: 'Next.js', color: '#e8e2d5' },
+  { name: 'OpenCV', color: '#e8e2d5' },
   { name: 'Python', color: '#c7ccd4' },
   { name: 'FastAPI', color: '#b8bec7' },
   { name: 'MongoDB', color: '#c9a86a' },
@@ -223,6 +223,18 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         </button>
       </header>
 
+      {/* Premium animated wave divider */}
+      <div aria-hidden="true" className="relative mx-auto mb-10 h-14 max-w-5xl overflow-hidden md:mb-14 md:h-20">
+        <svg className="sk-header-wave absolute left-0 top-0 h-full w-[200%]" viewBox="0 0 2880 120" preserveAspectRatio="none">
+          <path d="M0,62 C240,18 480,104 720,62 C960,20 1200,104 1440,62 C1680,20 1920,104 2160,62 C2400,20 2640,104 2880,62" fill="none" stroke="rgba(201,168,106,0.55)" strokeWidth="2" />
+          <path d="M0,78 C240,38 480,116 720,78 C960,40 1200,116 1440,78 C1680,40 1920,116 2160,78 C2400,40 2640,116 2880,78" fill="none" stroke="rgba(216,221,227,0.28)" strokeWidth="1.4" />
+          <path d="M0,46 C240,8 480,86 720,46 C960,8 1200,86 1440,46 C1680,8 1920,86 2160,46 C2400,8 2640,86 2880,46" fill="none" stroke="rgba(154,163,174,0.22)" strokeWidth="1.2" />
+        </svg>
+        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#c9a86a] drop-shadow-[0_0_10px_rgba(201,168,106,0.8)]">◆</span>
+        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0f0f11] to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0f0f11] to-transparent" />
+      </div>
+
       <div onMouseMove={handleSpotlight} className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[250px]">
         
         {/* 1. Hero Section — 3 rows tall */}
@@ -346,7 +358,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
                       <FiActivity className="w-3.5 h-3.5 text-[#c9a86a]/80" />
-                      <span className="text-xs text-white/35 font-mono">4+ yrs</span>
+                      <span className="text-xs text-white/35 font-mono">Since 2024</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <FiZap className="w-3.5 h-3.5 text-[#c9a86a]/80" />
@@ -366,11 +378,18 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
         {/* 3. Info / Availability */}
         <div ref={setRef(2)} className="sk-bento-box sk-reveal col-span-1 md:col-span-2 lg:col-span-2 row-span-1" style={{ animationDelay: '0.42s' }}>
           <BorderGlow className="w-full h-full" {...glowConfig}>
-            <div className="p-8 h-full flex flex-col justify-between cursor-pointer" onClick={() => handleClick(2)}>
+            <div className="flex h-full cursor-pointer flex-col justify-between p-6 md:p-7" onClick={() => handleClick(2)}>
               <motion.span layoutId="label-info" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full backdrop-blur-sm">03 / Info</motion.span>
-              <motion.div layoutId="card-info" className="flex flex-col gap-1">
-                <h2 className="text-xl font-medium text-white/80">Open to Remote Roles</h2>
-                <p className="text-white/35 text-sm">Hyderabad, Sindh · Remote-ready</p>
+              <motion.div layoutId="card-info" className="flex flex-col gap-2">
+                <h2 className="text-xl font-medium text-white/85">Open to Remote Roles</h2>
+                <p className="text-white/35 text-sm">Education · Courses · Certificates · Achievements</p>
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  {["SZABIST '27", '5 Certifications', 'Hyderabad'].map((chip) => (
+                    <span key={chip} className="sk-pill-pop rounded-full border border-[#c9a86a]/35 bg-[#c9a86a]/10 px-2.5 py-1 text-[11px] font-mono text-[#e8e2d5]">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
               </motion.div>
             </div>
           </BorderGlow>

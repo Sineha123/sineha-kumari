@@ -1,10 +1,11 @@
 import { useState, useCallback, useRef } from 'react'
-import { LayoutGroup } from 'framer-motion'
+import { LayoutGroup, motion } from 'framer-motion'
 import {
   Bot, Brain, Eye, Zap, BookOpen, Code2, ShoppingBag, Lock,
   Gamepad2, Bitcoin, Users, CalendarCheck, Video,
   ExternalLink, Mail, Phone, MapPin,
   Award, Trophy, Briefcase, GraduationCap, Globe, Cpu, Activity,
+  Sparkles, BadgeCheck, BookOpenCheck, Target, Layers,
 } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import LenisProvider from './LenisProvider'
@@ -17,11 +18,54 @@ import LiquidBackground from './components/LiquidBackground'
 import type { SectionMeta } from './components/ExpandedView'
 import './index.css'
 
-/* ─── Shared glass card ─── */
-function GlassCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+/* ─── Shared premium liquid-glass card with side slider reveal ─── */
+function slideProps(index: number) {
+  const fromLeft = index % 2 === 0;
+  return {
+    initial: { opacity: 0, x: fromLeft ? -72 : 72, rotateY: fromLeft ? 7 : -7, scale: 0.965 },
+    whileInView: { opacity: 1, x: 0, rotateY: 0, scale: 1 },
+    viewport: { once: false, amount: 0.12 },
+    transition: {
+      type: 'spring' as const,
+      stiffness: 68,
+      damping: 16,
+      mass: 0.9,
+      delay: (index % 3) * 0.07,
+    },
+  };
+}
+
+function GlassCard({
+  children,
+  className = '',
+  slide = 0,
+  featured = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  slide?: number;
+  featured?: boolean;
+}) {
   return (
-    <div className={`sk-glass-hover bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10 ${className}`}>
-      {children}
+    <motion.div {...slideProps(slide)} className="h-full" style={{ transformPerspective: 1200 }}>
+      <div className={`sk-glass sk-glass-lift ${featured ? 'sk-glass-auto ' : ''}h-full rounded-3xl p-6 md:p-10 ${className}`}>
+        {children}
+      </div>
+    </motion.div>
+  );
+}
+
+function SectionHeading({ icon: Icon, title, sub }: { icon: React.ElementType; title: string; sub?: string }) {
+  return (
+    <div className="mb-6">
+      <div className="flex items-center gap-3">
+        <span className="sk-icon-pop flex h-10 w-10 items-center justify-center rounded-2xl border border-[#c9a86a]/40 bg-[#c9a86a]/12 shadow-[0_0_20px_rgba(201,168,106,0.18)]">
+          <Icon size={18} className="text-[#c9a86a]" />
+        </span>
+        <h3 className="sk-title-shine text-xl font-semibold md:text-2xl">{title}</h3>
+      </div>
+      {sub && <p className="mt-2 pl-[52px] text-sm leading-relaxed text-white/45">{sub}</p>}
+      <div className="sk-gold-divider mt-4" aria-hidden="true" />
     </div>
   );
 }
@@ -32,8 +76,8 @@ function GlassCard({ children, className = '' }: { children: React.ReactNode; cl
 function ProfileContent() {
   return (
     <div className="space-y-6">
-      <GlassCard>
-        <h3 className="text-xl md:text-2xl font-semibold text-white/90 mb-4">About Me</h3>
+      <GlassCard slide={1}>
+        <h3 className="sk-title-shine text-xl md:text-2xl font-semibold mb-4">About Me</h3>
         <p className="text-white/60 text-base md:text-lg leading-relaxed">
           Full-stack developer and AI automation enthusiast with hands-on experience building intelligent web applications,
           AI agents, and workflow automation systems. Proficient in Node.js, React, Python, and modern AI tooling including
@@ -50,8 +94,8 @@ function ProfileContent() {
           { label: 'Location', value: 'Hyderabad, Sindh, Pakistan', icon: MapPin },
           { label: 'Email', value: 'sneharani817@gmail.com', icon: Mail },
           { label: 'Phone', value: '+92 333 1368255', icon: Phone },
-        ].map((item) => (
-          <GlassCard key={item.label} className="!p-5">
+        ].map((item, itemIndex) => (
+          <GlassCard key={item.label} className="!p-5" slide={itemIndex + 1}>
             <item.icon size={20} className="text-[#c9a86a] mb-2" />
             <div className="text-white/40 text-xs font-mono uppercase tracking-widest mb-1">{item.label}</div>
             <div className="text-white/80 text-sm font-medium">{item.value}</div>
@@ -59,23 +103,23 @@ function ProfileContent() {
         ))}
       </div>
 
-      <GlassCard>
+      <GlassCard slide={2}>
         <div className="flex items-center gap-3 mb-5">
           <Award size={20} className="text-[#c9a86a]" />
-          <h3 className="text-xl font-semibold text-white/90">Certifications &amp; Awards</h3>
+          <h3 className="sk-title-shine text-xl font-semibold">Certifications &amp; Awards</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {[
-            { title: 'Best Performance Award', org: 'NAVTTC', year: '2024', color: '#c9a86a' },
-            { title: 'Web Development &amp; Designing', org: 'NAVTTC', year: '2024', color: '#d8dde3' },
-            { title: 'Prompt Engineering — AI Certification', org: 'AI Institute', year: '2024', color: '#9aa3ae' },
-            { title: 'Python Programming', org: 'Digital Sindh Institute', year: '2023', color: '#e8e2d5' },
-            { title: 'Web Designing', org: 'Digital Sindh Institute', year: '2023', color: '#c7ccd4' },
+            { title: 'Prompt Engineering AI Certification', org: 'Certification', year: '2025', color: '#c9a86a' },
+            { title: 'Google AI Essentials', org: 'Google', year: '2025', color: '#d8dde3' },
+            { title: 'How to Make AI Agents', org: 'AI Agents Course', year: '2026', color: '#e8e2d5' },
+            { title: 'Web Development & Designing', org: 'NAVTTC · Best Performance Award', year: '2024', color: '#c7ccd4' },
+            { title: 'Python Programming & Web Designing', org: 'Digital Sindh Institute', year: '2023', color: '#9aa3ae' },
           ].map((cert) => (
             <div key={cert.title} className="flex items-start gap-3 p-4 rounded-2xl border border-white/[0.06] bg-white/[0.02]">
               <div className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: cert.color, boxShadow: `0 0 8px ${cert.color}` }}></div>
               <div>
-                <div className="text-white/80 text-sm font-medium" dangerouslySetInnerHTML={{ __html: cert.title }} />
+                <div className="text-white/80 text-sm font-medium">{cert.title}</div>
                 <div className="text-white/35 text-xs mt-0.5">{cert.org} · {cert.year}</div>
               </div>
             </div>
@@ -83,10 +127,10 @@ function ProfileContent() {
         </div>
       </GlassCard>
 
-      <GlassCard>
+      <GlassCard slide={3}>
         <div className="flex items-center gap-3 mb-5">
           <Trophy size={20} className="text-[#c9a86a]" />
-          <h3 className="text-xl font-semibold text-white/90">Activities &amp; Achievements</h3>
+          <h3 className="sk-title-shine text-xl font-semibold">Activities &amp; Achievements</h3>
         </div>
         <div className="space-y-3">
           {[
@@ -104,24 +148,6 @@ function ProfileContent() {
         </div>
       </GlassCard>
 
-      <GlassCard>
-        <div className="flex items-center gap-3 mb-4">
-          <Globe size={18} className="text-[#9aa3ae]" />
-          <h3 className="text-xl font-semibold text-white/90">Languages</h3>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          {[
-            { lang: 'English', level: 'Upper Intermediate' },
-            { lang: 'Urdu', level: 'Upper Intermediate' },
-            { lang: 'Sindhi', level: 'Native' },
-          ].map((l) => (
-            <div key={l.lang} className="px-4 py-2 rounded-full border border-white/10 bg-white/5">
-              <span className="text-white/80 text-sm font-medium">{l.lang}</span>
-              <span className="text-white/35 text-xs ml-2">· {l.level}</span>
-            </div>
-          ))}
-        </div>
-      </GlassCard>
     </div>
   );
 }
@@ -135,54 +161,54 @@ function StackContent() {
       title: 'Languages',
       color: '#b8bec7',
       icon: Code2,
-      items: ['Python', 'JavaScript (ES6+)', 'PHP', 'Java', 'SQL'],
+      items: ['Python', 'JavaScript', 'TypeScript', 'PHP', 'Java', 'SQL'],
     },
     {
       title: 'Frontend',
       color: '#c9a86a',
       icon: Globe,
-      items: ['React.js', 'Vite', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'HTML5', 'CSS3', 'Monaco Editor', 'Vanilla JS'],
+      items: ['React.js', 'Vite', 'Tailwind CSS', 'Bootstrap', 'HTML5', 'CSS3', 'Monaco Editor'],
     },
     {
       title: 'Backend & Databases',
       color: '#d8dde3',
       icon: Cpu,
-      items: ['Node.js', 'Express.js', 'FastAPI', 'MongoDB', 'MySQL', 'MS SQL', 'PostgreSQL', 'File-based JSON DB'],
+      items: ['Node.js', 'Express', 'FastAPI', 'REST APIs', 'WebSockets', 'Socket.IO', 'MongoDB', 'MySQL', 'PostgreSQL', 'SQLite'],
     },
     {
       title: 'AI / Automation',
       color: '#9aa3ae',
       icon: Brain,
-      items: ['n8n Workflow Automation', 'LLM & RAG (Basic)', 'AI Agents', 'Browser Automation', 'NumPy', 'Pandas'],
+      items: ['LLM Integrations', 'RAG', 'n8n', 'Groq', 'Gemini', 'AI Agents', 'Browser Automation', 'OpenCV', 'Pandas', 'NumPy'],
     },
     {
       title: 'DevOps & Tools',
       color: '#e8e2d5',
       icon: Briefcase,
-      items: ['Docker', 'Git', 'GitHub', 'Playwright', 'Selenium', 'WebSocket', 'Socket.IO', 'JWT Auth', 'REST APIs'],
+      items: ['Docker', 'Git', 'GitHub', 'Playwright', 'Selenium'],
     },
   ];
 
   return (
     <div className="space-y-6">
-      <GlassCard>
+      <GlassCard slide={4}>
         <p className="text-white/55 text-base md:text-lg leading-relaxed">
           A versatile toolkit spanning frontend elegance, backend power, AI intelligence, and DevOps efficiency —
           everything needed to ship complete, production-ready products.
         </p>
       </GlassCard>
-      {categories.map((cat) => (
-        <GlassCard key={cat.title}>
+      {categories.map((cat, catIndex) => (
+        <GlassCard key={cat.title} slide={catIndex + 1}>
           <div className="flex items-center gap-3 mb-5">
             <div className="w-3 h-3 rounded-full" style={{ backgroundColor: cat.color, boxShadow: `0 0 12px ${cat.color}` }}></div>
             <cat.icon size={16} style={{ color: cat.color }} />
-            <h3 className="text-lg md:text-xl font-semibold text-white/90">{cat.title}</h3>
+            <h3 className="sk-title-shine text-lg md:text-xl font-semibold">{cat.title}</h3>
           </div>
           <div className="flex flex-wrap gap-2">
             {cat.items.map((item) => (
               <span
                 key={item}
-                className="px-3 py-1.5 rounded-full text-sm border font-medium"
+                className="sk-pill-pop px-3 py-1.5 rounded-full text-sm border font-medium"
                 style={{ borderColor: `${cat.color}30`, backgroundColor: `${cat.color}10`, color: `${cat.color}dd` }}
               >
                 {item}
@@ -199,60 +225,224 @@ function StackContent() {
    INFO
 ════════════════════════════════════════════ */
 function InfoContent() {
+  const education = [
+    {
+      degree: 'BS Software Engineering',
+      school: 'SZABIST University, Hyderabad',
+      period: 'Aug 2023 — Jan 2027 (expected)',
+      note: 'Final-year software engineering student focused on full-stack development, AI automation, and building products that solve real problems.',
+      badge: "SZABIST '27",
+    },
+    {
+      degree: 'Pre-Engineering',
+      school: 'Degree Girls College',
+      period: '2022',
+      note: 'Pre-engineering foundation before starting the BS Software Engineering journey.',
+      badge: '2022',
+    },
+  ];
+
+  const courses: Array<{
+    title: string;
+    issuer: string;
+    year: string;
+    icon: React.ElementType;
+    award?: string;
+  }> = [
+    { title: 'Prompt Engineering AI Certification', issuer: 'Certification', year: '2025', icon: Sparkles },
+    { title: 'Google AI Essentials', issuer: 'Google', year: '2025', icon: Brain },
+    { title: 'How to Make AI Agents', issuer: 'AI Agents Course', year: '2026', icon: Bot },
+    { title: 'Web Development & Designing', issuer: 'NAVTTC', year: '2024', icon: Code2, award: 'Best Performance Award' },
+    { title: 'Python Programming & Web Designing', issuer: 'Digital Sindh Institute', year: '2023', icon: BookOpenCheck },
+  ];
+
+  const achievements = [
+    { title: 'Winner — Output Prediction Game Competition', year: '2025', icon: Trophy },
+    { title: 'Participant — Tensor AI Hackathon, IEEE SZABIST', year: '2025', icon: Zap },
+    { title: 'Best Performance Award — NAVTTC', year: '2024', icon: Award },
+  ];
+
+  const quickFacts = [
+    { label: 'Location', value: 'Hyderabad, Sindh, Pakistan', icon: MapPin },
+    { label: 'Degree', value: 'BS Software Engineering · Expected Jan 2027', icon: GraduationCap },
+    { label: 'Focus', value: 'Full-Stack + AI Automation', icon: Target },
+    { label: 'Availability', value: 'Open to Remote Roles', icon: Globe },
+  ];
+
+  const topSkills = [
+    'React.js', 'Node.js', 'FastAPI', 'Python', 'JavaScript', 'TypeScript',
+    'Tailwind CSS', 'Express', 'MongoDB', 'MySQL', 'PostgreSQL', 'REST APIs',
+    'WebSockets', 'LLM / RAG', 'n8n', 'Groq', 'Gemini', 'Docker',
+    'Git / GitHub', 'Playwright', 'Selenium', 'OpenCV', 'Pandas', 'NumPy',
+  ];
+
   return (
     <div className="space-y-6">
-      <GlassCard>
-        <div className="flex items-center gap-3 mb-2">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#c9a86a] animate-pulse"></span>
-          <h3 className="text-xl font-semibold text-white/90">Open to Remote Roles</h3>
+      {/* About / availability hero */}
+      <GlassCard slide={0} featured>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="sk-pulse-dot inline-block h-2.5 w-2.5 rounded-full bg-[#c9a86a]" />
+          <h3 className="sk-title-shine text-2xl font-semibold md:text-3xl">Sineha Kumari</h3>
+          <span className="rounded-full border border-[#c9a86a]/45 bg-[#c9a86a]/12 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-[#e8e2d5]">
+            Open to Remote Roles
+          </span>
         </div>
-        <p className="text-white/55 text-base leading-relaxed">
-          Currently open to remote roles and internships in full-stack development and AI automation.
-          Especially interested in AI-integrated products, automation tools, and innovative SaaS platforms.
+        <p className="mt-4 text-base leading-relaxed text-white/60 md:text-lg">
+          Full-stack developer and AI automation builder from Hyderabad, Pakistan. I build intelligent
+          web applications with React, Node.js and FastAPI, and connect them with LLM, RAG and n8n
+          automation workflows that turn repetitive work into smooth product experiences.
         </p>
-        <div className="flex flex-wrap gap-2 mt-4">
-          {['Remote · Hyderabad, Pakistan', 'Full-Stack · AI & Automation', 'Open to Remote Roles'].map((pill) => (
-            <span key={pill} className="px-3 py-1.5 rounded-full text-xs font-mono border border-[#c9a86a]/30 bg-[#c9a86a]/10 text-[#e8e2d5]">
+        <p className="mt-3 text-base leading-relaxed text-white/50">
+          Final-year BS Software Engineering student at SZABIST University Hyderabad, expected Jan 2027,
+          with internship experience across data, AI and web development — plus remote project work since 2024.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {['Hyderabad, Sindh, Pakistan', "SZABIST '27", '5 Certifications', 'Full-Stack · AI & Automation'].map((pill) => (
+            <span key={pill} className="sk-pill-pop rounded-full border border-[#c9a86a]/30 bg-[#c9a86a]/10 px-3 py-1.5 text-xs font-mono text-[#e8e2d5]">
               {pill}
             </span>
           ))}
         </div>
       </GlassCard>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <GlassCard className="!p-6">
-          <div className="flex items-center gap-2 mb-3">
-            <GraduationCap size={16} className="text-[#c9a86a]" />
-            <div className="text-white/40 text-xs font-mono uppercase tracking-widest">Education</div>
-          </div>
-          <div className="text-white/85 font-semibold">BS Software Engineering</div>
-          <div className="text-white/50 text-sm mt-1">SZABIST University · Expected Jan 2027</div>
-        </GlassCard>
-        <GlassCard className="!p-6">
-          <div className="flex items-center gap-2 mb-3">
-            <GraduationCap size={16} className="text-[#9aa3ae]" />
-            <div className="text-white/40 text-xs font-mono uppercase tracking-widest">Prior Education</div>
-          </div>
-          <div className="text-white/85 font-semibold">Pre-Engineering</div>
-          <div className="text-white/50 text-sm mt-1">Degree Girls College · 2022</div>
-        </GlassCard>
+
+      {/* Quick facts */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {quickFacts.map((fact, i) => (
+          <GlassCard key={fact.label} slide={i + 1} className="!p-6">
+            <div className="flex items-start gap-4">
+              <span className="sk-icon-pop flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#c9a86a]/35 bg-[#c9a86a]/10">
+                <fact.icon size={19} className="text-[#c9a86a]" />
+              </span>
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-white/35">{fact.label}</div>
+                <div className="mt-1 font-medium leading-snug text-white/85">{fact.value}</div>
+              </div>
+            </div>
+          </GlassCard>
+        ))}
       </div>
-      <GlassCard>
-        <h3 className="text-lg font-semibold text-white/90 mb-4">Quick Links</h3>
+
+      {/* Education timeline */}
+      <GlassCard slide={1}>
+        <SectionHeading icon={GraduationCap} title="Education" sub="Academic journey — from pre-engineering to software engineering at SZABIST." />
+        <div className="sk-timeline relative ml-2 space-y-5 pl-8 md:ml-4">
+          {education.map((edu, i) => (
+            <motion.div
+              key={edu.degree}
+              {...slideProps(i)}
+              style={{ transformPerspective: 1200 }}
+              className="sk-glass relative rounded-3xl p-5 md:p-6"
+            >
+              <span className="sk-timeline-dot" aria-hidden="true" />
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h4 className="text-lg font-semibold text-white/90">{edu.degree}</h4>
+                  <p className="mt-1 text-sm text-[#d8c9a3]">{edu.school}</p>
+                </div>
+                <span className="rounded-full border border-[#c9a86a]/45 bg-[#c9a86a]/12 px-3 py-1 text-xs font-mono text-[#e8e2d5]">
+                  {edu.badge}
+                </span>
+              </div>
+              <p className="mt-2 text-xs font-mono uppercase tracking-[0.18em] text-white/35">{edu.period}</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/55">{edu.note}</p>
+            </motion.div>
+          ))}
+        </div>
+      </GlassCard>
+
+      {/* Courses & certifications */}
+      <GlassCard slide={2}>
+        <SectionHeading icon={BadgeCheck} title="Courses & Certifications" sub="Verified learning across AI, prompt engineering, agents, Python and web development." />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {courses.map((course, i) => (
+            <motion.div
+              key={course.title}
+              {...slideProps(i + 1)}
+              style={{ transformPerspective: 1200 }}
+              className={`sk-glass group rounded-3xl p-5 ${i === courses.length - 1 ? 'md:col-span-2' : ''}`}
+            >
+              <div className="flex items-start gap-4">
+                <span className="sk-icon-pop flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#c9a86a]/40 bg-gradient-to-br from-[#c9a86a]/25 to-white/[0.04] shadow-[0_0_22px_rgba(201,168,106,0.16)]">
+                  <course.icon size={20} className="text-[#e8e2d5]" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h4 className="font-semibold leading-snug text-white/90">{course.title}</h4>
+                    <span className="shrink-0 rounded-full border border-[#c9a86a]/50 bg-[#c9a86a]/15 px-2.5 py-0.5 text-[11px] font-mono text-[#e8e2d5]">
+                      {course.year}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-white/45">{course.issuer}</p>
+                  {course.award && (
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#c9a86a]/45 bg-[#c9a86a]/12 px-3 py-1 text-xs font-medium text-[#e8e2d5]">
+                      <Award size={13} className="text-[#c9a86a]" /> {course.award}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </GlassCard>
+
+      {/* Achievements */}
+      <GlassCard slide={3}>
+        <SectionHeading icon={Trophy} title="Achievements" sub="Competitions, hackathons and awards along the way." />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {achievements.map((item, i) => (
+            <motion.div
+              key={item.title}
+              {...slideProps(i)}
+              style={{ transformPerspective: 1200 }}
+              className="sk-glass rounded-3xl p-5 text-center"
+            >
+              <span className="sk-icon-pop mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#c9a86a]/45 bg-[#c9a86a]/12 shadow-[0_0_24px_rgba(201,168,106,0.20)]">
+                <item.icon size={20} className="text-[#c9a86a]" />
+              </span>
+              <p className="mt-4 text-sm font-medium leading-relaxed text-white/80">{item.title}</p>
+              <span className="mt-3 inline-block rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-mono text-white/45">
+                {item.year}
+              </span>
+            </motion.div>
+          ))}
+        </div>
+      </GlassCard>
+
+      {/* Top skills */}
+      <GlassCard slide={4}>
+        <SectionHeading icon={Layers} title="Top Skills" sub="The stack I reach for when building full-stack and AI-powered products." />
+        <div className="flex flex-wrap gap-2.5">
+          {topSkills.map((skill) => (
+            <span
+              key={skill}
+              className="sk-pill-pop rounded-full border border-[#c9a86a]/25 bg-gradient-to-br from-white/[0.07] to-[#c9a86a]/[0.06] px-3.5 py-1.5 text-sm font-medium text-white/75"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      </GlassCard>
+
+      {/* Links */}
+      <GlassCard slide={5} featured>
+        <SectionHeading icon={Globe} title="Connect" sub="Portfolio, code and professional profile — all in one place." />
         <div className="flex flex-wrap gap-3">
           {[
+            { label: 'Portfolio', href: 'https://sineha-kumari.vercel.app', Icon: Globe },
+            { label: 'GitHub', href: 'https://github.com/Sineha123', Icon: FaGithub },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sineha-kumari-050a63265/', Icon: FaLinkedin },
             { label: 'Email', href: 'mailto:sneharani817@gmail.com', Icon: Mail },
-            { label: 'LinkedIn', value: 'Sineha Kumari', href: 'https://www.linkedin.com/in/sineha-kumari-050a63265/', Icon: FaLinkedin, color: '#c7ccd4' },
-            { label: 'GitHub', value: 'github.com/Sineha123', href: 'https://github.com/Sineha123', Icon: FaGithub, color: '#b8bec7' },
           ].map((link) => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors text-white/70 hover:text-white text-sm"
+              className="sk-btn-glow flex items-center gap-2 rounded-full border border-[#c9a86a]/35 bg-[#c9a86a]/[0.08] px-5 py-2.5 text-sm font-medium text-white/80 hover:text-white"
             >
-              <link.Icon size={14} />
+              <link.Icon size={15} className="text-[#c9a86a]" />
               <span>{link.label}</span>
+              <ExternalLink size={13} className="text-white/35" />
             </a>
           ))}
         </div>
@@ -315,18 +505,19 @@ function ExperienceContent() {
 
   return (
     <div className="space-y-6">
-      <GlassCard>
+      <GlassCard slide={5}>
         <p className="text-white/55 text-base md:text-lg leading-relaxed">
           From early frontend training to AI-powered full-stack internships — a consistent journey of
-          growth, real-world problem solving, and building things that work.
+          growth, real-world problem solving, and building things that work. Alongside internships, I have also been doing remote project work since 2024.
         </p>
       </GlassCard>
 
-      {jobs.map((job) => (
-        <div
+      {jobs.map((job, jobIndex) => (
+        <motion.div
           key={job.company}
-          className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10"
-          style={{ borderLeft: `3px solid ${job.color}60` }}
+          {...slideProps(jobIndex + 1)}
+          className="sk-glass rounded-3xl p-6 md:p-10"
+          style={{ transformPerspective: 1200, borderLeft: `3px solid ${job.color}60` }}
         >
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
             <div>
@@ -349,7 +540,7 @@ function ExperienceContent() {
               <span className="text-[#c9a86a] text-xs font-mono">Currently Active</span>
             </div>
           )}
-        </div>
+        </motion.div>
       ))}
     </div>
   );
@@ -537,7 +728,7 @@ function ProjectsContent() {
 
   return (
     <div className="space-y-6">
-      <GlassCard>
+      <GlassCard slide={6}>
         <p className="text-white/55 text-base md:text-lg leading-relaxed">
           A portfolio built across AI assistants, full-stack applications, computer vision, cryptography, e-commerce, and automation — each project driven by real-world problems and shipped with production-quality code.
         </p>
@@ -546,7 +737,7 @@ function ProjectsContent() {
         href="https://github.com/Sineha123?tab=repositories"
         target="_blank"
         rel="noopener noreferrer"
-        className="sk-project-card group flex items-center gap-4 rounded-3xl border border-[#c9a86a]/35 bg-[#c9a86a]/[0.07] p-6 backdrop-blur-md md:p-7"
+        className="sk-glass sk-glass-auto sk-project-card group flex items-center gap-4 rounded-3xl p-6 md:p-7"
       >
         <div className="sk-project-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#c9a86a]/40 bg-[#c9a86a]/15">
           <FaGithub size={22} className="text-[#e8e2d5]" />
@@ -559,13 +750,14 @@ function ProjectsContent() {
         </div>
         <ExternalLink size={18} className="shrink-0 text-[#c9a86a] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
       </a>
-      {projects.map((proj) => {
+      {projects.map((proj, projIndex) => {
         const Icon = PROJECT_ICON_MAP[proj.iconKey];
         return (
-          <div
+          <motion.div
             key={proj.name}
-            className="sk-project-card bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-8"
-            style={{ borderLeft: `3px solid ${proj.color}50` }}
+            {...slideProps(projIndex)}
+            style={{ transformPerspective: 1200, borderLeft: `3px solid ${proj.color}50` }}
+            className="sk-glass sk-project-card rounded-3xl p-6 md:p-8"
           >
             <div className="flex items-start gap-4 mb-3">
               <div
@@ -617,7 +809,7 @@ function ProjectsContent() {
                 )}
               </div>
             )}
-          </div>
+          </motion.div>
         );
       })}
     </div>
@@ -630,7 +822,7 @@ function ProjectsContent() {
 function ContactContent() {
   return (
     <div className="space-y-6">
-      <GlassCard>
+      <GlassCard slide={7}>
         <p className="text-white/55 text-base md:text-lg leading-relaxed">
           Have a project in mind? Looking for a full-stack developer with AI expertise?
           Let's connect — I'm always open to exciting opportunities and collaborations.
@@ -667,13 +859,14 @@ function ContactContent() {
             Icon: FaGithub,
             color: '#9aa3ae',
           },
-        ].map((contact) => (
-          <a
+        ].map((contact, contactIndex) => (
+          <motion.a
             key={contact.label}
+            {...slideProps(contactIndex + 1)}
             href={contact.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="sk-btn-glow flex items-center gap-4 p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 group"
+            className="sk-glass sk-btn-glow flex items-center gap-4 p-5 rounded-3xl group"
           >
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
@@ -685,11 +878,11 @@ function ContactContent() {
               <div className="text-white/35 text-xs font-mono uppercase tracking-widest">{contact.label}</div>
               <div className="text-white/80 text-sm font-medium group-hover:text-white transition-colors">{contact.value}</div>
             </div>
-          </a>
+          </motion.a>
         ))}
       </div>
 
-      <GlassCard>
+      <GlassCard slide={8}>
         <div className="flex flex-col items-center gap-4 text-center">
           <div className="flex items-center gap-2.5">
             <FaGithub size={19} className="text-[#c9a86a]" />
@@ -712,7 +905,7 @@ function ContactContent() {
         </div>
       </GlassCard>
 
-      <GlassCard>
+      <GlassCard slide={9}>
         <div className="text-center">
           <div className="flex justify-center mb-3">
             <MapPin size={18} className="text-white/40" />
