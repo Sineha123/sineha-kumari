@@ -173,7 +173,7 @@ export default function ExpandedView({
             <div className="flex items-center justify-between">
               <motion.span
                 layoutId={`label-${section.id}`}
-                className="w-fit rounded-full border border-[#c9a86a]/35 bg-[#c9a86a]/10 px-4 py-1.5 font-mono text-sm uppercase tracking-[0.24em] text-[#e8e2d5] backdrop-blur-sm"
+                className="w-fit rounded-full border border-[#c9a86a]/35 bg-[#c9a86a]/10 px-4 py-1.5 font-mono text-sm uppercase tracking-[0.24em] text-[#e8e2d5]"
                 transition={{ duration: 0.5, ease }}
               >
                 {section.label}
@@ -184,7 +184,7 @@ export default function ExpandedView({
             {/* Title card — morphs from box position */}
             <motion.div
               layoutId={`card-${section.id}`}
-              className="sk-glass sk-glass-auto mt-auto w-fit max-w-3xl p-6 md:p-10"
+              className="sk-glass mt-auto w-fit max-w-3xl p-6 md:p-10"
               style={{ borderRadius: `${borderRadius}px` }}
               transition={{ duration: 0.5, ease }}
             >
@@ -217,7 +217,7 @@ export default function ExpandedView({
               {/* Close button */}
               <motion.button
                 onClick={handleCloseClick}
-                className="sk-btn-glow absolute right-5 top-5 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#c9a86a]/40 bg-[#14171c]/70 text-white/60 backdrop-blur-sm hover:text-white md:right-10 md:top-10"
+                className="sk-btn-glow absolute right-5 top-5 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#c9a86a]/40 bg-[#14171c]/70 text-white/60 hover:text-white md:right-10 md:top-10"
                 aria-label="Close"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: showContent ? 1 : 0 }}

@@ -17,11 +17,11 @@ export default function SplashScreen() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const holdMs = reduced ? 250 : 1650;
+    const holdMs = reduced ? 250 : 1150;
     timers.current.push(window.setTimeout(() => setLeaving(true), holdMs));
     timers.current.push(window.setTimeout(() => setGone(true), holdMs + 520));
     // Absolute failsafe: never trap the user behind the splash.
-    timers.current.push(window.setTimeout(() => setGone(true), 3200));
+    timers.current.push(window.setTimeout(() => setGone(true), 2400));
     const list = timers.current;
     return () => list.forEach((t) => window.clearTimeout(t));
   }, []);
@@ -53,7 +53,6 @@ export default function SplashScreen() {
           style={{
             background: 'linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02))',
             boxShadow: '0 0 42px rgba(201,168,106,0.28), inset 0 1px 0 rgba(255,255,255,0.25)',
-            backdropFilter: 'blur(6px)',
           }}
         >
           <span className="-rotate-45 text-xl font-bold tracking-[0.18em] text-white">

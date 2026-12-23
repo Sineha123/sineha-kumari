@@ -1,926 +1,287 @@
-import { gsap } from 'gsap';
-// @ts-ignore
-import { Observer } from 'gsap/Observer';
-import React, { useEffect, useRef } from 'react';
-import {
-  ACESFilmicToneMapping,
-  AmbientLight,
-  Clock,
-  Color,
-  InstancedMesh,
-  MathUtils,
-  MeshPhysicalMaterial,
-  Object3D,
-  PerspectiveCamera,
-  Plane,
-  PMREMGenerator,
-  PointLight,
-  Raycaster,
-  Scene,
-  ShaderChunk,
-  SphereGeometry,
-  SRGBColorSpace,
-  Vector2,
-  Vector3,
-  WebGLRenderer,
-} from 'three';
-import type { WebGLRendererParameters } from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { useEffect, useRef } from 'react';
 
-gsap.registerPlugin(Observer);
-
-interface XConfig {
-  canvas?: HTMLCanvasElement;
-  id?: string;
-  rendererOptions?: Partial<WebGLRendererParameters>;
-  size?: 'parent' | { width: number; height: number };
-}
-
-interface SizeData {
-  width: number;
-  height: number;
-  wWidth: number;
-  wHeight: number;
-  ratio: number;
-  pixelRatio: number;
-}
-
-class X {
-  #config: XConfig;
-  #postprocessing: any;
-  #resizeObserver?: ResizeObserver;
-  #intersectionObserver?: IntersectionObserver;
-  #resizeTimer?: number;
-  #animationFrameId: number = 0;
-  #clock: Clock = new Clock();
-  #animationState = { elapsed: 0, delta: 0 };
-  #isAnimating: boolean = false;
-  #isVisible: boolean = false;
-
-  canvas!: HTMLCanvasElement;
-  camera!: PerspectiveCamera;
-  cameraMinAspect?: number;
-  cameraMaxAspect?: number;
-  cameraFov!: number;
-  maxPixelRatio?: number;
-  minPixelRatio?: number;
-  scene!: Scene;
-  renderer!: WebGLRenderer;
-  size: SizeData = {
-    width: 0,
-    height: 0,
-    wWidth: 0,
-    wHeight: 0,
-    ratio: 0,
-    pixelRatio: 0
-  };
-
-  render: () => void = this.#render.bind(this);
-  onBeforeRender: (state: { elapsed: number; delta: number }) => void = () => {};
-  onAfterRender: (state: { elapsed: number; delta: number }) => void = () => {};
-  onAfterResize: (size: SizeData) => void = () => {};
-  isDisposed: boolean = false;
-
-  constructor(config: XConfig) {
-    this.#config = { ...config };
-    this.#initCamera();
-    this.#initScene();
-    this.#initRenderer();
-    this.resize();
-    this.#initObservers();
-  }
-
-  #initCamera() {
-    this.camera = new PerspectiveCamera();
-    this.cameraFov = this.camera.fov;
-  }
-
-  #initScene() {
-    this.scene = new Scene();
-  }
-
-  #initRenderer() {
-    if (this.#config.canvas) {
-      this.canvas = this.#config.canvas;
-    } else if (this.#config.id) {
-      const elem = document.getElementById(this.#config.id);
-      if (elem instanceof HTMLCanvasElement) {
-        this.canvas = elem;
-      } else {
-        console.error('Three: Missing canvas or id parameter');
-      }
-    } else {
-      console.error('Three: Missing canvas or id parameter');
-    }
-    this.canvas!.style.display = 'block';
-    const rendererOptions: WebGLRendererParameters = {
-      canvas: this.canvas,
-      powerPreference: 'high-performance',
-      ...(this.#config.rendererOptions ?? {})
-    };
-    try {
-      this.renderer = new WebGLRenderer(rendererOptions);
-      this.renderer.outputColorSpace = SRGBColorSpace;
-    } catch(e) {
-      console.error('WebGLRenderer Failed (Context limit reached):', e);
-      // Create a fallback so methods don't crash
-      this.isDisposed = true;
-      this.renderer = { 
-        setSize: () => {}, 
-        setPixelRatio: () => {}, 
-        render: () => {}, 
-        dispose: () => {}, 
-        forceContextLoss: () => {} 
-      } as any;
-    }
-  }
-
-  #initObservers() {
-    if (!(this.#config.size instanceof Object)) {
-      window.addEventListener('resize', this.#onResize.bind(this));
-      if (this.#config.size === 'parent' && this.canvas.parentNode) {
-        this.#resizeObserver = new ResizeObserver(this.#onResize.bind(this));
-        this.#resizeObserver.observe(this.canvas.parentNode as Element);
-      }
-    }
-    this.#intersectionObserver = new IntersectionObserver(this.#onIntersection.bind(this), {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0
-    });
-    this.#intersectionObserver.observe(this.canvas);
-    document.addEventListener('visibilitychange', this.#onVisibilityChange.bind(this));
-  }
-
-  #onResize() {
-    if (this.#resizeTimer) clearTimeout(this.#resizeTimer);
-    this.#resizeTimer = window.setTimeout(this.resize.bind(this), 100);
-  }
-
-  resize() {
-    let w: number, h: number;
-    if (this.#config.size instanceof Object) {
-      w = this.#config.size.width;
-      h = this.#config.size.height;
-    } else if (this.#config.size === 'parent' && this.canvas.parentNode) {
-      w = (this.canvas.parentNode as HTMLElement).offsetWidth;
-      h = (this.canvas.parentNode as HTMLElement).offsetHeight;
-    } else {
-      w = window.innerWidth;
-      h = window.innerHeight;
-    }
-    this.size.width = w;
-    this.size.height = h;
-    this.size.ratio = w / h;
-    this.#updateCamera();
-    this.#updateRenderer();
-    this.onAfterResize(this.size);
-  }
-
-  #updateCamera() {
-    this.camera.aspect = this.size.width / this.size.height;
-    if (this.camera.isPerspectiveCamera && this.cameraFov) {
-      if (this.cameraMinAspect && this.camera.aspect < this.cameraMinAspect) {
-        this.#adjustFov(this.cameraMinAspect);
-      } else if (this.cameraMaxAspect && this.camera.aspect > this.cameraMaxAspect) {
-        this.#adjustFov(this.cameraMaxAspect);
-      } else {
-        this.camera.fov = this.cameraFov;
-      }
-    }
-    this.camera.updateProjectionMatrix();
-    this.updateWorldSize();
-  }
-
-  #adjustFov(aspect: number) {
-    const tanFov = Math.tan(MathUtils.degToRad(this.cameraFov / 2));
-    const newTan = tanFov / (this.camera.aspect / aspect);
-    this.camera.fov = 2 * MathUtils.radToDeg(Math.atan(newTan));
-  }
-
-  updateWorldSize() {
-    if (this.camera.isPerspectiveCamera) {
-      const fovRad = (this.camera.fov * Math.PI) / 180;
-      this.size.wHeight = 2 * Math.tan(fovRad / 2) * this.camera.position.length();
-      this.size.wWidth = this.size.wHeight * this.camera.aspect;
-    } else if ((this.camera as any).isOrthographicCamera) {
-      const cam = this.camera as any;
-      this.size.wHeight = cam.top - cam.bottom;
-      this.size.wWidth = cam.right - cam.left;
-    }
-  }
-
-  #updateRenderer() {
-    if (this.isDisposed || !this.renderer.setSize) return;
-    this.renderer.setSize(this.size.width, this.size.height);
-    this.#postprocessing?.setSize(this.size.width, this.size.height);
-    let pr = window.devicePixelRatio;
-    if (this.maxPixelRatio && pr > this.maxPixelRatio) {
-      pr = this.maxPixelRatio;
-    } else if (this.minPixelRatio && pr < this.minPixelRatio) {
-      pr = this.minPixelRatio;
-    }
-    this.renderer.setPixelRatio(pr);
-    this.size.pixelRatio = pr;
-  }
-
-  get postprocessing() {
-    return this.#postprocessing;
-  }
-  set postprocessing(value: any) {
-    this.#postprocessing = value;
-    this.render = value.render.bind(value);
-  }
-
-  #onIntersection(entries: IntersectionObserverEntry[]) {
-    this.#isAnimating = entries[0].isIntersecting;
-    this.#isAnimating ? this.#startAnimation() : this.#stopAnimation();
-  }
-
-  #onVisibilityChange() {
-    if (this.#isAnimating) {
-      document.hidden ? this.#stopAnimation() : this.#startAnimation();
-    }
-  }
-
-  #startAnimation() {
-    if (this.#isVisible) return;
-    const animateFrame = () => {
-      this.#animationFrameId = requestAnimationFrame(animateFrame);
-      this.#animationState.delta = this.#clock.getDelta();
-      this.#animationState.elapsed += this.#animationState.delta;
-      this.onBeforeRender(this.#animationState);
-      this.render();
-      this.onAfterRender(this.#animationState);
-    };
-    this.#isVisible = true;
-    this.#clock.start();
-    animateFrame();
-  }
-
-  #stopAnimation() {
-    if (this.#isVisible) {
-      cancelAnimationFrame(this.#animationFrameId);
-      this.#isVisible = false;
-      this.#clock.stop();
-    }
-  }
-
-  #render() {
-    this.renderer.render(this.scene, this.camera);
-  }
-
-  clear() {
-    this.scene.traverse(obj => {
-      if ((obj as any).isMesh && typeof (obj as any).material === 'object' && (obj as any).material !== null) {
-        Object.keys((obj as any).material).forEach(key => {
-          const matProp = (obj as any).material[key];
-          if (matProp && typeof matProp === 'object' && typeof matProp.dispose === 'function') {
-            matProp.dispose();
-          }
-        });
-        (obj as any).material.dispose();
-        (obj as any).geometry.dispose();
-      }
-    });
-    this.scene.clear();
-  }
-
-  dispose() {
-    this.#onResizeCleanup();
-    this.#stopAnimation();
-    this.clear();
-    this.#postprocessing?.dispose();
-    this.renderer.dispose();
-    this.renderer.forceContextLoss();
-    this.isDisposed = true;
-  }
-
-  #onResizeCleanup() {
-    window.removeEventListener('resize', this.#onResize.bind(this));
-    this.#resizeObserver?.disconnect();
-    this.#intersectionObserver?.disconnect();
-    document.removeEventListener('visibilitychange', this.#onVisibilityChange.bind(this));
-  }
-}
-
-interface WConfig {
-  count: number;
-  maxX: number;
-  maxY: number;
-  maxZ: number;
-  maxSize: number;
-  minSize: number;
-  size0: number;
-  gravity: number;
-  friction: number;
-  wallBounce: number;
-  maxVelocity: number;
-  controlSphere0?: boolean;
+export interface BallpitProps {
+  count?: number;
+  gravity?: number;
+  friction?: number;
+  wallBounce?: number;
   followCursor?: boolean;
+  colors?: number[];
 }
 
-class W {
-  config: WConfig;
-  positionData: Float32Array;
-  velocityData: Float32Array;
-  sizeData: Float32Array;
-  center: Vector3 = new Vector3();
-
-  constructor(config: WConfig) {
-    this.config = config;
-    this.positionData = new Float32Array(3 * config.count).fill(0);
-    this.velocityData = new Float32Array(3 * config.count).fill(0);
-    this.sizeData = new Float32Array(config.count).fill(1);
-    this.center = new Vector3();
-    this.#initializePositions();
-    this.setSizes();
-  }
-
-  #initializePositions() {
-    const { config, positionData } = this;
-    this.center.toArray(positionData, 0);
-    for (let i = 1; i < config.count; i++) {
-      const idx = 3 * i;
-      positionData[idx] = MathUtils.randFloatSpread(2 * config.maxX);
-      positionData[idx + 1] = MathUtils.randFloatSpread(2 * config.maxY);
-      positionData[idx + 2] = MathUtils.randFloatSpread(2 * config.maxZ);
-    }
-  }
-
-  setSizes() {
-    const { config, sizeData } = this;
-    sizeData[0] = config.size0;
-    for (let i = 1; i < config.count; i++) {
-      sizeData[i] = MathUtils.randFloat(config.minSize, config.maxSize);
-    }
-  }
-
-  update(deltaInfo: { delta: number }) {
-    const { config, center, positionData, sizeData, velocityData } = this;
-    let startIdx = 0;
-    if (config.controlSphere0) {
-      startIdx = 1;
-      const firstVec = new Vector3().fromArray(positionData, 0);
-      firstVec.lerp(center, 0.1).toArray(positionData, 0);
-      new Vector3(0, 0, 0).toArray(velocityData, 0);
-    }
-    for (let idx = startIdx; idx < config.count; idx++) {
-      const base = 3 * idx;
-      const pos = new Vector3().fromArray(positionData, base);
-      const vel = new Vector3().fromArray(velocityData, base);
-      vel.y -= deltaInfo.delta * config.gravity * sizeData[idx];
-      vel.multiplyScalar(config.friction);
-      vel.clampLength(0, config.maxVelocity);
-      pos.add(vel);
-      pos.toArray(positionData, base);
-      vel.toArray(velocityData, base);
-    }
-    for (let idx = startIdx; idx < config.count; idx++) {
-      const base = 3 * idx;
-      const pos = new Vector3().fromArray(positionData, base);
-      const vel = new Vector3().fromArray(velocityData, base);
-      const radius = sizeData[idx];
-      for (let jdx = idx + 1; jdx < config.count; jdx++) {
-        const otherBase = 3 * jdx;
-        const otherPos = new Vector3().fromArray(positionData, otherBase);
-        const otherVel = new Vector3().fromArray(velocityData, otherBase);
-        const diff = new Vector3().copy(otherPos).sub(pos);
-        const dist = diff.length();
-        const sumRadius = radius + sizeData[jdx];
-        if (dist < sumRadius) {
-          const overlap = sumRadius - dist;
-          const correction = diff.normalize().multiplyScalar(0.5 * overlap);
-          const velCorrection = correction.clone().multiplyScalar(Math.max(vel.length(), 1));
-          pos.sub(correction);
-          vel.sub(velCorrection);
-          pos.toArray(positionData, base);
-          vel.toArray(velocityData, base);
-          otherPos.add(correction);
-          otherVel.add(correction.clone().multiplyScalar(Math.max(otherVel.length(), 1)));
-          otherPos.toArray(positionData, otherBase);
-          otherVel.toArray(velocityData, otherBase);
-        }
-      }
-      if (config.controlSphere0) {
-        const diff = new Vector3().copy(new Vector3().fromArray(positionData, 0)).sub(pos);
-        const d = diff.length();
-        const sumRadius0 = radius + sizeData[0];
-        if (d < sumRadius0) {
-          const correction = diff.normalize().multiplyScalar(sumRadius0 - d);
-          const velCorrection = correction.clone().multiplyScalar(Math.max(vel.length(), 2));
-          pos.sub(correction);
-          vel.sub(velCorrection);
-        }
-      }
-      if (Math.abs(pos.x) + radius > config.maxX) {
-        pos.x = Math.sign(pos.x) * (config.maxX - radius);
-        vel.x = -vel.x * config.wallBounce;
-      }
-      if (config.gravity === 0) {
-        if (Math.abs(pos.y) + radius > config.maxY) {
-          pos.y = Math.sign(pos.y) * (config.maxY - radius);
-          vel.y = -vel.y * config.wallBounce;
-        }
-      } else {
-        // Floor bounce
-        if (pos.y - radius < -config.maxY) {
-          pos.y = -config.maxY + radius;
-          vel.y = -vel.y * config.wallBounce;
-        }
-        // Ceiling bounce
-        if (pos.y + radius > config.maxY) {
-          pos.y = config.maxY - radius;
-          vel.y = -vel.y * config.wallBounce;
-        }
-      }
-      const maxBoundary = Math.max(config.maxZ, config.maxSize);
-      if (Math.abs(pos.z) + radius > maxBoundary) {
-        pos.z = Math.sign(pos.z) * (config.maxZ - radius);
-        vel.z = -vel.z * config.wallBounce;
-      }
-      pos.toArray(positionData, base);
-      vel.toArray(velocityData, base);
-    }
-  }
+interface Ball {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  sprite: HTMLCanvasElement;
 }
 
-class Y extends MeshPhysicalMaterial {
-  uniforms: { [key: string]: { value: any } } = {
-    thicknessDistortion: { value: 0.1 },
-    thicknessAmbient: { value: 0 },
-    thicknessAttenuation: { value: 0.1 },
-    thicknessPower: { value: 2 },
-    thicknessScale: { value: 10 }
-  };
-  defines: { USE_UV: string; };
+/**
+ * Ballpit — lightweight Canvas2D replacement for the old WebGL/Three
+ * physics ballpit (a major source of hang/lag on Sineha's device).
+ * Same props API and same glossy grey/white/gold look, but:
+ *  - pre-rendered radial-gradient sprites (drawImage only, no gradients
+ *    or shadowBlur per frame)
+ *  - max 20 balls (12 on narrow screens), simple gravity + wall bounce
+ *    + cheap O(n^2) ball-ball separation (n<=20 => <=190 pairs)
+ *  - 30fps cap, DPR fixed at 1
+ *  - pauses offscreen (IntersectionObserver) and when tab hidden
+ *  - prefers-reduced-motion draws one static frame
+ */
 
-  constructor(params: any) {
-    super(params);
-    this.defines = { USE_UV: '' };
-    this.onBeforeCompile = shader => {
-      Object.assign(shader.uniforms, this.uniforms);
-      shader.fragmentShader =
-        `
-        uniform float thicknessPower;
-        uniform float thicknessScale;
-        uniform float thicknessDistortion;
-        uniform float thicknessAmbient;
-        uniform float thicknessAttenuation;
-        ` + shader.fragmentShader;
-      shader.fragmentShader = shader.fragmentShader.replace(
-        'void main() {',
-        `
-        void RE_Direct_Scattering(const in IncidentLight directLight, const in vec2 uv, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, inout ReflectedLight reflectedLight) {
-          vec3 scatteringHalf = normalize(directLight.direction + (geometryNormal * thicknessDistortion));
-          float scatteringDot = pow(saturate(dot(geometryViewDir, -scatteringHalf)), thicknessPower) * thicknessScale;
-          #ifdef USE_COLOR
-            vec3 scatteringIllu = (scatteringDot + thicknessAmbient) * vColor;
-          #else
-            vec3 scatteringIllu = (scatteringDot + thicknessAmbient) * diffuse;
-          #endif
-          reflectedLight.directDiffuse += scatteringIllu * thicknessAttenuation * directLight.color;
-        }
-
-        void main() {
-        `
-      );
-      const lightsChunk = ShaderChunk.lights_fragment_begin.replaceAll(
-        'RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );',
-        `
-          RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
-          RE_Direct_Scattering(directLight, vUv, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, reflectedLight);
-        `
-      );
-      shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_begin>', lightsChunk);
-      if (this.onBeforeCompile2) this.onBeforeCompile2(shader);
-    };
-  }
-  onBeforeCompile2?: (shader: any) => void;
+function shade(hex: number, amt: number): string {
+  const r = Math.max(0, Math.min(255, ((hex >> 16) & 255) + amt));
+  const g = Math.max(0, Math.min(255, ((hex >> 8) & 255) + amt));
+  const b = Math.max(0, Math.min(255, (hex & 255) + amt));
+  return `rgb(${r},${g},${b})`;
 }
 
-const XConfig = {
-  count: 200,
-  colors: [0, 0, 0],
-  ambientColor: 0xffffff,
-  ambientIntensity: 1,
-  lightIntensity: 200,
-  materialParams: {
-    metalness: 0.5,
-    roughness: 0.5,
-    clearcoat: 1,
-    clearcoatRoughness: 0.15
-  },
-  minSize: 0.5,
-  maxSize: 1,
-  size0: 1,
-  gravity: 0.5,
-  friction: 0.9975,
-  wallBounce: 0.95,
-  maxVelocity: 0.15,
-  maxX: 5,
-  maxY: 5,
-  maxZ: 2,
-  controlSphere0: false,
-  followCursor: true
-};
-
-const U = new Object3D();
-
-let globalPointerActive = false;
-const pointerPosition = new Vector2();
-
-interface PointerData {
-  position: Vector2;
-  nPosition: Vector2;
-  hover: boolean;
-  touching: boolean;
-  onEnter: (data: PointerData) => void;
-  onMove: (data: PointerData) => void;
-  onClick: (data: PointerData) => void;
-  onLeave: (data: PointerData) => void;
-  dispose?: () => void;
-}
-
-const pointerMap = new Map<HTMLElement, PointerData>();
-
-function createPointerData(options: Partial<PointerData> & { domElement: HTMLElement }): PointerData {
-  const defaultData: PointerData = {
-    position: new Vector2(),
-    nPosition: new Vector2(),
-    hover: false,
-    touching: false,
-    onEnter: () => {},
-    onMove: () => {},
-    onClick: () => {},
-    onLeave: () => {},
-    ...options
-  };
-  if (!pointerMap.has(options.domElement)) {
-    pointerMap.set(options.domElement, defaultData);
-    if (!globalPointerActive) {
-      document.body.addEventListener('pointermove', onPointerMove as EventListener);
-      document.body.addEventListener('pointerleave', onPointerLeave as EventListener);
-      document.body.addEventListener('click', onPointerClick as EventListener);
-
-      document.body.addEventListener('touchstart', onTouchStart as EventListener, {
-        passive: true
-      });
-      document.body.addEventListener('touchmove', onTouchMove as EventListener, {
-        passive: true
-      });
-      document.body.addEventListener('touchend', onTouchEnd as EventListener, {
-        passive: true
-      });
-      document.body.addEventListener('touchcancel', onTouchEnd as EventListener, {
-        passive: true
-      });
-      globalPointerActive = true;
-    }
-  }
-  defaultData.dispose = () => {
-    pointerMap.delete(options.domElement);
-    if (pointerMap.size === 0) {
-      document.body.removeEventListener('pointermove', onPointerMove as EventListener);
-      document.body.removeEventListener('pointerleave', onPointerLeave as EventListener);
-      document.body.removeEventListener('click', onPointerClick as EventListener);
-
-      document.body.removeEventListener('touchstart', onTouchStart as EventListener);
-      document.body.removeEventListener('touchmove', onTouchMove as EventListener);
-      document.body.removeEventListener('touchend', onTouchEnd as EventListener);
-      document.body.removeEventListener('touchcancel', onTouchEnd as EventListener);
-      globalPointerActive = false;
-    }
-  };
-  return defaultData;
-}
-
-function onPointerMove(e: PointerEvent) {
-  pointerPosition.set(e.clientX, e.clientY);
-  processPointerInteraction();
-}
-
-function processPointerInteraction() {
-  for (const [elem, data] of pointerMap) {
-    const rect = elem.getBoundingClientRect();
-    if (isInside(rect)) {
-      updatePointerData(data, rect);
-      if (!data.hover) {
-        data.hover = true;
-        data.onEnter(data);
-      }
-      data.onMove(data);
-    } else if (data.hover && !data.touching) {
-      data.hover = false;
-      data.onLeave(data);
-    }
-  }
-}
-
-function onTouchStart(e: TouchEvent) {
-  if (e.touches.length > 0) {
-    pointerPosition.set(e.touches[0].clientX, e.touches[0].clientY);
-    for (const [elem, data] of pointerMap) {
-      const rect = elem.getBoundingClientRect();
-      if (isInside(rect)) {
-        data.touching = true;
-        updatePointerData(data, rect);
-        if (!data.hover) {
-          data.hover = true;
-          data.onEnter(data);
-        }
-        data.onMove(data);
-      }
-    }
-  }
-}
-
-function onTouchMove(e: TouchEvent) {
-  if (e.touches.length > 0) {
-    pointerPosition.set(e.touches[0].clientX, e.touches[0].clientY);
-    for (const [elem, data] of pointerMap) {
-      const rect = elem.getBoundingClientRect();
-      updatePointerData(data, rect);
-      if (isInside(rect)) {
-        if (!data.hover) {
-          data.hover = true;
-          data.touching = true;
-          data.onEnter(data);
-        }
-        data.onMove(data);
-      } else if (data.hover && data.touching) {
-        data.onMove(data);
-      }
-    }
-  }
-}
-
-function onTouchEnd() {
-  for (const [, data] of pointerMap) {
-    if (data.touching) {
-      data.touching = false;
-      if (data.hover) {
-        data.hover = false;
-        data.onLeave(data);
-      }
-    }
-  }
-}
-
-function onPointerClick(e: PointerEvent) {
-  pointerPosition.set(e.clientX, e.clientY);
-  for (const [elem, data] of pointerMap) {
-    const rect = elem.getBoundingClientRect();
-    updatePointerData(data, rect);
-    if (isInside(rect)) data.onClick(data);
-  }
-}
-
-function onPointerLeave() {
-  for (const data of pointerMap.values()) {
-    if (data.hover) {
-      data.hover = false;
-      data.onLeave(data);
-    }
-  }
-}
-
-function updatePointerData(data: PointerData, rect: DOMRect) {
-  data.position.set(pointerPosition.x - rect.left, pointerPosition.y - rect.top);
-  data.nPosition.set((data.position.x / rect.width) * 2 - 1, (-data.position.y / rect.height) * 2 + 1);
-}
-
-function isInside(rect: DOMRect) {
-  return (
-    pointerPosition.x >= rect.left &&
-    pointerPosition.x <= rect.left + rect.width &&
-    pointerPosition.y >= rect.top &&
-    pointerPosition.y <= rect.top + rect.height
+function makeSprite(color: number, r: number): HTMLCanvasElement {
+  const d = Math.ceil(r * 2) + 2;
+  const c = document.createElement('canvas');
+  c.width = d;
+  c.height = d;
+  const ctx = c.getContext('2d')!;
+  const cx = d / 2;
+  const cy = d / 2;
+  const grad = ctx.createRadialGradient(
+    cx - r * 0.38, cy - r * 0.42, r * 0.1,
+    cx, cy, r,
   );
+  grad.addColorStop(0, shade(color, 95));
+  grad.addColorStop(0.35, shade(color, 38));
+  grad.addColorStop(0.78, shade(color, -18));
+  grad.addColorStop(1, shade(color, -52));
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.20)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  // glossy specular highlight
+  ctx.beginPath();
+  ctx.ellipse(cx - r * 0.36, cy - r * 0.44, r * 0.30, r * 0.17, -0.6, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fill();
+  return c;
 }
 
-class Z extends InstancedMesh {
-  config: typeof XConfig;
-  physics: W;
-  ambientLight: AmbientLight | undefined;
-  light: PointLight | undefined;
-
-  constructor(renderer: WebGLRenderer, params: Partial<typeof XConfig> = {}) {
-    const config = { ...XConfig, ...params };
-    const roomEnv = new RoomEnvironment();
-    const pmrem = new PMREMGenerator(renderer);
-    const envTexture = pmrem.fromScene(roomEnv).texture;
-    const geometry = new SphereGeometry();
-    const material = new Y({ envMap: envTexture, ...config.materialParams });
-    material.envMapRotation.x = -Math.PI / 2;
-    super(geometry, material, config.count);
-    this.config = config;
-    this.physics = new W(config);
-    this.#setupLights();
-    this.setColors(config.colors);
-  }
-
-  #setupLights() {
-    this.ambientLight = new AmbientLight(this.config.ambientColor, this.config.ambientIntensity);
-    this.add(this.ambientLight);
-    this.light = new PointLight(this.config.colors[0], this.config.lightIntensity);
-    this.add(this.light);
-  }
-
-  setColors(colors: number[]) {
-    if (Array.isArray(colors) && colors.length > 1) {
-      const colorUtils = (function (colorsArr: number[]) {
-        let baseColors: number[] = colorsArr;
-        let colorObjects: Color[] = [];
-        baseColors.forEach(col => {
-          colorObjects.push(new Color(col));
-        });
-        return {
-          setColors: (cols: number[]) => {
-            baseColors = cols;
-            colorObjects = [];
-            baseColors.forEach(col => {
-              colorObjects.push(new Color(col));
-            });
-          },
-          getColorAt: (ratio: number, out: Color = new Color()) => {
-            const clamped = Math.max(0, Math.min(1, ratio));
-            const scaled = clamped * (baseColors.length - 1);
-            const idx = Math.floor(scaled);
-            const start = colorObjects[idx];
-            if (idx >= baseColors.length - 1) return start.clone();
-            const alpha = scaled - idx;
-            const end = colorObjects[idx + 1];
-            out.r = start.r + alpha * (end.r - start.r);
-            out.g = start.g + alpha * (end.g - start.g);
-            out.b = start.b + alpha * (end.b - start.b);
-            return out;
-          }
-        };
-      })(colors);
-      for (let idx = 0; idx < this.count; idx++) {
-        this.setColorAt(idx, colorUtils.getColorAt(idx / this.count));
-        if (idx === 0) {
-          this.light!.color.copy(colorUtils.getColorAt(idx / this.count));
-        }
-      }
-
-      if (!this.instanceColor) return;
-      this.instanceColor.needsUpdate = true;
-    }
-  }
-
-  update(deltaInfo: { delta: number }) {
-    this.physics.update(deltaInfo);
-    for (let idx = 0; idx < this.count; idx++) {
-      U.position.fromArray(this.physics.positionData, 3 * idx);
-      if (idx === 0 && this.config.followCursor === false) {
-        U.scale.setScalar(0);
-      } else {
-        U.scale.setScalar(this.physics.sizeData[idx]);
-      }
-      U.updateMatrix();
-      this.setMatrixAt(idx, U.matrix);
-      if (idx === 0) this.light!.position.copy(U.position);
-    }
-    this.instanceMatrix.needsUpdate = true;
-  }
-}
-
-interface CreateBallpitReturn {
-  three: X;
-  spheres: Z;
-  setCount: (count: number) => void;
-  togglePause: () => void;
-  dispose: () => void;
-}
-
-function createBallpit(canvas: HTMLCanvasElement, config: any = {}): CreateBallpitReturn {
-  const threeInstance = new X({
-    canvas,
-    size: 'parent',
-    rendererOptions: { antialias: true, alpha: true }
-  });
-  let spheres: Z | undefined;
-  let isPaused = false;
-
-  // If WebGL context failed, bail out early with a no-op stub
-  if (threeInstance.isDisposed) {
-    return {
-      three: threeInstance,
-      get spheres() { return spheres as any; },
-      setCount() {},
-      togglePause() {},
-      dispose() { threeInstance.dispose(); }
-    };
-  }
-
-  threeInstance.renderer.toneMapping = ACESFilmicToneMapping;
-  threeInstance.camera.position.set(0, 0, 20);
-  threeInstance.camera.lookAt(0, 0, 0);
-  threeInstance.cameraMaxAspect = 1.5;
-  threeInstance.resize();
-  initialize(config);
-  const raycaster = new Raycaster();
-  const plane = new Plane(new Vector3(0, 0, 1), 0);
-  const intersectionPoint = new Vector3();
-
-  canvas.style.touchAction = 'none';
-  canvas.style.userSelect = 'none';
-  (canvas.style as any).webkitUserSelect = 'none';
-
-  const pointerData = createPointerData({
-    domElement: canvas,
-    onMove() {
-      if (!spheres) return;
-      raycaster.setFromCamera(pointerData.nPosition, threeInstance.camera);
-      threeInstance.camera.getWorldDirection(plane.normal);
-      raycaster.ray.intersectPlane(plane, intersectionPoint);
-      spheres.physics.center.copy(intersectionPoint);
-      spheres.config.controlSphere0 = true;
-    },
-    onLeave() {
-      if (!spheres) return;
-      spheres.config.controlSphere0 = false;
-    }
-  });
-  function initialize(cfg: any) {
-    if (threeInstance.isDisposed) return;
-    if (spheres) {
-      threeInstance.clear();
-      threeInstance.scene.remove(spheres);
-    }
-    spheres = new Z(threeInstance.renderer, cfg);
-    threeInstance.scene.add(spheres);
-  }
-  threeInstance.onBeforeRender = deltaInfo => {
-    if (!isPaused && spheres) spheres.update(deltaInfo);
-  };
-  threeInstance.onAfterResize = size => {
-    if (spheres) {
-      spheres.config.maxX = size.wWidth / 2;
-      spheres.config.maxY = size.wHeight / 2;
-    }
-  };
-  return {
-    three: threeInstance,
-    get spheres() {
-      return spheres as any;
-    },
-    setCount(count: number) {
-      if (!spheres) return;
-      initialize({ ...spheres.config, count });
-    },
-    togglePause() {
-      isPaused = !isPaused;
-    },
-    dispose() {
-      pointerData.dispose?.();
-      threeInstance.dispose();
-    }
-  };
-}
-
-interface BallpitProps {
-  className?: string;
-  followCursor?: boolean;
-  [key: string]: any;
-}
-
-const Ballpit: React.FC<BallpitProps> = ({ className = '', followCursor = true, ...props }) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const spheresInstanceRef = useRef<CreateBallpitReturn | null>(null);
+export default function Ballpit({
+  count = 18,
+  gravity = 0.008,
+  friction = 1,
+  wallBounce = 0.92,
+  followCursor = false,
+  colors = [0x454c58, 0xd8dde3, 0xc9a86a],
+}: BallpitProps) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // Keep latest props without re-running the whole effect on identity change
+  const propsRef = useRef({ count, gravity, friction, wallBounce, followCursor, colors });
+  propsRef.current = { count, gravity, friction, wallBounce, followCursor, colors };
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Delay 1s to let LightPillar fully claim its context and
-    // let the browser reclaim any stale HMR contexts
-    const timer = setTimeout(() => {
-      if (!canvasRef.current) return;
-      try {
-        spheresInstanceRef.current = createBallpit(canvasRef.current, {
-          followCursor,
-          ...props
-        });
-      } catch (e) {
-        console.warn('Ballpit: Failed to initialize:', e);
+    let w = 0;
+    let h = 0;
+    let balls: Ball[] = [];
+    const spriteCache = new Map<string, HTMLCanvasElement>();
+    const spriteFor = (color: number, r: number) => {
+      const key = `${color}:${Math.round(r)}`;
+      let s = spriteCache.get(key);
+      if (!s) {
+        s = makeSprite(color, Math.round(r));
+        spriteCache.set(key, s);
       }
-    }, 1000);
+      return s;
+    };
+
+    const seed = () => {
+      const p = propsRef.current;
+      const cap = w < 480 ? 12 : 20;
+      const n = Math.max(0, Math.min(p.count, cap));
+      const palette = p.colors.length ? p.colors : [0x454c58, 0xd8dde3, 0xc9a86a];
+      balls = Array.from({ length: n }, (_, i) => {
+        const r = 13 + Math.random() * Math.min(30, Math.min(w, h) * 0.055);
+        return {
+          x: r + Math.random() * Math.max(1, w - r * 2),
+          y: r + Math.random() * Math.max(1, h * 0.55),
+          vx: (Math.random() - 0.5) * 1.6,
+          vy: Math.random() * 1.2,
+          r,
+          sprite: spriteFor(palette[i % palette.length], r),
+        };
+      });
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const b of balls) {
+        ctx.drawImage(b.sprite, b.x - b.r - 1, b.y - b.r - 1);
+      }
+    };
+
+    const step = (dtSteps: number) => {
+      const p = propsRef.current;
+      const g = p.gravity * 30 * dtSteps; // gentle fall at 30fps, lively bounce
+      const air = Math.pow(0.999, dtSteps);
+      for (const b of balls) {
+        b.vy += g;
+        b.vx *= air;
+        b.vy *= air;
+        b.x += b.vx * dtSteps;
+        b.y += b.vy * dtSteps;
+        if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * p.wallBounce; }
+        if (b.x > w - b.r) { b.x = w - b.r; b.vx = -Math.abs(b.vx) * p.wallBounce; }
+        if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * p.wallBounce; }
+        if (b.y > h - b.r) {
+          b.y = h - b.r;
+          b.vy = -Math.abs(b.vy) * p.wallBounce;
+          b.vx *= Math.min(1, p.friction) * 0.995;
+          // tiny floor jitter so the pile never looks frozen solid
+          if (Math.abs(b.vy) < 0.55) b.vy = -(0.55 + Math.random() * 0.9);
+        }
+      }
+      // ball-ball separation (n <= 20, trivial cost)
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i];
+          const b = balls[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const min = a.r + b.r;
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= min * min || d2 === 0) continue;
+          const d = Math.sqrt(d2);
+          const nx = dx / d;
+          const ny = dy / d;
+          const push = (min - d) / 2;
+          a.x -= nx * push; a.y -= ny * push;
+          b.x += nx * push; b.y += ny * push;
+          const rvx = b.vx - a.vx;
+          const rvy = b.vy - a.vy;
+          const rel = rvx * nx + rvy * ny;
+          if (rel < 0) {
+            const impulse = (-(1 + 0.82) * rel) / 2;
+            a.vx -= impulse * nx; a.vy -= impulse * ny;
+            b.vx += impulse * nx; b.vy += impulse * ny;
+          }
+        }
+      }
+    };
+
+    let raf = 0;
+    let running = false;
+    let visible = true;
+    let last = 0;
+    const tick = (now: number) => {
+      if (!running) return;
+      raf = requestAnimationFrame(tick);
+      if (now - last < 33) return; // ~30fps cap
+      const dtSteps = Math.min((now - last) / 33.3, 2.5);
+      last = now;
+      step(dtSteps);
+      draw();
+    };
+    const start = () => {
+      if (running || reduced || !visible || document.hidden || w === 0) return;
+      running = true;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+
+    let resizeTimer = 0;
+    const resize = (initial = false) => {
+      const rect = canvas.getBoundingClientRect();
+      const nw = Math.round(rect.width);
+      const nh = Math.round(rect.height);
+      if (nw === 0 || nh === 0) return;
+      const first = w === 0;
+      w = nw;
+      h = nh;
+      canvas.width = w; // DPR = 1 on purpose
+      canvas.height = h;
+      if (first || balls.length === 0) seed();
+      else {
+        for (const b of balls) {
+          b.x = Math.max(b.r, Math.min(w - b.r, b.x));
+          b.y = Math.max(b.r, Math.min(h - b.r, b.y));
+        }
+      }
+      if (reduced || initial) draw();
+      start();
+    };
+    resize(true);
+
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => resize(), 120);
+    });
+    ro.observe(canvas);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+        if (visible) start();
+        else stop();
+      },
+      { threshold: 0.02 },
+    );
+    io.observe(canvas);
+
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener('visibilitychange', onVisibility);
+
+    // followCursor is false at every current call site; if ever enabled,
+    // gently repel balls from the pointer (passive, no layout reads/frame).
+    let onMove: ((e: PointerEvent) => void) | null = null;
+    if (followCursor && !reduced) {
+      onMove = (e: PointerEvent) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        for (const b of balls) {
+          const dx = b.x - mx;
+          const dy = b.y - my;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 120 * 120 && d2 > 1) {
+            const d = Math.sqrt(d2);
+            b.vx += (dx / d) * 0.35;
+            b.vy += (dy / d) * 0.35;
+          }
+        }
+        start();
+      };
+      window.addEventListener('pointermove', onMove, { passive: true });
+    }
 
     return () => {
-      clearTimeout(timer);
-      if (spheresInstanceRef.current) {
-        spheresInstanceRef.current.dispose();
-        spheresInstanceRef.current = null;
-      }
+      stop();
+      window.clearTimeout(resizeTimer);
+      ro.disconnect();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (onMove) window.removeEventListener('pointermove', onMove);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <canvas className={`${className} w-full h-full`} ref={canvasRef} />;
-};
-
-
-export default Ballpit;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 block h-full w-full"
+    />
+  );
+}

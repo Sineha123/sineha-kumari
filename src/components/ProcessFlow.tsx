@@ -66,20 +66,10 @@ function Connector() {
             style={{
               height: '50%',
               background: 'linear-gradient(180deg, transparent 0%, #fff 40%, #fff 60%, transparent 100%)',
-              opacity: 0.6,
-              animation: 'flowPulse 2s ease-in-out infinite',
+              opacity: 0.35,
             }}
           />
         </div>
-        {/* Outer glow aura */}
-        <div
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            inset: '-6px -8px',
-            background: 'linear-gradient(180deg, rgba(201,168,106,0.3), rgba(154,163,174,0.2), rgba(216,221,227,0.3))',
-            filter: 'blur(6px)',
-          }}
-        />
       </div>
       {/* Chevron arrow */}
       <svg width="14" height="10" viewBox="0 0 14 10" fill="none" className="mt-0.5 flex-shrink-0">
@@ -121,7 +111,7 @@ export default function ProcessFlow({ borderRadius }: ProcessFlowProps) {
 
                 {/* Glass background */}
                 <div
-                  className="absolute inset-0 rounded-[inherit] backdrop-blur-2xl transition-all duration-300"
+                  className="absolute inset-0 rounded-[inherit] transition-all duration-300"
                   style={{ backgroundColor: active ? 'rgba(14,16,19,0.8)' : 'rgba(14,16,19,0.6)' }}
                 />
 
@@ -175,12 +165,6 @@ export default function ProcessFlow({ borderRadius }: ProcessFlowProps) {
         })}
       </div>
 
-      <style>{`
-        @keyframes flowPulse {
-          0% { top: -60%; }
-          100% { top: 110%; }
-        }
-      `}</style>
     </div>
   );
 }

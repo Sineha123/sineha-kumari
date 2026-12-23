@@ -41,10 +41,10 @@ interface Wave {
 
 /**
  * LiquidBackground — premium fixed canvas behind the main screen:
- * slow gradient-mesh orbs (gold/grey), three layered liquid wave ribbons
+ * slow gradient-mesh orbs (gold/grey), two layered liquid wave ribbons
  * with glowing crest lines across the bottom third, expanding water
- * ripple rings where the cursor moves/clicks, and drifting gold dust.
- * Performance-tuned: ~30fps cap, DPR capped (1 on small screens),
+ * ripple rings on click only (mousemove ripples removed: constant repaint), and drifting gold dust.
+ * Performance-tuned: ~24fps cap, DPR capped (1 on small screens),
  * no shadowBlur, paused while the tab is hidden, debounced resize.
  * pointer-events none; reduced-motion draws one static frame only.
  */
@@ -63,7 +63,7 @@ export default function LiquidBackground() {
     const resize = () => {
       w = window.innerWidth;
       h = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1 : 1.25);
+      const dpr = 1; // DPR fixed at 1: background softness hides it, GPU cost halves
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
@@ -79,11 +79,6 @@ export default function LiquidBackground() {
 
     const waves: Wave[] = [
       {
-        amp: 50, len: 0.0038, speed: 0.5, base: 0.78,
-        fillTop: 'rgba(69,76,88,0.16)', fillBottom: 'rgba(20,23,28,0.05)',
-        crest: 'rgba(201,168,106,0.34)', crestWidth: 1.5,
-      },
-      {
         amp: 32, len: 0.0062, speed: 0.85, base: 0.885,
         fillTop: 'rgba(201,168,106,0.11)', fillBottom: 'rgba(14,16,19,0.05)',
         crest: 'rgba(216,201,163,0.42)', crestWidth: 1.6,
@@ -96,7 +91,7 @@ export default function LiquidBackground() {
     ];
 
     const ripples: Ripple[] = [];
-    const dustCount = w < 640 ? 16 : 26;
+    const dustCount = w < 640 ? 10 : 14;
     const dust: Dust[] = Array.from({ length: dustCount }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -246,33 +241,10 @@ export default function LiquidBackground() {
       };
     }
 
-    let lastX = -999;
-    let lastY = -999;
-    let lastRippleAt = 0;
-    const addRipple = (x: number, y: number, big: boolean) => {
-      if (ripples.length >= 12) ripples.shift();
-      ripples.push({
-        x,
-        y,
-        r: big ? 8 : 4,
-        maxR: big ? 140 : 68,
-        alpha: big ? 0.5 : 0.34,
-        width: big ? 2 : 1.3,
-      });
-    };
-    const onMove = (e: PointerEvent) => {
-      const now = performance.now();
-      if (now - lastRippleAt < 180) return;
-      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) <= 64) return;
-      lastRippleAt = now;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      addRipple(e.clientX, e.clientY, false);
-    };
     const onDown = (e: PointerEvent) => addRipple(e.clientX, e.clientY, true);
     const handler = () => onResize();
 
-    // ~30fps cap: waves/dust are slow, 60fps buys nothing visually
+    // ~24fps cap: waves/dust are slow, 60fps buys nothing visually
     let raf = 0;
     let running = false;
     let lastFrame = 0;
@@ -280,7 +252,7 @@ export default function LiquidBackground() {
     const tick = (now: number) => {
       if (!running) return;
       raf = requestAnimationFrame(tick);
-      if (now - lastFrame < 33) return;
+      if (now - lastFrame < 42) return; // ~24fps cap
       const dt = Math.min(now - lastFrame, 100) / 1000;
       lastFrame = now;
       t += dt;
@@ -299,14 +271,12 @@ export default function LiquidBackground() {
     const onVisibility = () => (document.hidden ? stop() : start());
     start();
 
-    window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
     window.addEventListener('resize', handler);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
       stop();
       window.clearTimeout(resizeTimer);
-      window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('resize', handler);
       document.removeEventListener('visibilitychange', onVisibility);

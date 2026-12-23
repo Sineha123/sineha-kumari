@@ -13,7 +13,7 @@ export default function InteractiveArchitecture() {
   const [hovered, setHovered] = useState<string | null>(null);
 
   return (
-    <div className="relative w-full h-full min-h-[200px] flex-1 rounded-2xl overflow-hidden flex items-center justify-center border border-white/[0.06] bg-black/20 backdrop-blur-sm z-10" style={{ boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2)' }}>
+    <div className="relative w-full h-full min-h-[200px] flex-1 rounded-2xl overflow-hidden flex items-center justify-center border border-white/[0.06] bg-black/20 z-10" style={{ boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2)' }}>
       {/* Geometric background grid lines inside the block */}
       <div 
         className="absolute inset-0 opacity-30"
@@ -42,21 +42,12 @@ export default function InteractiveArchitecture() {
                 animate={{ pathLength: 1 }}
                 transition={{ duration: 1.5, delay: node.delay, ease: 'easeInOut' }}
               />
-              <motion.circle r="1" fill={node.color} filter={`drop-shadow(0 0 3px ${node.color})`}>
+              <motion.circle r="1" fill={node.color}>
                 <animateMotion
                   dur="3s"
                   repeatCount="indefinite"
                   path={`M ${x1} ${y1} L 50 50`}
                   begin={`${node.delay}s`}
-                />
-              </motion.circle>
-              {/* Reverse packet for two-way comms */}
-              <motion.circle r="0.6" fill="#ffffff" opacity="0.8">
-                <animateMotion
-                  dur="4s"
-                  repeatCount="indefinite"
-                  path={`M 50 50 L ${x1} ${y1}`}
-                  begin={`${node.delay + 1.5}s`}
                 />
               </motion.circle>
             </g>
@@ -71,17 +62,16 @@ export default function InteractiveArchitecture() {
           className="absolute flex flex-col items-center justify-center z-10"
           style={{ top: node.top, left: node.left, x: '-50%', y: '-50%' }}
           initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1, y: ['-50%', '-60%', '-50%'] }}
+          animate={{ opacity: 1, scale: 1, y: '-50%' }}
           transition={{
             opacity: { duration: 0.5, delay: node.delay },
             scale: { type: 'spring', delay: node.delay },
-            y: { duration: 4, repeat: Infinity, delay: node.delay, ease: 'easeInOut' }
           }}
           onMouseEnter={() => setHovered(node.id)}
           onMouseLeave={() => setHovered(null)}
         >
           <div 
-            className="group relative w-8 md:w-10 h-8 md:h-10 rounded-full flex items-center justify-center border border-white/10 bg-black/60 backdrop-blur-md cursor-pointer transition-all duration-300 shadow-xl"
+            className="group relative w-8 md:w-10 h-8 md:h-10 rounded-full flex items-center justify-center border border-white/10 bg-black/60 cursor-pointer transition-all duration-300 shadow-xl"
             style={{ 
               boxShadow: hovered === node.id ? `0 0 25px ${node.color}80, inset 0 0 10px ${node.color}40` : `0 0 10px ${node.color}30`,
               borderColor: hovered === node.id ? `${node.color}80` : 'rgba(255,255,255,0.1)'
@@ -113,7 +103,7 @@ export default function InteractiveArchitecture() {
         transition={{ type: 'spring', stiffness: 200, damping: 20 }}
       >
         <div 
-          className="w-14 md:w-16 h-14 md:h-16 rounded-full flex items-center justify-center border border-[#c9a86a]/40 bg-[#23272e]/70 backdrop-blur-xl transition-all duration-300" 
+          className="w-14 md:w-16 h-14 md:h-16 rounded-full flex items-center justify-center border border-[#c9a86a]/40 bg-[#23272e]/70 transition-all duration-300" 
           style={{ 
             boxShadow: hovered === 'server' ? '0 0 40px rgba(201, 168, 106, 0.6), inset 0 0 20px rgba(201, 168, 106, 0.5)' : '0 0 30px rgba(201, 168, 106, 0.3), inset 0 0 15px rgba(201, 168, 106, 0.4)' 
           }}
@@ -126,15 +116,10 @@ export default function InteractiveArchitecture() {
             animate={{ scale: 2, opacity: 0 }}
             transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut' }}
           />
-          <motion.div className="absolute inset-0 rounded-full border border-[#c9a86a]/30 pointer-events-none"
-            initial={{ scale: 1, opacity: 1 }}
-            animate={{ scale: 2.2, opacity: 0 }}
-            transition={{ duration: 2.5, repeat: Infinity, delay: 0.8, ease: 'easeOut' }}
-          />
         </div>
         
         {/* Gateway Label */}
-        <div className="absolute -bottom-7 whitespace-nowrap text-[9px] md:text-[10px] font-mono text-white/80 uppercase tracking-[0.2em] bg-black/60 px-2.5 py-1 rounded-full backdrop-blur-md border border-[#c9a86a]/30 shadow-lg">
+        <div className="absolute -bottom-7 whitespace-nowrap text-[9px] md:text-[10px] font-mono text-white/80 uppercase tracking-[0.2em] bg-black/60 px-2.5 py-1 rounded-full border border-[#c9a86a]/30 shadow-lg">
           API Gateway
         </div>
       </motion.div>
