@@ -91,6 +91,17 @@ export default function LiquidBackground() {
     ];
 
     const ripples: Ripple[] = [];
+    const addRipple = (x: number, y: number, strong = false) => {
+      if (ripples.length >= 6) ripples.shift();
+      ripples.push({
+        x,
+        y,
+        r: 4,
+        maxR: strong ? 150 : 90,
+        alpha: strong ? 0.5 : 0.32,
+        width: strong ? 1.8 : 1.2,
+      });
+    };
     const dustCount = w < 640 ? 10 : 14;
     const dust: Dust[] = Array.from({ length: dustCount }, () => ({
       x: Math.random() * w,
