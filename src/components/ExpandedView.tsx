@@ -98,7 +98,7 @@ export default function ExpandedView({
               friction={1}
               wallBounce={0.94}
               followCursor={false}
-              colors={[0x3300ff, 0xf0c7ff]}
+              colors={[0x454c58, 0xd8dde3, 0xc9a86a]}
             />
           </div>
         )}
