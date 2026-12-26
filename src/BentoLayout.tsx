@@ -373,7 +373,7 @@ export default function BentoLayout({ onBoxClick }: BentoLayoutProps) {
               <motion.span layoutId="label-contact" className="text-white/30 text-sm font-mono tracking-widest uppercase bg-white/5 w-fit px-3 py-1 rounded-full">06 / Contact</motion.span>
               <motion.div layoutId="card-contact" className="flex flex-col gap-1">
                 <h2 className="text-xl font-medium text-white/70">sneharani817@gmail.com</h2>
-                <p className="text-white/30 text-sm hidden md:block">+92 333 1368255 · LinkedIn · GitHub</p>
+                <p className="text-white/30 text-sm hidden md:block">LinkedIn · GitHub</p>
               </motion.div>
             </div>
           </BorderGlow>

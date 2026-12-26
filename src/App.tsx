@@ -3,7 +3,7 @@ import { LayoutGroup, motion } from 'framer-motion'
 import {
   Bot, Brain, Eye, Zap, BookOpen, Code2, ShoppingBag, Lock,
   Gamepad2, Bitcoin, Users, CalendarCheck, Video,
-  ExternalLink, Mail, Phone, MapPin,
+  ExternalLink, Mail, MapPin,
   Award, Trophy, Briefcase, GraduationCap, Globe, Cpu, Activity,
   Sparkles, BadgeCheck, BookOpenCheck, Target, Layers,
 } from 'lucide-react'
@@ -87,11 +87,10 @@ function ProfileContent() {
         </p>
       </GlassCard>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {[
           { label: 'Location', value: 'Hyderabad, Sindh, Pakistan', icon: MapPin },
           { label: 'Email', value: 'sneharani817@gmail.com', icon: Mail },
-          { label: 'Phone', value: '+92 333 1368255', icon: Phone },
         ].map((item, itemIndex) => (
           <GlassCard key={item.label} className="!p-5" slide={itemIndex + 1}>
             <item.icon size={20} className="text-[#c9a86a] mb-2" />
@@ -835,13 +834,6 @@ function ContactContent() {
             href: 'mailto:sneharani817@gmail.com',
             Icon: Mail,
             color: '#b8bec7',
-          },
-          {
-            label: 'Phone',
-            value: '+92 333 1368255',
-            href: 'tel:+923331368255',
-            Icon: Phone,
-            color: '#c9a86a',
           },
           {
             label: 'LinkedIn',
